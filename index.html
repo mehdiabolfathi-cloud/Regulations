@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#c4562f">
+<link rel="manifest" href="manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+<link rel="icon" href="icon-192.png">
+<title>قوانین و مقررات من</title>
+<style>
+:root{--bg:#fbf3e6;--card:#fffaf1;--tx:#3b2f2a;--mu:#8a7468;--pr:#c4562f;--ac:#d99a2b;--bd:#ecd9bf;--sh:0 4px 14px rgba(120,70,30,.12);--p2:#e98a60;--pd:#8f3a1c}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1e1714;--card:#2a201b;--tx:#f3e7da;--mu:#b9a393;--pr:#e0764d;--ac:#e3b04b;--bd:#403229;--sh:0 4px 14px rgba(0,0,0,.35);--p2:#f2a07a;--pd:#9c4524}}
+:root[data-theme="dark"]{--bg:#1e1714;--card:#2a201b;--tx:#f3e7da;--mu:#b9a393;--pr:#e0764d;--ac:#e3b04b;--bd:#403229;--sh:0 4px 14px rgba(0,0,0,.35);--p2:#f2a07a;--pd:#9c4524}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:Tahoma,Vazirmatn,system-ui,sans-serif;line-height:1.9;padding-top:env(safe-area-inset-top,0px)}
+header{display:flex;align-items:center;gap:10px;padding:8px 14px 10px;background:linear-gradient(135deg,var(--pr),var(--ac));color:#fff;position:sticky;top:0;z-index:5;box-shadow:var(--sh);border-radius:0 0 22px 22px}
+header h1{font-size:17px;margin:0;flex:1}
+main{padding:16px 12px 100px;max-width:780px;margin:auto}
+nav{position:fixed;bottom:10px;left:12px;right:12px;display:flex;background:var(--card);border:1px solid var(--bd);border-radius:22px;padding:4px;box-shadow:var(--sh);z-index:5;margin-bottom:env(safe-area-inset-bottom,0px)}
+nav button{flex:1;border:0;background:none;color:var(--mu);padding:10px;font:inherit;font-size:14px;border-radius:18px;transition:.2s}
+nav button.on{background:linear-gradient(180deg,var(--p2),var(--pr) 60%,var(--pd));color:#fff;font-weight:bold;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.4),0 3px 0 var(--pd);text-shadow:0 1px 1px rgba(0,0,0,.3)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:14px;margin:12px 0;box-shadow:var(--sh);animation:up .35s ease both}
+[data-open]{cursor:pointer;transition:transform .15s}[data-open]:active{transform:scale(.98)}
+@keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+input,select,textarea,button{font:inherit;color:var(--tx)}
+input,select,textarea{width:100%;padding:10px 12px;border:1.5px solid var(--bd);border-radius:12px;background:var(--bg);margin:4px 0;outline:0;transition:.2s}
+input:focus,select:focus,textarea:focus{border-color:var(--pr);box-shadow:0 0 0 3px rgba(196,86,47,.15)}
+textarea{min-height:110px}
+.b{background:linear-gradient(180deg,var(--p2),var(--pr) 55%,var(--pd));color:#fff;border:0;border-radius:13px;padding:8px 15px;margin:4px 3px 7px;font-size:14px;display:inline-block;text-shadow:0 1px 1px rgba(0,0,0,.3);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.4),0 4px 0 var(--pd),0 7px 10px rgba(80,30,10,.3);transition:transform .08s,box-shadow .08s;position:relative}
+.b:active{transform:translateY(3px);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 1px 0 var(--pd),0 2px 4px rgba(80,30,10,.3)}
+.b.s{background:linear-gradient(180deg,var(--card),var(--bg));color:var(--tx);border:1px solid var(--bd);text-shadow:none;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.55),0 4px 0 var(--bd),0 7px 10px rgba(80,50,20,.12)}
+.b.s:active{box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 1px 0 var(--bd)}
+.b.d{background:linear-gradient(180deg,#e0574d,#b3372f 55%,#85231c);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.35),0 4px 0 #85231c,0 7px 10px rgba(80,10,10,.3)}
+#logo svg{width:100%;height:100%;display:block;filter:drop-shadow(0 4px 4px rgba(60,20,5,.4))}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:6px 0}
+.chip{white-space:nowrap;padding:6px 14px;border-radius:99px;border:1px solid var(--bd);background:var(--card);font-size:13px;transition:.2s}
+.chip.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.mu{color:var(--mu);font-size:13px}
+mark{background:#ffe600;color:#000;border-radius:3px;padding:0 2px}
+.art{background:var(--card);border:1px solid var(--bd);border-right:6px solid var(--ac);border-radius:18px;padding:16px;margin:0 0 28px;box-shadow:var(--sh);animation:up .35s ease both}
+.art-t{white-space:pre-wrap;padding-bottom:10px;border-bottom:1px dashed var(--bd);margin-bottom:8px}
+.np{background:var(--bg);border-radius:12px;padding:8px;margin-top:6px}
+.row{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.tag{display:inline-block;background:var(--ac);color:#fff;border-radius:8px;font-size:12px;padding:0 9px;margin-left:6px}
+.hero{background:linear-gradient(135deg,rgba(196,86,47,.14),rgba(217,154,43,.18));border-radius:18px;padding:12px 16px;margin-bottom:8px}
+#toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:#3b2f2a;color:#fff;padding:9px 18px;border-radius:99px;display:none;z-index:9;font-size:14px;max-width:90%;text-align:center}
+.tg{background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.55);color:#fff;border-radius:99px;padding:5px 12px;font-size:13px}
+.srch{background:#fffdf8;color:#2b211c;border:2px solid var(--pr);border-radius:16px;padding:13px 14px;font-size:16px;font-weight:600;box-shadow:0 3px 12px rgba(196,86,47,.25)}
+.srch::placeholder{color:#6f5d52;font-weight:600;opacity:1}
+#modal{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:20;display:none;align-items:center;justify-content:center}
+.num input{width:36%;text-align:center;letter-spacing:2px}
+.num span{font-weight:bold}
+</style>
+</head>
+<body>
+<header>
+<span id="logo" style="width:46px;height:46px;display:block;flex:none"><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-label="MeAb">
+<defs>
+<linearGradient id="lbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ee8a60"/><stop offset=".55" stop-color="#c4562f"/><stop offset="1" stop-color="#7d311a"/></linearGradient>
+<linearGradient id="lgd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff6cf"/><stop offset=".45" stop-color="#f2b84b"/><stop offset="1" stop-color="#a86a14"/></linearGradient>
+<radialGradient id="lgm" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset=".4" stop-color="#ffd9a0"/><stop offset="1" stop-color="#d9822b"/></radialGradient>
+<filter id="lsh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="2" stdDeviation="1.5" flood-color="#3a1305" flood-opacity=".55"/></filter>
+</defs>
+<rect x="2" y="2" width="96" height="96" rx="22" fill="url(#lbg)" filter="url(#lsh)"/>
+<rect x="3.5" y="3.5" width="93" height="93" rx="20.5" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="1.4"/>
+<path d="M14 9 Q50 -3 86 9 Q86 30 50 33 Q14 30 14 9Z" fill="#fff" opacity=".13"/>
+<g transform="translate(14 1) scale(.72)">
+<g filter="url(#lsh)" stroke="#7d4a0b" stroke-width=".6" stroke-linejoin="round">
+<circle cx="50" cy="17" r="5.6" fill="url(#lgm)"/>
+<rect x="47" y="21" width="6" height="52" rx="3" fill="url(#lgd)"/>
+<rect x="17" y="29" width="66" height="5.5" rx="2.75" fill="url(#lgd)"/>
+<circle cx="19" cy="31.7" r="3" fill="url(#lgd)"/><circle cx="81" cy="31.7" r="3" fill="url(#lgd)"/>
+<path d="M19 33 L8 60 M19 33 L30 60 M81 33 L70 60 M81 33 L92 60" fill="none" stroke="#fbe3a8" stroke-width="1.3" stroke-linecap="round"/>
+<path d="M5 60 Q19 78 33 60Z" fill="url(#lgd)"/><path d="M67 60 Q81 78 95 60Z" fill="url(#lgd)"/>
+<path d="M30 83 Q30 74 40 74 H60 Q70 74 70 83Z" fill="url(#lgd)"/>
+<rect x="26" y="82" width="48" height="5" rx="2.5" fill="url(#lgd)"/>
+</g>
+<path d="M9 61 Q19 66 29 61" stroke="#fff" stroke-opacity=".7" stroke-width="1.2" fill="none"/><path d="M71 61 Q81 66 91 61" stroke="#fff" stroke-opacity=".7" stroke-width="1.2" fill="none"/>
+</g>
+<path d="M16 71 H84" stroke="#fff" stroke-opacity=".22" stroke-width="1"/>
+<text x="50" y="90" text-anchor="middle" font-family="Pacifico,'Brush Script MT','Snell Roundhand',Georgia,serif" font-style="italic" font-weight="700" font-size="19" fill="url(#lgd)" stroke="#5a2308" stroke-width=".7" paint-order="stroke" filter="url(#lsh)">MeAb</text>
+</svg></span>
+<h1>قوانین و مقررات من</h1>
+<button class="tg" id="th"></button>
+</header>
+<main id="app"></main>
+<nav><button data-t="home">خانه</button><button data-t="set">تنظیمات</button><button data-t="web">پیوندها</button></nav>
+<div id="toast"></div>
+<div id="modal"></div>
+<script>
+const TYPES=['قانون','آیین‌نامه','تصویب‌نامه','رأی','بخشنامه','نظریه'];
+let S={docs:[],cats:['عمومی','مدنی','کیفری','اداری'],notes:{},theme:'',zoom:17,lastBackup:'',sites:[{n:'مرکز پژوهش‌های مجلس',u:'https://rc.majlis.ir'},{n:'دیوان عدالت اداری',u:'https://divan-edalat.ir'}]};
+try{Object.assign(S,JSON.parse(localStorage.getItem('qv2')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('qv2',JSON.stringify(S))}catch(e){toast('حافظه پر است')}};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rx=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+const nrm=s=>String(s).replace(/[۰-۹]/g,c=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(c)).replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c));
+const fa=s=>String(s).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>t.style.display='none',2800)}
+const db=new Promise((res,rej)=>{const r=indexedDB.open('qv',1);r.onupgradeneeded=()=>r.result.createObjectStore('f');r.onsuccess=()=>res(r.result);r.onerror=rej});
+const idb=(m,k,v)=>db.then(d=>new Promise((res,rej)=>{const s=d.transaction('f',m==='get'?'readonly':'readwrite').objectStore('f');const q=m==='put'?s.put(v,k):s[m](k);q.onsuccess=()=>res(q.result);q.onerror=rej}));
+const loadScript=u=>new Promise((res,rej)=>{if(document.querySelector('script[src="'+u+'"]'))return res();const s=document.createElement('script');s.src=u;s.onload=res;s.onerror=()=>rej(new Error('load'));document.head.appendChild(s)});
+let V={tab:'home',doc:null,q:'',type:'',cat:'',edit:null,del:null,pf:{},rm:[],on:{},wn:false,dm:'',dq:'',cm:'',lm:''};
+const root=document.documentElement;
+function theme(){if(S.theme)root.setAttribute('data-theme',S.theme);else root.removeAttribute('data-theme');const dk=S.theme?S.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;$('#th').textContent=dk?'☀️ حالت روز':'🌙 حالت شب'}
+theme();
+$('#th').onclick=()=>{const dark=S.theme?S.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;S.theme=dark?'light':'dark';theme();save()};
+const artsOf=t=>t.split(/\n(?=\s*ماده\s*[\d۰-۹]+)/).filter(x=>x.trim());
+const find=id=>S.docs.find(d=>d.id===id);
+const numStr=d=>(d.numA||d.numB)?`${fa(d.numA||'…')} / ت ${fa(d.numB||'…')} ه‍`:'';
+const dateStr=d=>d.yy?fa(d.yy+'/'+String(d.mm||'').padStart(2,'0')+'/'+String(d.dd||'').padStart(2,'0')):'';
+const meta=d=>[d.cat,numStr(d)&&'شماره '+numStr(d),d.ruling&&'شماره رأی '+fa(d.ruling),dateStr(d)&&'تاریخ '+dateStr(d)].filter(Boolean).join(' · ');
+const hq=(t,q)=>{t=esc(t);return q&&q.length>=3?t.replace(new RegExp(rx(esc(q)),'gi'),m=>'<mark>'+m+'</mark>'):t};
+const artHtml=(a,key,q)=>hq(a,q);
+const linksHtml=t=>(String(t||'').match(/(https?:\/\/|www\.)[^\s]+/g)||[]).map(u=>`<div><a href="${esc(u.startsWith('www')?'https://'+u:u)}" target="_blank" rel="noopener" style="color:var(--pr)">🔗 ${esc(u)}</a></div>`).join('');
+const fixUrl=u=>{u=u.trim();return u&&!/^https?:\/\//i.test(u)?'https://'+u:u};
+
+function homeView(){
+ let l=S.docs.filter(d=>(!V.type||d.type===V.type)&&(!V.cat||d.cat===V.cat));const q=V.q.trim();
+ if(q.length>=3)l=l.filter(d=>(d.title+d.text+numStr(d)+d.ruling+(d.links||[]).map(x=>x.t).join()).includes(q));
+ return `<input id="q" class="srch" placeholder="🔍 جستجو در قوانین و مقررات (حداقل ۳ حرف)" value="${esc(V.q)}">
+ <div class="chips"><span class="chip ${!V.type?'on':''}" data-type="">همه</span>${TYPES.map(t=>`<span class="chip ${V.type===t?'on':''}" data-type="${t}">${t}</span>`).join('')}</div>
+ <select id="cf"><option value="">دسته‌بندی موضوعی</option>${S.cats.map(c=>`<option ${V.cat===c?'selected':''}>${esc(c)}</option>`).join('')}</select>
+ <div class="mu">${fa(l.length)} مورد</div>`+(l.map(d=>`<div class="card" data-open="${d.id}"><span class="tag">${esc(d.type)}</span><b>${hq(d.title,q)}</b><div class="mu">${esc(meta(d))}</div></div>`).join('')||'<p class="mu">موردی نیست. از «تنظیمات» متن اضافه کنید.</p>');
+}
+function docView(){
+ const d=find(V.doc);if(!d)return'';const q=V.q.trim(),arts=artsOf(d.text);
+ return `<div class="row"><button class="b s" data-act="back">← بازگشت</button><button class="b s" data-act="zi">＋ بزرگ</button><button class="b s" data-act="zo">－ کوچک</button></div>
+ <div class="card"><span class="tag">${esc(d.type)}</span><b>${esc(d.title)}</b><div class="mu">${esc(meta(d))}</div>
+ ${(d.links||[]).filter(x=>x.u).map(x=>`<div><a href="${esc(x.u)}" target="_blank" rel="noopener" style="color:var(--pr)">🔗 ${esc(x.t||x.u)}</a></div>`).join('')}
+ ${(d.atts||[]).map(a=>`<div><a href="#" data-att="${a.id}" style="color:var(--pr)">📎 ${esc(a.name)}</a></div>`).join('')}
+ <label style="display:block;margin-top:8px"><input type="checkbox" id="wn" style="width:auto" ${V.wn?'checked':''}> خروجی همراه با یادداشت‌ها</label>
+ <div class="row"><button class="b" data-act="word">Word</button><button class="b" data-act="pdf">PDF / چاپ</button><button class="b" data-act="sharetxt">اشتراک متن</button><button class="b s" data-act="sharedoc">اشتراک فایل Word</button><button class="b s" data-act="tr">ترجمه کل</button></div></div>
+ <input id="dq" class="srch" placeholder="🔍 جستجو در این متن (حداقل ۳ حرف)" value="${esc(V.q)}">
+ <div style="font-size:${S.zoom}px">${arts.map((a,i)=>{const k=d.id+'_'+i;return `<div class="art"><div class="art-t">${hq(a,q)}</div>
+ <div class="row"><button class="b s" data-tts="${i}">🔊 خواندن</button><button class="b s" data-trn="${i}">ترجمه</button><button class="b s" data-shr="${i}">اشتراک</button><button class="b s" data-nt="${k}">📝 یادداشت${S.notes[k]?' ●':''}</button></div>
+ ${V.on[k]?`<div class="np"><textarea style="min-height:80px;font-size:14px" data-nk="${k}" placeholder="یادداشت (لینک هم می‌توانید بگذارید)">${esc(S.notes[k])}</textarea><button class="b s" data-nmic="${k}">🎤 گفتار به یادداشت</button><div data-nl="${k}">${linksHtml(S.notes[k])}</div></div>`:''}</div>`}).join('')}</div>`;
+}
+function webView(){return `<div class="card"><b>جستجوی گوگل</b><input id="g" class="srch" placeholder="🔍 عبارت مورد نظر را بنویسید"><button class="b" data-act="gg">جستجو در گوگل</button></div>
+ <div class="card"><b>پیوندها</b>${S.sites.map((x,i)=>`<div class="row"><button class="b s" style="flex:1;text-align:right" data-site="${i}">🌐 ${esc(x.n)}</button></div>`).join('')||'<p class="mu">پیوندی ثبت نشده. از تنظیمات اضافه کنید.</p>'}</div>`}
+function setView(){
+ const e=V.edit;let h='';
+ if(e){const o=(l,v)=>l.map(t=>`<option ${v===t?'selected':''}>${esc(t)}</option>`).join('');
+ h+=`<div class="card"><b>مشخصات</b>
+ <input id="f_t" placeholder="عنوان" value="${esc(e.title)}">
+ <select id="f_ty">${o(TYPES,e.type)}</select><select id="f_c">${o(S.cats,e.cat)}</select>
+ <div class="mu">شماره مصوبه</div>
+ <div class="row num" style="justify-content:center;flex-wrap:nowrap"><input id="f_a" data-dig="8" inputmode="numeric" placeholder="........" value="${esc(e.numA)}"><span>/ ت</span><input id="f_b" data-dig="8" inputmode="numeric" placeholder="........" value="${esc(e.numB)}"><span>ه‍</span></div>
+ <div class="mu">شماره رأی</div><input id="f_r" data-dig="24" inputmode="numeric" value="${esc(e.ruling)}" dir="ltr">
+ <div class="mu">تاریخ تصویب</div>
+ <div class="row" style="flex-wrap:nowrap"><input id="f_dd" data-dig="2" inputmode="numeric" placeholder="روز" value="${esc(e.dd)}"><input id="f_mm" data-dig="2" inputmode="numeric" placeholder="ماه" value="${esc(e.mm)}"><input id="f_yy" data-dig="4" inputmode="numeric" placeholder="سال" value="${esc(e.yy)}"></div>
+ <textarea id="f_x" placeholder="متن را در این قسمت وارد کنید" style="min-height:220px">${esc(e.text)}</textarea>
+ <div class="row"><button class="b s" data-act="mic">🎤 صدا به متن</button><label class="b s">فایل متنی<input type="file" id="f_f" accept=".txt,text/plain" hidden></label></div>
+ <div class="mu" style="margin-top:8px">فایل‌های پیوست (PDF / عکس)</div>
+ ${(e.atts||[]).map(a=>`<div class="row"><span style="flex:1">${esc(a.name)}</span><button class="b" data-ocr="${a.id}">تبدیل به متن</button><button class="b s" data-attdel="${a.id}">حذف</button></div>`).join('')}
+ <label class="b s">＋ افزودن فایل<input type="file" id="f_af" accept="application/pdf,image/*" multiple hidden></label>
+ <div class="mu" style="margin-top:8px">لینک‌ها</div>
+ ${(e.links||[]).map((x,i)=>`<div class="row" data-lr="${i}" style="flex-wrap:nowrap"><input class="lt" placeholder="عنوان" value="${esc(x.t)}"><input class="lu" dir="ltr" placeholder="https://" value="${esc(x.u)}"><button class="b s" data-ldel="${i}">✕</button></div>`).join('')}
+ <button class="b s" data-act="addlink">＋ ثبت لینک</button>
+ <div><button class="b" data-act="savef">ذخیره</button><button class="b s" data-act="cancel">انصراف</button></div></div>`}
+ else h+=`<button class="b" data-act="new">＋ افزودن مقررات</button>`;
+ const dl=S.docs.filter(d=>!V.dq.trim()||d.title.includes(V.dq.trim()));
+ const lst=(arr,m,eA,dA,name)=>arr.map((x,i)=>`<div class="row" style="border-top:1px solid var(--bd);padding:6px 0;flex-wrap:nowrap"><span style="flex:1">${esc(name(x))}</span><button class="b ${m==='del'?'d':'s'}" ${m==='del'?dA:eA}="${i}">${m==='del'?'حذف':'ویرایش'}</button></div>`).join('');
+ const tg=(k,m)=>`<div class="row"><button class="b ${m==='edit'?'':'s'}" data-${k}="edit">✏️ ویرایش</button><button class="b ${m==='del'?'d':'s'}" data-${k}="del">🗑 حذف</button></div>`;
+ h+=`<div class="card"><b>قوانین و مقررات ذخیره‌شده</b>${tg('dm',V.dm)}
+ ${V.dm?`<input id="sq" class="srch" placeholder="🔍 جستجوی عنوان برای ${V.dm==='edit'?'ویرایش':'حذف'}" value="${esc(V.dq)}">${dl.map(d=>`<div class="row" style="border-top:1px solid var(--bd);padding:6px 0;flex-wrap:nowrap"><span style="flex:1">${esc(d.title)}</span><button class="b ${V.dm==='del'?'d':'s'}" ${V.dm==='del'?'data-ddel':'data-dedit'}="${d.id}">${V.dm==='del'?'حذف':'ویرایش'}</button></div>`).join('')||'<p class="mu">موردی پیدا نشد</p>'}`:''}</div>`;
+ h+=`<div class="card"><b>ویرایش دسته‌بندی‌ها</b>${tg('cm',V.cm)}
+ ${V.cm?lst(S.cats,V.cm,'data-cedit','data-cdel',c=>c):''}
+ <div class="mu" style="margin-top:8px">افزودن دسته‌بندی</div><div class="row" style="flex-wrap:nowrap"><input id="nc" placeholder="نام دسته‌بندی جدید"><button class="b" data-act="addcat">افزودن</button></div></div>`;
+ h+=`<div class="card"><b>افزودن و ویرایش پیوندها</b><input id="sn" placeholder="نام پیوند"><input id="su" dir="ltr" placeholder="آدرس (مثلاً rc.majlis.ir)"><button class="b" data-act="addsite">＋ افزودن</button>
+ ${tg('lm',V.lm)}${V.lm?lst(S.sites,V.lm,'data-sedit','data-sdel',x=>x.n):''}</div>`;
+ h+=`<div class="card"><b>پشتیبان‌گیری و همگام‌سازی</b><div class="mu">آخرین پشتیبان: ${esc(S.lastBackup||'هنوز نگرفته‌اید')}</div>
+ <button class="b" data-act="bk">⬇ دریافت فایل پشتیبان</button><button class="b" data-act="bkshare">📤 ارسال به دستگاه دیگر / ذخیره در ابر</button>
+ <label class="b s">⬆ بازیابی از فایل پشتیبان<input type="file" id="rf" accept=".json,application/json" hidden></label>
+ <div class="mu">همگام‌سازی: فایل پشتیبان را به دستگاه دیگر بفرستید (تلگرام، Drive و...) و آنجا «بازیابی» بزنید. اطلاعات ادغام می‌شود و چیزی پاک نمی‌شود.</div></div>`;
+ return h;
+}
+function render(){document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===V.tab));$('#app').innerHTML=V.tab==='home'?(V.doc?docView():homeView()):V.tab==='web'?webView():setView()}
+function grab(){const e=V.edit;if(!e||!$('#f_t'))return;Object.assign(e,{title:$('#f_t').value,type:$('#f_ty').value,cat:$('#f_c').value,numA:$('#f_a').value,numB:$('#f_b').value,ruling:$('#f_r').value,dd:$('#f_dd').value,mm:$('#f_mm').value,yy:$('#f_yy').value,text:$('#f_x').value,links:[...document.querySelectorAll('[data-lr]')].map(r=>({t:r.querySelector('.lt').value,u:r.querySelector('.lu').value}))})}
+const docText=d=>d.title+'\n'+meta(d)+'\n\n'+d.text;
+function fullHtml(d,word){const body=artsOf(d.text).map((a,i)=>{const n=V.wn&&S.notes[d.id+'_'+i];return `<div style="padding:10px 0;border-bottom:1.5px solid #888;white-space:pre-wrap;page-break-inside:avoid">${esc(a).replace(/\n/g,word?'<br>':'\n')}${n?`<div style="font-size:${Math.max(10,Math.round(S.zoom*0.65))}px;color:#555;margin-top:6px;border-right:3px solid #d99a2b;padding-right:8px">📝 ${esc(n).replace(/\n/g,word?'<br>':'\n')}</div>`:''}</div>`}).join('');
+ return `<html dir="rtl" lang="fa"><head><meta charset="utf-8"><title>${esc(d.title)}</title><style>body{font-family:Tahoma,Vazirmatn,sans-serif;font-size:${S.zoom}px;line-height:2;-webkit-print-color-adjust:exact;print-color-adjust:exact}</style></head><body><h2>${esc(d.title)}</h2><p>${esc(d.type+' | '+meta(d))}</p><hr>${body}</body></html>`}
+function printHtml(h){const f=document.createElement('iframe');f.style.cssText='position:fixed;width:0;height:0;border:0';document.body.appendChild(f);f.onload=()=>{f.contentWindow.focus();f.contentWindow.print();setTimeout(()=>f.remove(),90000)};f.srcdoc=h}
+const wordFile=d=>new File(['\ufeff'+fullHtml(d,true)],d.title.replace(/[\\/:*?"<>|]/g,'-')+'.doc',{type:'application/msword'});
+async function shareText(t,title){if(navigator.share){try{await navigator.share({title,text:t})}catch(e){}}else{try{await navigator.clipboard.writeText(t);toast('متن کپی شد')}catch(e){toast('اشتراک‌گذاری پشتیبانی نمی‌شود')}}}
+async function ocr(id){grab();toast('در حال تبدیل... ممکن است کمی طول بکشد');
+ try{let blob=V.pf[id]||await idb('get',id),type=blob.type,txt='';
+ await loadScript('https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js');
+ if(type==='application/pdf'){await loadScript('https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js');pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js';
+  const pdf=await pdfjsLib.getDocument({data:await blob.arrayBuffer()}).promise;
+  for(let i=1;i<=pdf.numPages;i++){const pg=await pdf.getPage(i);let t=(await pg.getTextContent()).items.map(x=>x.str).join(' ').trim();
+   if(t.length<30){const vp=pg.getViewport({scale:2}),c=document.createElement('canvas');c.width=vp.width;c.height=vp.height;await pg.render({canvasContext:c.getContext('2d'),viewport:vp}).promise;t=(await Tesseract.recognize(c,'fas')).data.text}
+   txt+=t+'\n';toast('صفحه '+fa(i)+' از '+fa(pdf.numPages))}}
+ else txt=(await Tesseract.recognize(blob,'fas')).data.text;
+ V.edit.text=(V.edit.text?V.edit.text+'\n':'')+txt.trim();render();toast('متن به فرم اضافه شد')}
+ catch(e){render();toast('تبدیل ناموفق بود (اینترنت لازم است)')}}
+
+const b2d=b=>new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.readAsDataURL(b)});
+const d2b=u=>{const[h,b]=u.split(','),m=h.match(/:(.*?);/)[1],bin=atob(b),a=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i);return new Blob([a],{type:m})};
+async function mkBackup(){const files={};for(const d of S.docs)for(const a of d.atts||[]){const b=await idb('get',a.id);if(b)files[a.id]=await b2d(b)}
+ S.lastBackup=new Date().toLocaleString('fa-IR');save();
+ return new File([JSON.stringify({app:'qavanin',v:2,S,files})],'qavanin-backup-'+new Date().toISOString().slice(0,10)+'.json',{type:'application/json'})}
+async function restore(f){try{const j=JSON.parse(await f.text());if(j.app!=='qavanin')throw 0;const X=j.S;
+ for(const d of X.docs||[]){const i=S.docs.findIndex(x=>x.id===d.id);if(i>=0)S.docs[i]=d;else S.docs.push(d)}
+ Object.assign(S.notes,X.notes||{});(X.cats||[]).forEach(c=>{if(!S.cats.includes(c))S.cats.push(c)});(X.sites||[]).forEach(s=>{if(!S.sites.some(y=>y.u===s.u))S.sites.push(s)});
+ for(const id in j.files||{})await idb('put',id,d2b(j.files[id]));save();render();toast('بازیابی شد ✓')}catch(e){toast('فایل پشتیبان معتبر نیست')}}
+function ask(msg,fn,fields,ok){const m=$('#modal');m.innerHTML=`<div class="card" style="max-width:340px;width:90%"><div style="margin-bottom:8px">${esc(msg)}</div>${(fields||[]).map(f=>`<input class="mf" placeholder="${esc(f.p||'')}" value="${esc(f.v||'')}">`).join('')}<div class="row" style="justify-content:flex-end"><button class="b s" id="mno">انصراف</button><button class="b" id="mok">${ok||'تأیید'}</button></div></div>`;m.style.display='flex';$('#mno').onclick=()=>m.style.display='none';$('#mok').onclick=()=>{const v=[...m.querySelectorAll('.mf')].map(x=>x.value.trim());m.style.display='none';fn(v)}}
+document.addEventListener('click',async ev=>{
+ const t=ev.target.closest('[data-t],[data-type],[data-open],[data-act],[data-edit],[data-del],[data-catdel],[data-dm],[data-cm],[data-lm],[data-dedit],[data-ddel],[data-cedit],[data-cdel],[data-sedit],[data-sdel],[data-nt],[data-nmic],[data-site],[data-sitedel],[data-tts],[data-trn],[data-shr],[data-att],[data-ocr],[data-attdel],[data-ldel]');if(!t)return;
+ const D=t.dataset,d=find(V.doc);
+ if(D.t){grab();V.dm=V.cm=V.lm='';V.tab=D.t;V.doc=null;V.edit=null;render();return}
+ if(D.type!==undefined){V.type=D.type;render();return}
+ if(D.open){V.doc=D.open;V.q='';render();scrollTo(0,0);return}
+ if(D.dm){V.dm=V.dm===D.dm?'':D.dm;V.dq='';render();return}
+ if(D.cm){V.cm=V.cm===D.cm?'':D.cm;render();return}
+ if(D.lm){V.lm=V.lm===D.lm?'':D.lm;render();return}
+ if(D.dedit){const x=find(D.dedit);ask(`آیا مطمئنید که می‌خواهید «${x.title}» را ویرایش کنید؟`,()=>{V.edit=JSON.parse(JSON.stringify(x));V.pf={};V.rm=[];V.dm='';render();scrollTo(0,0)},null,'بله، ویرایش');return}
+ if(D.ddel){const x=find(D.ddel);ask(`آیا مطمئنید که «${x.title}» حذف شود؟ این کار قابل بازگشت نیست.`,()=>{(x.atts||[]).forEach(a=>idb('delete',a.id));S.docs=S.docs.filter(y=>y.id!==x.id);save();render();toast('حذف شد')},null,'بله، حذف');return}
+ if(D.cedit!==undefined){const c=S.cats[+D.cedit];if(c==='عمومی'){toast('دسته‌بندی «عمومی» قابل ویرایش نیست');return}
+  ask(`آیا مطمئنید که می‌خواهید دسته‌بندی «${c}» را ویرایش کنید؟`,()=>ask('نام جدید دسته‌بندی را وارد کنید',v=>{const n=v[0];if(!n||(S.cats.includes(n)&&n!==c)){toast('نام معتبر نیست');return}S.cats[+D.cedit]=n;S.docs.forEach(d=>{if(d.cat===c)d.cat=n});if(V.cat===c)V.cat=n;save();render();toast('ویرایش شد')},[{v:c}],'ذخیره'),null,'بله، ویرایش');return}
+ if(D.cdel!==undefined){const c=S.cats[+D.cdel];if(c==='عمومی'){toast('دسته‌بندی «عمومی» قابل حذف نیست');return}
+  ask(`آیا مطمئنید که دسته‌بندی «${c}» حذف شود؟ متن‌های آن حذف نمی‌شوند و به «عمومی» منتقل می‌شوند.`,()=>{S.cats.splice(+D.cdel,1);if(!S.cats.includes('عمومی'))S.cats.unshift('عمومی');S.docs.forEach(d=>{if(d.cat===c)d.cat='عمومی'});if(V.cat===c)V.cat='';save();render();toast('حذف شد؛ متن‌ها به «عمومی» منتقل شدند')},null,'بله، حذف');return}
+ if(D.sedit!==undefined){const x=S.sites[+D.sedit];ask(`آیا مطمئنید که می‌خواهید پیوند «${x.n}» را ویرایش کنید؟`,()=>ask('نام و آدرس پیوند را ویرایش کنید',v=>{if(!v[0]||!v[1]){toast('نام و آدرس را وارد کنید');return}S.sites[+D.sedit]={n:v[0],u:fixUrl(v[1])};save();render();toast('ویرایش شد')},[{v:x.n,p:'نام'},{v:x.u,p:'آدرس'}],'ذخیره'),null,'بله، ویرایش');return}
+ if(D.sdel!==undefined){const x=S.sites[+D.sdel];ask(`آیا مطمئنید که پیوند «${x.n}» حذف شود؟`,()=>{S.sites.splice(+D.sdel,1);save();render();toast('حذف شد')},null,'بله، حذف');return}
+ if(D.edit){V.edit=JSON.parse(JSON.stringify(find(D.edit)));V.pf={};V.rm=[];render();scrollTo(0,0);return}
+ if(D.del){if(V.del===D.del){const x=find(D.del);(x.atts||[]).forEach(a=>idb('delete',a.id));S.docs=S.docs.filter(y=>y.id!==D.del);V.del=null;save()}else V.del=D.del;render();return}
+ if(D.catdel!==undefined){grab();S.cats.splice(+D.catdel,1);save();render();return}
+ if(D.att){ev.preventDefault();const b=await idb('get',D.att);if(b)open(URL.createObjectURL(b),'_blank');return}
+ if(D.ocr){ocr(D.ocr);return}
+ if(D.attdel){grab();V.edit.atts=V.edit.atts.filter(a=>a.id!==D.attdel);delete V.pf[D.attdel];V.rm.push(D.attdel);render();return}
+ if(D.ldel!==undefined){grab();V.edit.links.splice(+D.ldel,1);render();return}
+ if(D.nt){V.on[D.nt]=!V.on[D.nt];render();return}
+ if(D.nmic){const R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R){toast('مرورگر شما تشخیص صدا ندارد');return}const r=new R(),k=D.nmic;r.lang='fa-IR';r.onresult=e=>{S.notes[k]=(S.notes[k]?S.notes[k]+' ':'')+e.results[0][0].transcript;save();render()};r.onerror=()=>toast('تشخیص صدا ناموفق بود');r.start();toast('در حال گوش دادن...');return}
+ if(D.site!==undefined){open(S.sites[+D.site].u,'_blank');return}
+ if(D.sitedel!==undefined){S.sites.splice(+D.sitedel,1);save();render();return}
+ if(D.tts!==undefined){const sy=speechSynthesis;if(sy.speaking){sy.cancel();return}const u=new SpeechSynthesisUtterance(artsOf(d.text)[+D.tts]);u.lang='fa-IR';sy.speak(u);return}
+ if(D.trn!==undefined){open('https://translate.google.com/?sl=fa&tl=en&op=translate&text='+encodeURIComponent(artsOf(d.text)[+D.trn].slice(0,4000)),'_blank');return}
+ if(D.shr!==undefined){shareText(artsOf(d.text)[+D.shr],d.title);return}
+ const a=D.act;
+ if(a==='back'){V.doc=null;V.q='';speechSynthesis.cancel();render()}
+ else if(a==='zi'){S.zoom=Math.min(40,S.zoom+2);save();render()}
+ else if(a==='zo'){S.zoom=Math.max(11,S.zoom-2);save();render()}
+ else if(a==='tr')open('https://translate.google.com/?sl=fa&tl=en&op=translate&text='+encodeURIComponent(d.text.slice(0,4000)),'_blank');
+ else if(a==='sharetxt')shareText(docText(d),d.title);
+ else if(a==='pdf'){printHtml(fullHtml(d,false));toast('در پنجره‌ی چاپ، «ذخیره به‌صورت PDF» را بزنید')}
+ else if(a==='word'){const f=wordFile(d),l=document.createElement('a');l.href=URL.createObjectURL(f);l.download=f.name;l.click()}
+ else if(a==='sharedoc'){const f=wordFile(d);if(navigator.canShare&&navigator.canShare({files:[f]}))try{await navigator.share({files:[f],title:d.title})}catch(e){}else toast('این دستگاه اشتراک فایل را پشتیبانی نمی‌کند')}
+ else if(a==='addsite'){const n=$('#sn').value.trim(),u=fixUrl($('#su').value);if(!n||!u){toast('نام و آدرس را وارد کنید');return}S.sites.push({n,u});save();render()}
+ else if(a==='bk'){const f=await mkBackup(),l=document.createElement('a');l.href=URL.createObjectURL(f);l.download=f.name;l.click();render();toast('فایل پشتیبان ساخته شد')}
+ else if(a==='bkshare'){const f=await mkBackup();render();if(navigator.canShare&&navigator.canShare({files:[f]}))try{await navigator.share({files:[f],title:'پشتیبان قوانین'})}catch(e){}else toast('اشتراک فایل پشتیبانی نمی‌شود؛ از «دریافت فایل پشتیبان» استفاده کنید')}
+ else if(a==='gg'){const q=$('#g').value.trim();if(q)open('https://www.google.com/search?q='+encodeURIComponent(q),'_blank')}
+ else if(a==='new'){V.edit={title:'',type:TYPES[0],cat:S.cats[0]||'',numA:'',numB:'',ruling:'',dd:'',mm:'',yy:'',text:'',links:[],atts:[]};V.pf={};V.rm=[];render()}
+ else if(a==='cancel'){V.edit=null;render()}
+ else if(a==='addlink'){grab();V.edit.links.push({t:'',u:''});render()}
+ else if(a==='addcat'){const v=$('#nc').value.trim();if(v){grab();S.cats.push(v);save();render()}}
+ else if(a==='savef'){grab();const e=V.edit;
+  if(!e.title.trim()||!e.text.trim()){toast('عنوان و متن را وارد کنید');return}
+  if(e.yy&&(e.yy.length!==4||+e.mm<1||+e.mm>12||+e.dd<1||+e.dd>31)){toast('تاریخ را درست وارد کنید (روز ۱–۳۱، ماه ۱–۱۲، سال ۴ رقم)');return}
+  e.id=e.id||'d'+Date.now();e.links=e.links.filter(x=>x.u.trim());
+  for(const at of e.atts)if(V.pf[at.id])await idb('put',at.id,V.pf[at.id]);
+  for(const r of V.rm)await idb('delete',r);
+  const i=S.docs.findIndex(x=>x.id===e.id);if(i>=0)S.docs[i]=e;else S.docs.unshift(e);
+  V.edit=null;save();render();toast('ذخیره شد')}
+ else if(a==='mic'){grab();const R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R){toast('مرورگر شما تشخیص صدا ندارد');return}
+  const r=new R();r.lang='fa-IR';r.onresult=e=>{V.edit.text+=(V.edit.text?' ':'')+e.results[0][0].transcript;render()};r.onerror=()=>toast('تشخیص صدا ناموفق بود');r.start();toast('در حال گوش دادن...')}
+});
+document.addEventListener('input',ev=>{const t=ev.target;
+ if(t.dataset.dig){const v=nrm(t.value).replace(/\D/g,'').slice(0,+t.dataset.dig);if(t.value!==v)t.value=v}
+ else if(t.id==='sq'){V.dq=t.value;const p=t.selectionStart;render();const n=$('#sq');n.focus();n.setSelectionRange(p,p)}
+ else if(t.id==='q'||t.id==='dq'){V.q=t.value;const p=t.selectionStart,id=t.id;render();const n=$('#'+id);n.focus();n.setSelectionRange(p,p)}
+ else if(t.dataset.nk){S.notes[t.dataset.nk]=t.value;save();const L=document.querySelector('[data-nl="'+t.dataset.nk+'"]');if(L)L.innerHTML=linksHtml(t.value)}
+ else if(t.dataset.cat!==undefined){S.cats[+t.dataset.cat]=t.value;save()}
+ else if(t.id==='g')t.onkeydown=e=>{if(e.key==='Enter')$('[data-act=gg]').click()}});
+document.addEventListener('change',ev=>{const t=ev.target;
+ if(t.id==='cf'){V.cat=t.value;render()}
+ else if(t.id==='wn')V.wn=t.checked;
+ else if(t.id==='rf'&&t.files[0])restore(t.files[0]);
+ else if(t.id==='f_f'&&t.files[0]){const r=new FileReader();r.onload=()=>{$('#f_x').value=r.result};r.readAsText(t.files[0])}
+ else if(t.id==='f_af'){grab();for(const f of t.files){const id='a'+Date.now()+Math.random().toString(36).slice(2,6);V.pf[id]=f;(V.edit.atts=V.edit.atts||[]).push({id,name:f.name,type:f.type})}render()}});
+if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+render();
+</script>
+</body>
+</html>
