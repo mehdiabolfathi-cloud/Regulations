@@ -31,7 +31,7 @@
  "display_override": [
   "standalone"
  ],
- "id": "/index.html",
+ "id": "./index.html",
  "orientation": "any",
  "description": "مرجع آفلاین قوانین و مقررات؛ ذخیره، جستجو، نشانه‌گذاری و یادداشت‌نویسی",
  "categories": [
