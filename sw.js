@@ -1,13 +1,16 @@
-const C='qv-v2130',VC='qv-vendor',A=['./','./index.html','./manifest.json','./icon-192.png','./icon-512.png','./icon-maskable-512.png'];
+const C='qv-v2191',VC='qv-vendor',A=['./','./index.html','./manifest.json','./icon-192.png','./icon-512.png','./icon-maskable-512.png'];
 /* optional offline libraries: files that are missing are simply skipped (see vendor/README-vendor.txt) */
 const VENDOR=['./vendor/fonts/Vazirmatn-variable.woff2','./vendor/fonts/NotoNaskhArabic-variable.woff2','./vendor/fonts/NotoSansArabic-variable.woff2','./vendor/fonts/Amiri-Regular.woff2','./vendor/fonts/Amiri-Bold.woff2','./vendor/pdfjs/pdf.min.js','./vendor/pdfjs/pdf.worker.min.js','./vendor/tesseract/tesseract.min.js','./vendor/tesseract/worker.min.js','./vendor/tesseract/tesseract-core.wasm.js','./vendor/tesseract/tesseract-core-simd.wasm.js','./vendor/tesseract/tesseract-core-lstm.wasm.js','./vendor/tesseract/tesseract-core-simd-lstm.wasm.js','./vendor/tesseract/lang/fas.traineddata.gz'];
 self.addEventListener('install',e=>{e.waitUntil((async()=>{const c=await caches.open(C);await c.addAll(A);const v=await caches.open(VC);await Promise.allSettled(VENDOR.map(async u=>{if(await v.match(u))return;const r=await fetch(u,{cache:'no-cache'});const ct=r.headers.get('content-type')||'';if(r.ok&&!/text\/html/i.test(ct))await v.put(u,r)}))})());self.skipWaiting()});
-self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C&&x!==VC).map(x=>caches.delete(x)))));self.clients.claim()});
+/* opaque cross-origin responses are counted by the browser as ~7 MB each, whatever their real size: drop them */
+async function purgeOpaque(){try{const c=await caches.open(VC);for(const q of await c.keys()){const r=await c.match(q);if(r&&r.type==='opaque')await c.delete(q)}}catch(e){}}
+self.addEventListener('activate',e=>{e.waitUntil((async()=>{const k=await caches.keys();await Promise.all(k.filter(x=>x!==C&&x!==VC).map(x=>caches.delete(x)));await purgeOpaque()})());self.clients.claim()});
+const cacheCors=(c,r)=>fetch(new Request(r.url,{mode:'cors',credentials:'omit'})).then(y=>{if(y&&y.ok&&y.type!=='opaque')return c.put(r.url,y)}).catch(()=>{});
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;const u=new URL(r.url);if(u.hostname.includes('google.com')||u.hostname==='translate.googleapis.com')return;
 const cdn=/^(cdn\.jsdelivr\.net|fonts\.googleapis\.com|fonts\.gstatic\.com)$/.test(u.hostname);
 const vend=u.origin===location.origin&&u.pathname.includes('/vendor/');
-e.respondWith((async()=>{const c=await caches.open(vend||cdn?VC:C),m=await c.match(r,{ignoreSearch:r.mode==='navigate'});
-const net=fetch(r).then(x=>{if(x&&(x.ok||(cdn&&x.type==='opaque'))&&!(vend&&/text\/html/i.test(x.headers.get('content-type')||'')))c.put(r,x.clone()).catch(()=>{});return x}).catch(()=>null);
+e.respondWith((async()=>{const c=await caches.open(vend||cdn?VC:C),m=await c.match(r,{ignoreSearch:r.mode==='navigate',ignoreVary:true});
+const net=fetch(r).then(x=>{if(x){if(cdn&&x.type==='opaque')e.waitUntil(cacheCors(c,r));else if(x.ok&&!(vend&&/text\/html/i.test(x.headers.get('content-type')||'')))c.put(r,x.clone()).catch(()=>{})}return x}).catch(()=>null);
 if(m){e.waitUntil(net);return m}
 const x=await net;return x||(r.mode==='navigate'?await c.match('./index.html'):null)||Response.error()})())});
 async function chk(){const db=await new Promise((res,rej)=>{const r=indexedDB.open('qv',1);r.onupgradeneeded=()=>{if(!r.result.objectStoreNames.contains('f'))r.result.createObjectStore('f')};r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});
