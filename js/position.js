@@ -1,19 +1,161 @@
 /* ---------- reading position per document: article + distance from the top of the screen ---------- */
-const posCards=()=>document.querySelectorAll('#app .art-t[data-k]');
-const posSnip=t=>t.textContent.slice(0,60);
-function capturePos(){if(V.page!=='doc'||!V.doc||V.ds)return;const c=posCards();if(!c.length)return;
- let lo=0,hi=c.length-1;while(lo<hi){const m=(lo+hi)>>1;if(c[m].closest('.art').getBoundingClientRect().bottom>80)hi=m;else lo=m+1}
- S.pos=S.pos||{};S.pos[V.doc]={k:c[lo].dataset.k,off:Math.round(c[lo].closest('.art').getBoundingClientRect().top),s:posSnip(c[lo])}}
+const posCards=() => document.querySelectorAll('#app .art-t[data-k]');
+const posSnip=t => t.textContent.slice(0,60);
+function capturePos() {
+  if(V.page!=='doc'||!V.doc||V.ds) return;
+  const c=posCards();
+  if(!c.length) return;
+  let lo=0,hi=c.length-1;
+  while(lo<hi) {
+    const m=(lo+hi)>>1;
+    if(c[m].closest('.art').getBoundingClientRect().bottom>80) hi=m; else lo=m+1
+  }
+  S.pos=S.pos||{};
+  S.pos[V.doc]={
+    k: c[lo].dataset.k,
+    off: Math.round(c[lo].closest('.art').getBoundingClientRect().top),
+    s: posSnip(c[lo])
+  }
+}
 /* finds the saved article even if articles were added or removed before it */
-function posTarget(p){const c=[...posCards()],same=c.find(t=>t.dataset.k===p.k);if(same&&posSnip(same)===p.s)return same;return c.find(t=>posSnip(t)===p.s)||same}
-function restorePos(id){const p=S.pos&&S.pos[id];if(!p)return false;const root=document.documentElement;let n=0,last=null;
- const done=()=>root.classList.remove('rs');
- const step=()=>{if(V.page!=='doc'||V.doc!==id||(last!==null&&Math.abs(scrollY-last)>2))return done(); /* someone else scrolled */
-  const t=posTarget(p);if(t){const d=t.closest('.art').getBoundingClientRect().top-p.off;if(Math.abs(d)>1)scrollBy(0,d);last=scrollY}
-  if(++n<12)requestAnimationFrame(step);else done()};
- root.classList.add('rs');step();return true}
+function posTarget(p) {
+  const c=[...posCards()],same=c.find(t => t.dataset.k===p.k);
+  if(same&&posSnip(same)===p.s) return same;
+  return c.find(t => posSnip(t)===p.s)||same
+}
+function restorePos(id) {
+  const p=S.pos&&S.pos[id],t=p&&posTarget(p);
+  if(!t) return false;
+  settleCard(t.dataset.k,'top',p.off);
+  const run=_settle;
+  setTimeout(() => {
+    /* not when the reader, or another jump, has taken over meanwhile */
+    if(run!==_settle||V.page!=='doc'||V.doc!==id||V.act) return;
+    const c=centerCard();
+    if(c) {
+      markLR(c);
+      S.lastDoc=Object.assign({},S.lastDoc,{ id,k: c })
+    }
+  },750);
+  return true
+}
 /* opens the last document where the reader left it */
-function resumeAtStart(){const l=S.lastDoc;if(!l||!S.pos||!S.pos[l.id])return;
- setTimeout(async()=>{const d=find(l.id);if(!d||V.page!=='home'||V.q||getComputedStyle($('#modal')).display!=='none')return;
-  try{await ensureText(docsOfKeys([d.id,...relKeys()]))}catch(e){return}V.ds='';V.feat=false;go('doc',{doc:d.id})},V.rewind?900:100)}
-addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&booted&&V.page==='doc')saveLastRead()});
+function resumeAtStart() {
+  const l=S.lastDoc,e=S.ext&&Date.now()-S.ext.at<18e5&&find(S.ext.id)? S.ext:null;
+  delete S.ext;
+  /* the app was closed while another app (translate, share) was open: go back to that article */
+  if(!e&&(!l||!S.pos||!S.pos[l.id])) return;
+  setTimeout(async () => {
+    const d=find(e? e.id:l.id);
+    if(!d||V.page!=='home'||V.q||getComputedStyle($('#modal')).display!=='none') return;
+    try { await ensureText(docsOfKeys([d.id,...relKeys()])) } catch(x) { return }
+    V.ds='';
+    V.feat=false;
+    go('doc',{ doc: d.id });
+    if(e) {
+      openCard(e.k);
+      settleCard(e.k,'top',e.top)
+    }
+  },V.rewind? 900:100)
+}
+addEventListener('visibilitychange',() => { if(document.visibilityState==='hidden'&&booted&&V.page==='doc') saveLastRead() });
+/* ---------- keep a card where it is on the screen while the page is changed ---------- */
+const cardOf=k => (document.querySelector('.art-t[data-k="'+k+'"]')||document.querySelector('[data-ae="'+k+'"]'))?.closest('.art');
+/* In long documents far-away cards only have estimated heights, so the card is corrected for a short while,
+   also after the estimates come back. A touch, wheel or key from the reader stops it at once. */
+let _settle=0;
+for(const t of ['touchstart','wheel','keydown','pointerdown']) addEventListener(t,() => _settle++,{ passive: true,capture: true });
+function settleCard(k,edge,off) {
+  const root=document.documentElement,id=++_settle,t0=performance.now();
+  let n=0;
+  root.classList.add('rs');
+  const step=() => {
+    if(id!==_settle||V.page!=='doc') return root.classList.remove('rs');
+    const c=cardOf(k);
+    if(c) {
+      const d=c.getBoundingClientRect()[edge]-off;
+      if(Math.abs(d)>1) scrollBy(0,d)
+    }
+    if(++n===6) root.classList.remove('rs');
+    if(performance.now()-t0<700) requestAnimationFrame(step); else root.classList.remove('rs')
+  };
+  step()
+}
+/* call before the change; the returned function puts the card back afterwards */
+function holdCard(k) {
+  const a=cardOf(k),y=scrollY;
+  if(!a) return () => scrollTo(0,y);
+  const r=a.getBoundingClientRect(),head=document.querySelector('.dochead'),
+    /* in a long article whose top is off screen, the reader is near its bottom (where the buttons are) */
+    edge=r.top<(head? head.getBoundingClientRect().bottom:0)? 'bottom':'top',off=r[edge];
+  return () => {
+    scrollTo(0,y);
+    settleCard(k,edge,off)
+  }
+}
+/* editing the whole document from the reading page: remember the place and come back to it */
+function rememberReading(id) {
+  const k=V.act||centerCard(),a=k&&cardOf(k);
+  V.ret=a? { id,k,top: a.getBoundingClientRect().top,ds: V.ds }:{ id,k: '',top: 0,ds: V.ds }
+}
+function returnToReading() {
+  const p=V.ret;
+  V.ret=null;
+  if(!p||!find(p.id)) return false;
+  V.page='doc';
+  V.doc=p.id;
+  V.ds=p.ds;
+  V.edit=null;
+  V.act=null;
+  ensureText(docsOfKeys([p.id,...relKeys()])).then(() => {
+    render();
+    if(p.k) {
+      markLR(p.k);
+      settleCard(p.k,'top',p.top)
+    }
+  });
+  return true
+}
+/* ---------- translate / share: come back to the same article ---------- */
+let _extLeft=false;
+function openCard(k) {
+  ensureKey(k);
+  const a=cardOf(k),t=a&&a.querySelector('.tb');
+  if(!a) return;
+  a.classList.add('act');
+  if(t) t.style.display='flex';
+  V.act=k;
+  markLR(k);
+  syncZfab()
+}
+/* call just before another app or window is opened */
+function leaveForApp() {
+  if(V.page!=='doc'||!V.doc) return;
+  const k=V.act||V.selKey||centerCard(),a=k&&cardOf(k);
+  if(!a) return;
+  _extLeft=false;
+  S.ext={ id: V.doc,k,top: Math.round(a.getBoundingClientRect().top),at: Date.now() };
+  save(true);
+  if(useIdb) persistNow()
+}
+function comeBack() {
+  const e=S.ext;
+  if(!e||V.page!=='doc'||V.doc!==e.id) return;
+  delete S.ext;
+  _extLeft=false;
+  save(true);
+  openCard(e.k);
+  settleCard(e.k,'top',e.top)
+}
+addEventListener('blur',() => { if(S.ext) _extLeft=true });
+document.addEventListener('visibilitychange',() => {
+  if(document.visibilityState==='hidden') { if(S.ext) _extLeft=true } else if(_extLeft) comeBack()
+});
+for(const t of ['focus','pageshow']) addEventListener(t,() => { if(_extLeft) comeBack() });
+/* once the reader touches the page again, the remembered article is no longer needed */
+for(const t of ['touchstart','wheel']) addEventListener(t,() => {
+  if(S.ext) {
+    delete S.ext;
+    _extLeft=false
+  }
+},{ passive: true });
