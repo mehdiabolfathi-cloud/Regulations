@@ -1,0 +1,14 @@
+/* ===== v2.17 reading page ===== */
+.art{position:relative;padding:11px 16px!important;margin:0 0 9px;border-radius:14px;transform:none!important;box-shadow:none;transition:box-shadow .15s,border-color .15s}
+.art-t{padding:0!important;line-height:1.9}
+.mk{position:static!important;display:flex;gap:9px;justify-content:flex-start;margin:0 0 4px;color:var(--ac)}.mk:empty{display:none}
+.art.act,.art.lr.act{border-color:var(--ac);box-shadow:0 0 0 2px color-mix(in srgb,var(--ac) 38%,transparent)}
+.art.lr{box-shadow:none}
+.art.lr::after{content:"";position:absolute;right:5px;top:12px;bottom:12px;width:4px;border-radius:4px;background:var(--ac)}
+.art.hd,.art.hd.lr{border:1px solid color-mix(in srgb,#d98c1f 55%,transparent)}
+.art.hd.act{border-color:var(--ac)}
+.tb{margin-top:10px;padding:0;border-top:0!important;gap:6px;align-items:center}
+.tb .b{margin:0}
+.art-t{content-visibility:visible}
+#arts.cv .art-t{content-visibility:auto}
+@media(hover:none){[data-tip]:focus-visible::after{opacity:0;visibility:hidden}[data-tip].tip-on:focus-visible::after{opacity:1;visibility:visible}}
