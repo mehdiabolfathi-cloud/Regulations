@@ -1,0 +1,42 @@
+"""Backup buttons and other settings live in settings; the old backup page is «app information»."""
+exec(open(__file__.replace('test_settings','test_boot')).read().split('\nasync def main')[0])
+async def main():
+  async with async_playwright() as p:
+    b=await p.chromium.launch();c=await b.new_context(service_workers='block',viewport={'width':390,'height':800},accept_downloads=True);await c.add_init_script('delete window.showSaveFilePicker');a=await c.new_page();errs=[];a.on('pageerror',lambda e:errs.append(str(e)));w=a.wait_for_timeout
+    await a.goto(U);await w(2500)
+    await a.evaluate("""S.docs=[{id:'a',title:'T',type:'قانون',cat:'',links:[],atts:[],_mig:1,text:'ماده ۱- متن'}];render();save()""")
+    await a.evaluate("go('settings')");await w(600)
+    names=await a.evaluate("[...document.querySelectorAll('.accb b')].map(e=>e.textContent)");ok(names[-3:]==['پشتیبان‌گیری','حالت نمایشی','سایر تنظیمات'],'section order %r'%names)
+    await a.click('[data-a=acc][data-v=backup]');await w(400)
+    t=await a.evaluate("[...document.querySelectorAll('.trio .stile>span')].map(e=>e.textContent)");ok(t==['ذخیره فایل پشتیبان','ارسال / ذخیره در فضای ابری','پشتیبان کم‌حجم‌تر','بازیابی از فایل پشتیبان'],'four buttons %r'%t)
+    xs=await a.evaluate("[...document.querySelectorAll('.trio .stile')].map(e=>Math.round(e.getBoundingClientRect().x))");ok(xs==sorted(xs,reverse=True),'right to left %r'%xs)
+    await a.screenshot(path='/tmp/s1.png')
+    async with a.expect_download() as d:
+        await a.click('[data-a=bk]')
+    path=await (await d.value).path();ok(os.path.getsize(path)>100,'backup file saved')
+    await w(800);await a.evaluate("S.docs=[];render()");await a.set_input_files('#rf',files=[{'name':'b.zip','mimeType':'application/zip','buffer':open(path,'rb').read()}]);await w(1500)
+    for i in range(2):
+        if await a.locator('#mb0').is_visible(): await a.click('#mb0');await w(1200)
+    ok(await a.evaluate('S.docs.length')==1,'restore from settings')
+    await a.evaluate("V.sa='';document.getElementById('modal').style.display='none';render()");await a.click('[data-a=acc][data-v=other]');await w(400)
+    await a.screenshot(path='/tmp/s2.png')
+    for k in ['cache','auto','file','notif']:
+        await a.click('.sohelp[data-v=%s]'%k);await w(200);m=await a.inner_text('#modal');ok(len(m)>60 and '<' not in m,'help without tags '+k)
+        await a.get_by_text('متوجه شدم').click();await w(200)
+    await a.click('[data-a=so][data-v=auto]');await w(300);ok(await a.locator('[data-a=pickauto]').count()==1,'automatic backup controls')
+    await a.click('[data-a=so][data-v=notif]');await w(300);r0=await a.evaluate('!!S.rem');await a.evaluate("window.Notification={permission:'default',requestPermission(){this.permission='granted';return Promise.resolve('granted')}};S.rem=true;render()");await w(300)
+    ok(not await a.is_checked('#rem'),'reminder off while notifications are not allowed');await a.click('#rem');await w(500);ok(await a.is_checked('#rem') and await a.evaluate("S.rem&&Notification.permission==='granted'"),'switch turns reminder on and asks permission')
+    await a.click('#rem');await w(300);ok(not await a.evaluate('S.rem'),'reminder off again')
+    ys=await a.evaluate("[...document.querySelectorAll('.trio .stile>svg')].map(e=>Math.round(e.getBoundingClientRect().y))");ok(len(set(ys))==1,'icons aligned %r'%ys)
+    await a.click('#warnf');await w(300);ok(await a.evaluate('S.warnFull===true'),'storage warning switch')
+    await a.screenshot(path='/tmp/s3.png')
+    await a.evaluate("document.getElementById('modal').style.display='none';navigator.storage.estimate=async()=>({usage:95,quota:100});_spaceWarned=false;checkSpace()");await w(500);ok('۹۰' in await a.inner_text('#modal'),'warning at 90 percent');await a.click('#mb0')
+    await a.evaluate("V.sa='';go('settings');V.sa='backup';render()");await w(400)
+    ys=await a.evaluate("[...document.querySelectorAll('.trio .stile>svg')].map(e=>Math.round(e.getBoundingClientRect().y))");ok(len(set(ys))==1,'backup icons aligned %r'%ys)
+    await a.evaluate("go('home')");await w(400);await a.click('.logobtn');await w(500);ok(await a.evaluate('V.menu') and 'قوانین و مقررات من' in await a.inner_text('#menu .mh'),'logo opens the menu');await a.screenshot(path='/tmp/s4.png')
+    await a.mouse.click(30,400);await w(300);ok(not await a.evaluate('V.menu'),'tap outside closes the menu')
+    await a.evaluate("go('backup')");await w(700);t=await a.evaluate("[...document.querySelectorAll('#app .card .kv b')].map(e=>e.textContent)")
+    ok(t==['محتوای برنامه','فضای مصرفی','آخرین پشتیبان','همگام‌سازی'],'information page %r'%t)
+    ok(not errs,'no page errors %s'%errs[:2])
+  srv.shutdown()
+asyncio.run(main());sys.exit(bool(fails))

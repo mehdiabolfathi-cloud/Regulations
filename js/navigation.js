@@ -41,10 +41,10 @@ if(V.page==='doc'&&V.doc) {
   }
 },{ passive: true });
 function go(p,o={}) {
+  armBack();
   V.ret=null;
   if(V.page==='doc') saveLastRead();
   V.st.push({ p: V.page,doc: V.doc,sy: scrollY,pos: V.page==='doc'&&S.pos? S.pos[V.doc]:null });
-  try { history.pushState({ n: V.st.length },'') } catch(e) { V.hs=false }
   leaveSettings(p);
   V.page=p;
   if(o.doc) V.doc=o.doc;
@@ -81,7 +81,61 @@ function goBack() {
   } else scrollRestore(x? x.sy:0);
   saveLastRead(true)
 }
-let exitBackArmed=false,exitBackTimer=null;
+/* ---------- the phone's back button / gesture ----------
+   Pages are changed only with the app's own buttons and menus. One "guard" history entry is kept in front of
+   the app: a back press leaves it, at most closes an open menu or window, and steps forward onto it again.
+   It is added only on a real tap, because Chrome ignores history entries added without one. */
+const onGuard=() => !!(history.state&&history.state.guard);
+/* first layer: on Android Chrome a CloseWatcher receives the back press itself, so no page is left at all.
+   One may be made without a tap, and a new one is made each time it has been used. */
+let _cw=null;
+function watchBack() {
+  if(_cw||!window.CloseWatcher||V.leaving||exitOpen()) return;
+  try {
+    _cw=new CloseWatcher();
+    _cw.onclose=() => {
+      _cw=null;
+      closeOverlay();
+      setTimeout(watchBack,0)
+    }
+  } catch(e) { _cw=null }
+}
+function unwatchBack() {
+  if(_cw) _cw.destroy();
+  _cw=null
+}
+/* second layer, for browsers without it: the guard history entry */
+function armBack() {
+  watchBack();
+  if(onGuard()||V.leaving||V.rewind||exitOpen()) return;
+  try { history.pushState({ guard: 1 },'') } catch(e) { }
+}
+/* both phases, so that a handler which stops the event cannot leave the app unguarded */
+for(const t of ['pointerup','click','keydown']) {
+  addEventListener(t,armBack,true);
+  addEventListener(t,armBack)
+}
+addEventListener('pageshow',watchBack);
+/* closes the top-most menu or window, if any */
+function closeOverlay() {
+  const shown=id => { const e=document.getElementById(id); return e&&getComputedStyle(e).display!=='none'? e:null };
+  const m=shown('modal');
+  if(m) {
+    const no=m.querySelector('#mno');
+    if(no) no.click(); else m.style.display='none';
+    return true
+  }
+  const box=document.getElementById('partsbox');
+  if(box) { box.remove(); return true }
+  const pv=shown('pv');
+  if(pv) { pv.style.display='none'; return true }
+  if(V.menu) {
+    V.menu=false;
+    renderMenu();
+    return true
+  }
+  return false
+}
 addEventListener('popstate',() => {
   if(V.rewind) {
     V.rewind=false;
@@ -98,16 +152,9 @@ addEventListener('popstate',() => {
     leaveApp();
     return
   }
-  if(V.page==='settings'&&V.edit) {
-    try { history.pushState({ n: V.st.length },'') } catch(e) { }
-    leave();
-    return
-  }
-  if(!V.st.length) {
-    showExit();
-    return
-  }
-  goBack()
+  if(onGuard()) return;
+  closeOverlay();
+  try { history.forward() } catch(e) { }
 });
 const LOGO2='<span class="lg lg-m" aria-hidden="true"></span>';
 function renderMenu() {
@@ -116,5 +163,5 @@ function renderMenu() {
   if(!V.menu) return;
   const nt=THEMES.find(x => x[0]===nextTheme()),
     it=(v,i,t) => `<button class="mi" data-a="m" data-v="${v}">${ic(i,20)} ${t}</button>`;
-  m.innerHTML=`<div class="pn" data-a="noop"><div class="mh"><button class="b s ib" data-a="mclose" title="بستن فهرست">${ic('menu',20)}</button>${LOGO2}</div>${it('home','home','خانه')}${S.lastDoc&&find(S.lastDoc.id)? it('lastread','history','آخرین مطالعه'):''}${it('advsearch','search','جستجوی پیشرفته')}${it('marks','bm','نشانه‌ها')}${it('notes','note','یادداشت‌ها')}${it('links','link','پیوندها')}${it('settings','gear','تنظیمات')}${it('theme',nt[2],'حالت '+nt[1])}${it('backup','cloud','پشتیبان‌گیری')}${it('exit','exit','خروج از برنامه')}<div class="menu-ver">نسخه ۲.۲۰.۱</div></div>`
+  m.innerHTML=`<div class="pn" data-a="noop"><div class="mh"><b class="mttl">قوانین و مقررات من</b>${LOGO2}</div>${it('home','home','خانه')}${S.lastDoc&&find(S.lastDoc.id)? it('lastread','history','آخرین مطالعه'):''}${it('advsearch','search','جستجوی پیشرفته')}${it('marks','bm','نشانه‌ها')}${it('notes','note','یادداشت‌ها')}${it('links','link','پیوندها')}${it('settings','gear','تنظیمات')}${it('theme',nt[2],'حالت '+nt[1])}${it('backup','info','اطلاعات برنامه')}${it('exit','exit','خروج از برنامه')}<div class="menu-ver">نسخه ${fa(APP_VERSION)}</div></div>`
 }

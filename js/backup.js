@@ -160,7 +160,7 @@ async function runAuto() {
   }
   S.auto.last=Date.now();
   save(true);
-  if(V.page==='backup') render()
+  if(V.page==='backup'||V.page==='settings') render()
 }
 async function notify(t,b) {
   try {
@@ -178,8 +178,19 @@ function checkRemind() {
   if(S.lc>(S.lbt||0)&&n-(S.lbt||S.born)>=864e6&&n-(S.ln||0)>864e5) {
     S.ln=n;
     save(true);
-    notify('یادآوری پشتیبان‌گیری','ده روز یا بیشتر از آخرین پشتیبان‌گیری گذشته است. از فهرست ← پشتیبان‌گیری فایل پشتیبان بگیرید.')
+    notify('یادآوری پشتیبان‌گیری','ده روز یا بیشتر از آخرین پشتیبان‌گیری گذشته است. از فهرست ← تنظیمات ← پشتیبان‌گیری فایل پشتیبان بگیرید.')
   }
+}
+/* in-app warning when 90% of the space the browser allows the app is used; once per start */
+let _spaceWarned=false;
+async function checkSpace() {
+  if(!S.warnFull||_spaceWarned) return;
+  try {
+    const e=await navigator.storage.estimate();
+    if(!e.quota||e.usage/e.quota<.9||getComputedStyle($('#modal')).display!=='none') return;
+    _spaceWarned=true;
+    askN('حافظه‌ی برنامه بیش از ۹۰ درصد پر شده است. از «تنظیمات ← پشتیبان‌گیری» فایل پشتیبان ذخیره کنید و فضای دستگاه را خالی کنید.',[['متوجه شدم',null,'s']])
+  } catch(err) { }
 }
 async function autoTick() {  
 try {
@@ -187,7 +198,8 @@ try {
       await runAuto();
       await autoToDevice()
     }
-    checkRemind()
+    checkRemind();
+    checkSpace()
   } catch(e) { }
 }
 

@@ -1239,6 +1239,35 @@ label.pickopt{
   outline:2px solid var(--pr);
   outline-offset:2px
 }
+.art.hd.bk{
+  background:rgba(46,139,87,.16);
+  border-color:rgba(46,139,87,.55);
+  border-right:5px solid #2e8b57
+}
+.art.lr.hd.bk{
+  border-right-color:var(--ac)
+}
+.art-t .bkl{
+  display:block;
+  font-weight:700;
+  background:rgba(46,139,87,.18);
+  border-right:4px solid #2e8b57;
+  border-radius:6px;
+  padding:2px 8px;
+  white-space:pre-wrap
+}
+/* groups of cards in very long documents (the side padding keeps card shadows from being cut off) */
+.ag{
+  content-visibility:auto;
+  margin:0 -6px;
+  padding:0 6px
+}
+.ag:has(.art.act){
+  content-visibility:visible
+}
+.rs .ag{
+  content-visibility:visible
+}
 
 /* ===== v2.12 dialogs, popovers, forms, settings ===== */
 #modal{
@@ -1897,6 +1926,112 @@ input:focus,select:focus,textarea:focus{
 #arts{
   padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))
 }
+/* backup and other-settings buttons inside settings: same four-column row as the other sections */
+.trio .b.stile{
+  height:auto;
+  min-height:92px;
+  text-align:center;
+  line-height:1.5;
+  font-size:12px
+}
+.trio .stile small{
+  font-size:10px;
+  font-weight:400;
+  opacity:.8
+}
+.trio label.stile{
+  display:flex;
+  align-items:center;
+  cursor:pointer
+}
+.stile.on{
+  outline:2px solid var(--tx);
+  outline-offset:-4px
+}
+.socell{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:5px
+}
+.socell .stile{
+  width:100%;
+  flex:1
+}
+.sohelp{
+  width:30px;
+  height:30px;
+  border-radius:50%;
+  border:1px solid var(--bd);
+  background:transparent;
+  color:var(--pr);
+  font:700 15px/1 inherit
+}
+/* every button starts its icon at the same height, whatever the length of its text */
+.trio .b.stile{
+  justify-content:flex-start;
+  padding-top:14px;
+  margin:0;
+  box-sizing:border-box
+}
+.trio .stile>svg{
+  flex:none
+}
+.sohelp{
+  width:38px;
+  height:38px;
+  font-size:22px
+}
+.swrow{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin:12px 0
+}
+input[type=checkbox].sw{
+  -webkit-appearance:none;
+  appearance:none;
+  flex:none;
+  width:46px;
+  height:26px;
+  margin:0;
+  padding:0;
+  border:0;
+  border-radius:13px;
+  background:#9aa5b1;
+  position:relative;
+  cursor:pointer
+}
+input[type=checkbox].sw::after{
+  content:"";
+  position:absolute;
+  top:3px;
+  right:3px;
+  width:20px;
+  height:20px;
+  border-radius:50%;
+  background:#fff;
+  transition:right .15s
+}
+input[type=checkbox].sw:checked{
+  background:var(--pr)
+}
+input[type=checkbox].sw:checked::after{
+  right:23px
+}
+.mttl{
+  font-size:14px;
+  white-space:nowrap
+}
+.logobtn{
+  border:0;
+  background:none;
+  padding:0;
+  margin:0;
+  display:flex;
+  cursor:pointer
+}
 
 /* ===== v2.17 reading page ===== */
 .art{
@@ -1985,7 +2120,9 @@ input:focus,select:focus,textarea:focus{
 <button id="quickadd" type="button" data-a="quickadd" data-tip="افزودن مقرره" aria-label="افزودن مقرره">+</button>
 <div id="modal" role="dialog" aria-modal="true"></div>
 <div id="seltb"><button data-a="sa" data-v="cp" title="کپی"></button><button data-a="sa" data-v="tr" title="ترجمه"></button><button data-a="sa" data-v="sh" title="اشتراک"></button></div>
-<script>
+<script>/* for every release change this, version.json and the cache name in sw.js together */
+const APP_VERSION='2.20.4';
+
 const TYPES=['قانون','آیین‌نامه','تصویب‌نامه','رأی','بخشنامه','دستورالعمل','ابلاغیه','نظریه','سایر'];
 const LANGS={ en: 'انگلیسی',fr: 'فرانسوی',fa: 'فارسی',ar: 'عربی' };
 let S={
@@ -2003,6 +2140,7 @@ let S={
   born: 0,
   ln: 0,
   rem: true,
+  warnFull: false,
   auto: { mode: 'off',time: '20:00',hours: 24,last: 0 },
   autoList: [],
   tl: 'en',
@@ -2386,6 +2524,10 @@ function toast(m) {
 }
 /* ---------- icons ---------- */
 const IC={
+  bell: '<path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/>',
+  info: '<circle cx="12" cy="12" r="10"/><path d="M12 16v-5M12 8h.01"/>',
+  sync: '<path d="M21 3v6h-6M3 21v-6h6"/><path d="M3.5 9a9 9 0 0 1 14.85-3.36L21 9M3 15l2.65 3.36A9 9 0 0 0 20.5 15"/>',
+  sliders: '<path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/>',
   swap: '<path d="M7 4v16M3 8l4-4 4 4M17 20V4M13 16l4 4 4-4"/>',
   menu: '<path d="M4 6h16M4 12h16M4 18h16"/>',
   back: '<path d="M5 12h14M13 6l6 6-6 6"/>',
@@ -2541,7 +2683,8 @@ const docsOfKeys=keys => {
 };
 const relKeys=() => Object.entries(S.rel||{}).flatMap(([k,v]) => [k,...v]);
 function textNeeds(page=V.page,id=V.doc) {
-  if(page==='home') return SX.w||!SX.dead? []:S.docs;
+  /* both searches read article text inside the worker */
+  if(page==='home'||page==='advsearch') return SX.w||!SX.dead? []:S.docs;
   if(page==='doc') return docsOfKeys([id,...relKeys()]);
   if(page==='notes') return docsOfKeys(Object.keys(S.notes||{}));
   if(page==='marks'||page==='bm') return docsOfKeys(Object.keys(S.bm||{}));
@@ -2554,7 +2697,7 @@ function deferRender() {
   return true
 }
 /* buttons: load what the action may read before it runs */
-const NO_TEXT=new Set(['type','more','mvt','mv','pickhomecat','theme','notif','appclose','clrcache']);
+const NO_TEXT=new Set(['type','more','mvt','mv','pickhomecat','theme','notif','appclose','clrcache','aqsearch','aqmore','so','sohelp','checkupdate']);
 async function loadForAction(name,v) {
   if(NO_TEXT.has(name)) return true;
   const one=v&&S.docs.find(d => d.id===idOfKey(v));
@@ -2621,7 +2764,7 @@ let V={
   rk: '',
   rq: '',
   rPick: '',
-  aq: { t: '',sim: '',n: '',fromMonth: '',fromYear: '',toMonth: '',toYear: '',dateKind: 'doc',types: [] },
+  aq: { t: '',n: '',src: '',fromMonth: '',fromYear: '',toMonth: '',toYear: '',dateKind: 'doc',types: [] },
   aqApplied: null,
   mselected: [],
   mcat: '',
@@ -2684,7 +2827,17 @@ applyFont();
 const BLK=/^[\s\u200b-\u200f\u202a-\u202e\u2060\ufeff\u00a0]*$/,
   KWD=/^[\s\u200b-\u200f\u202a-\u202e\u2060\ufeff]*(?:ماده[\s\u200c]*واحده|ماده|اصل)(?=$|[\s\d۰-۹٠-٩\-–—:.)(\/«»])/;
 const PFX=/^([\s\u200b-\u200f\ufeff]*ماده(?=$|[\s\d۰-۹٠-٩\-_–—:.)(\/«»])(?:[\s\u200c]*واحده|[\s\u200c]*[\d۰-۹٠-٩]+(?:[\s\u200c]*(?:مکرر|الحاقی|اصلاحی|الحاقیه))?)?[\s\u200c]*[\-_:–—]?)/;
+const BOOK=/^[\s\u200b-\u200f\u202a-\u202e\ufeff]*[کك]تاب(?=$|[\s\d۰-۹٠-٩\-–—:.)(\/«»])/;
+/* display only: the text and the article numbering stay exactly as they are */
+const bookLines=(html,a) => {
+  const src=a.split('\n'),out=html.split('\n');
+  if(src.length<2||src.length!==out.length) return html;
+  return out.map((l,i) => i&&src[i].trim().length<60&&!/[.؛;]$/.test(src[i].trim())&&BOOK.test(src[i])? '<span class="bkl">'+l+'</span>':l).join('\n')
+};
 function cardHtml(a,q) {
+  return bookLines(cardHtml0(a,q),a)
+}
+function cardHtml0(a,q) {
   const m=PFX.exec(a);
   if(!m) return hq(a,q);
   const n=m[1].length;
@@ -2703,9 +2856,8 @@ function markLR(k) {
   if(t) t.closest('.art').classList.add('lr')
 }
 function topCard() {
-  const els=document.querySelectorAll('.art-t');
+  const d=document.querySelector('.dochead'),hh=Math.max(0,d? d.getBoundingClientRect().bottom:0)+2,els=cardsFrom(hh);
   if(!els.length) return '';
-  const d=document.querySelector('.dochead'),hh=Math.max(0,d? d.getBoundingClientRect().bottom:0)+2;
   let lo=0,hi=els.length-1,r=els.length-1;
   while(lo<=hi) {
     const m=(lo+hi)>>1;
@@ -2898,10 +3050,10 @@ if(V.page==='doc'&&V.doc) {
   }
 },{ passive: true });
 function go(p,o={}) {
+  armBack();
   V.ret=null;
   if(V.page==='doc') saveLastRead();
   V.st.push({ p: V.page,doc: V.doc,sy: scrollY,pos: V.page==='doc'&&S.pos? S.pos[V.doc]:null });
-  try { history.pushState({ n: V.st.length },'') } catch(e) { V.hs=false }
   leaveSettings(p);
   V.page=p;
   if(o.doc) V.doc=o.doc;
@@ -2938,7 +3090,61 @@ function goBack() {
   } else scrollRestore(x? x.sy:0);
   saveLastRead(true)
 }
-let exitBackArmed=false,exitBackTimer=null;
+/* ---------- the phone's back button / gesture ----------
+   Pages are changed only with the app's own buttons and menus. One "guard" history entry is kept in front of
+   the app: a back press leaves it, at most closes an open menu or window, and steps forward onto it again.
+   It is added only on a real tap, because Chrome ignores history entries added without one. */
+const onGuard=() => !!(history.state&&history.state.guard);
+/* first layer: on Android Chrome a CloseWatcher receives the back press itself, so no page is left at all.
+   One may be made without a tap, and a new one is made each time it has been used. */
+let _cw=null;
+function watchBack() {
+  if(_cw||!window.CloseWatcher||V.leaving||exitOpen()) return;
+  try {
+    _cw=new CloseWatcher();
+    _cw.onclose=() => {
+      _cw=null;
+      closeOverlay();
+      setTimeout(watchBack,0)
+    }
+  } catch(e) { _cw=null }
+}
+function unwatchBack() {
+  if(_cw) _cw.destroy();
+  _cw=null
+}
+/* second layer, for browsers without it: the guard history entry */
+function armBack() {
+  watchBack();
+  if(onGuard()||V.leaving||V.rewind||exitOpen()) return;
+  try { history.pushState({ guard: 1 },'') } catch(e) { }
+}
+/* both phases, so that a handler which stops the event cannot leave the app unguarded */
+for(const t of ['pointerup','click','keydown']) {
+  addEventListener(t,armBack,true);
+  addEventListener(t,armBack)
+}
+addEventListener('pageshow',watchBack);
+/* closes the top-most menu or window, if any */
+function closeOverlay() {
+  const shown=id => { const e=document.getElementById(id); return e&&getComputedStyle(e).display!=='none'? e:null };
+  const m=shown('modal');
+  if(m) {
+    const no=m.querySelector('#mno');
+    if(no) no.click(); else m.style.display='none';
+    return true
+  }
+  const box=document.getElementById('partsbox');
+  if(box) { box.remove(); return true }
+  const pv=shown('pv');
+  if(pv) { pv.style.display='none'; return true }
+  if(V.menu) {
+    V.menu=false;
+    renderMenu();
+    return true
+  }
+  return false
+}
 addEventListener('popstate',() => {
   if(V.rewind) {
     V.rewind=false;
@@ -2955,16 +3161,9 @@ addEventListener('popstate',() => {
     leaveApp();
     return
   }
-  if(V.page==='settings'&&V.edit) {
-    try { history.pushState({ n: V.st.length },'') } catch(e) { }
-    leave();
-    return
-  }
-  if(!V.st.length) {
-    showExit();
-    return
-  }
-  goBack()
+  if(onGuard()) return;
+  closeOverlay();
+  try { history.forward() } catch(e) { }
 });
 const LOGO2='<span class="lg lg-m" aria-hidden="true"></span>';
 function renderMenu() {
@@ -2973,34 +3172,14 @@ function renderMenu() {
   if(!V.menu) return;
   const nt=THEMES.find(x => x[0]===nextTheme()),
     it=(v,i,t) => `<button class="mi" data-a="m" data-v="${v}">${ic(i,20)} ${t}</button>`;
-  m.innerHTML=`<div class="pn" data-a="noop"><div class="mh"><button class="b s ib" data-a="mclose" title="بستن فهرست">${ic('menu',20)}</button>${LOGO2}</div>${it('home','home','خانه')}${S.lastDoc&&find(S.lastDoc.id)? it('lastread','history','آخرین مطالعه'):''}${it('advsearch','search','جستجوی پیشرفته')}${it('marks','bm','نشانه‌ها')}${it('notes','note','یادداشت‌ها')}${it('links','link','پیوندها')}${it('settings','gear','تنظیمات')}${it('theme',nt[2],'حالت '+nt[1])}${it('backup','cloud','پشتیبان‌گیری')}${it('exit','exit','خروج از برنامه')}<div class="menu-ver">نسخه ۲.۲۰.۱</div></div>`
+  m.innerHTML=`<div class="pn" data-a="noop"><div class="mh"><b class="mttl">قوانین و مقررات من</b>${LOGO2}</div>${it('home','home','خانه')}${S.lastDoc&&find(S.lastDoc.id)? it('lastread','history','آخرین مطالعه'):''}${it('advsearch','search','جستجوی پیشرفته')}${it('marks','bm','نشانه‌ها')}${it('notes','note','یادداشت‌ها')}${it('links','link','پیوندها')}${it('settings','gear','تنظیمات')}${it('theme',nt[2],'حالت '+nt[1])}${it('backup','info','اطلاعات برنامه')}${it('exit','exit','خروج از برنامه')}<div class="menu-ver">نسخه ${fa(APP_VERSION)}</div></div>`
 }
 /* ---------- views ---------- */
 const pageHead=(t,a,ex) => `<div class="ph"><button class="b s bk" data-a="${a}" data-tip="بازگشت" aria-label="بازگشت" style="height:34px;padding:0 10px">${ic('back',20)}</button><span class="ptitle" style="${t.length>14? 'font-size:18px;padding:0 70px':''}">${t}</span>${ex? `<span class="ex mu">${ex}</span>`:''}</div>`;
+/* the home box searches titles only; article text is searched from the advanced search page */
 function visDocs() {
-  const q=V.q.trim(),
-    qs=q.length>=3,
-    base=S.docs.filter(d => (!V.type||d.type===V.type)&&(!V.cat||d.cat===V.cat));
-  V.searching=false;
-  if(qs&&sxWorker()) {
-    const r=sxFind(q);
-    if(!r) {
-      V.searching=true;
-      return []
-    }
-    return base.filter(d => r.has(d.id)).map(d => {
-      const x=r.get(d.id),m=x.top.slice();
-      m.length=x.c;
-      return { d,m }
-    })
-  }
-  /* fallback where workers are not available */
-  return base.map(d => {
-    if(!qs) return { d,m: [] };
-    const tm=searchHas(d.title+numStr(d)+(d.other||'')+(d.source||''),q),
-      m=artsOf(d.text).filter(a => searchHas(a,q));
-    return (tm||m.length)? { d,m }:null
-  }).filter(Boolean)
+  const q=V.q.trim();
+  return S.docs.filter(d => (!V.type||d.type===V.type)&&(!V.cat||d.cat===V.cat)&&(!q||searchHas(d.title,q))).map(d => ({ d,m: [] }))
 }
 const snip=(a,q) => {
   const re=qre(q),
@@ -3021,10 +3200,10 @@ function homeLimit() {
 }
 function homeView() {
   const q=V.q.trim(),l=visDocs();
-  return `<div class="top htop"><span class="lg lg-s" aria-hidden="true"></span><div class="sbox">${ic('search',16)}<input id="q" class="srch sm" placeholder="جستجو در قوانین و مقررات" value="${esc(V.q)}"></div><span class="cnt">${fa(l.length)} مورد</span></div>
+  return `<div class="top htop"><button class="logobtn" data-a="menu" aria-label="باز کردن فهرست"><span class="lg lg-s" aria-hidden="true"></span></button><div class="sbox">${ic('search',16)}<input id="q" class="srch sm" placeholder="جستجو در عناوین قوانین و مقررات" value="${esc(V.q)}"></div><span class="cnt">${fa(l.length)} مورد</span></div>
  <div class="chips"><span class="chip ${!V.type? 'on':''}" data-a="type" data-v="">همه</span>${TYPES.map(t => `<span class="chip ${V.type===t? 'on':''}" data-a="type" data-v="${t}">${t}</span>`).join('')}</div>
  <div class="row nw" style="margin:0 0 4px"><button class="fl" style="flex:1;text-align:right;height:36px" data-a="pickhomecat">${esc(V.cat||'دسته‌بندی موضوعی')}　⌄</button><button class="fl fli ${V.mv? 'on':''}" data-a="mvt" data-tip="جابجایی" aria-label="جابجایی">${ic('swap',16)}</button></div>`+
-    (l.slice(0,homeLimit()).map(({ d,m },n) => `<div class="card dc" data-a="open" data-v="${d.id}"><div class="row nw"><div style="flex:1;min-width:0"><span class="tag">${esc(d.type)}</span><b class="ttlbig">${hq(d.title,q)}</b><div class="mu" style="font-size:11.5px;line-height:1.5">${esc(meta(d))}</div></div>${V.mv? `<div class="row nw">${n>0? IB('mv',d.id+':u','up','بالا'):''}${n<l.length-1? IB('mv',d.id+':d','down','پایین'):''}</div>`:''}</div>${m.length? `<div class="mu" style="margin-top:2px">${fa(m.length)} ماده مطابق جستجو</div>`+m.slice(0,3).map(a => `<div style="font-size:13px;border-top:1px dashed var(--bd);padding-top:2px;margin-top:2px">${snip(a,q)}</div>`).join('')+(m.length>3? `<div class="mu">و ${fa(m.length-3)} مورد دیگر…</div>`:''):''}</div>`).join('')+(l.length>V.lim? `<button class="b s" data-a="more">نمایش بیشتر (${fa(l.length-V.lim)})</button>`:'')||(V.searching? '<p class="mu">در حال جستجو…</p>':'')||'<p class="mu">موردی نیست. از فهرست ← تنظیمات ← افزودن، مقررات اضافه کنید.</p>');
+    (l.slice(0,homeLimit()).map(({ d,m },n) => `<div class="card dc" data-a="open" data-v="${d.id}"><div class="row nw"><div style="flex:1;min-width:0"><span class="tag">${esc(d.type)}</span><b class="ttlbig">${hq(d.title,q)}</b><div class="mu" style="font-size:11.5px;line-height:1.5">${esc(meta(d))}</div></div>${V.mv? `<div class="row nw">${n>0? IB('mv',d.id+':u','up','بالا'):''}${n<l.length-1? IB('mv',d.id+':d','down','پایین'):''}</div>`:''}</div>${m.length? `<div class="mu" style="margin-top:2px">${fa(m.length)} ماده مطابق جستجو</div>`+m.slice(0,3).map(a => `<div style="font-size:13px;border-top:1px dashed var(--bd);padding-top:2px;margin-top:2px">${snip(a,q)}</div>`).join('')+(m.length>3? `<div class="mu">و ${fa(m.length-3)} مورد دیگر…</div>`:''):''}</div>`).join('')+(l.length>V.lim? `<button class="b s" data-a="more">نمایش بیشتر (${fa(l.length-V.lim)})</button>`:'')||(V.q.trim()? '<p class="mu">عنوانی پیدا نشد. برای جستجو در متن مواد به «جستجوی پیشرفته» بروید.</p>':'')||'<p class="mu">موردی نیست. از فهرست ← تنظیمات ← افزودن، مقررات اضافه کنید.</p>');
 }
 /* normalised copies of every article, built once per document (keeps typing in the search box fast) */
 const _ai=new Map();
@@ -3073,7 +3252,7 @@ const introCard=(d,lrk) => {
   const t=introOf(d);
   if(!t) return '';
   const k=d.id+'_i',act=V.act===k,full=act||V.on[k]||(S.rel[k]||[]).length;
-  return `<div class="art hd intro${act? ' act':''}${lrk===k? ' lr':''}"><div class="mk">${mkHtml(k)}</div><div class="art-t" data-k="${k}"><div style="white-space:pre-wrap;line-height:1.85">${esc(t)}</div></div>${full? cardExtra(k,-1,act):''}</div>`
+  return `<div class="art hd intro${BOOK.test(t)? ' bk':''}${act? ' act':''}${lrk===k? ' lr':''}"><div class="mk">${mkHtml(k)}</div><div class="art-t" data-k="${k}"><div style="white-space:pre-wrap;line-height:1.85">${esc(t)}</div></div>${full? cardExtra(k,-1,act):''}</div>`
 };
 function artsPart(d) {
   const q=V.ds.trim(),
@@ -3085,6 +3264,14 @@ function artsPart(d) {
     nn=qs? nsp(n):'',
     rq=qs? qreM(q):null;
   let hits=0,out='';
+  /* long documents: cards are put in groups, and the browser only draws the groups near the screen */
+  let grp='',gn=0,gh=0;
+  const flush=() => {
+    if(!gn) return;
+    out+=`<div class="ag" style="contain-intrinsic-size:auto ${Math.round(gh)}px">${grp}</div>`;
+    grp='';
+    gn=gh=0
+  };
   const last=arts.length-1,
     big=arts.length>600,
     cpl=Math.max(10,Math.floor((innerWidth-72)/(S.zoom*.5))),
@@ -3098,8 +3285,14 @@ function artsPart(d) {
       while((m=rq.exec(a))&&m[0]) hits++
     }
     const act=V.act===k,full=act||V.on[k]||(S.rel[k]||[]).length;
-    out+=`<div class="art${act? ' act':''}${lrk===k? ' lr':''}${(HD2.test(a)||i===last)? ' hd':''}"><div class="mk">${mkHtml(k)}</div><div class="art-t" data-k="${k}"${big? ` style="--h:${Math.round(Math.max(1,Math.ceil(a.length/cpl))*lh)}px;contain-intrinsic-size:auto calc(var(--h)*var(--cr,1))"`:''}>${cardHtml(a,q)}</div>${full? cardExtra(k,i,act):''}</div>`
+    const card=`<div class="art${act? ' act':''}${lrk===k? ' lr':''}${BOOK.test(a)? ' hd bk':(HD2.test(a)||i===last)? ' hd':''}"><div class="mk">${mkHtml(k)}</div><div class="art-t" data-k="${k}"${big? ` style="--h:${Math.round(Math.max(1,Math.ceil(a.length/cpl))*lh)}px;contain-intrinsic-size:auto calc(var(--h)*var(--cr,1))"`:''}>${cardHtml(a,q)}</div>${full? cardExtra(k,i,act):''}</div>`;
+    if(!big) { out+=card; continue }
+    grp+=card;
+    /* estimated card: its text, padding and the gap below it */
+    gh+=Math.max(1,Math.ceil(a.length/cpl))*lh+33;
+    if(++gn===40) flush()
   }
+  flush();
   return { html: (qs? '':introCard(d,lrk))+(out||'<p class="mu">ماده‌ای مطابق جستجو نیست</p>'),hits: hits,qs: qs }
 }
 function docView() {
@@ -3213,10 +3406,21 @@ function advView() {
     const mm=+nrm(String(m||'')),yy=+nrm(String(y||''));
     return mm>=1&&mm<=12&&yy>=1300&&yy<=1600? yy*100+mm:0
   };
+  /* title or article text; article text is searched from three letters on */
+  const t=ap&&ap.hasId? ap.t.trim():'',deep=t.length>=3;
+  let waiting=false,found=null;
+  if(deep&&sxWorker()) {
+    found=sxFind(t);
+    waiting=!found&&!SX.dead
+  }
+  const hits=d => {
+    if(!deep||waiting) return { c: 0,top: [] };
+    if(found) return found.get(d.id)||{ c: 0,top: [] };
+    const m=artsOf(d.text).filter(a => searchHas(a,t));
+    return { c: m.length,top: m.slice(0,3) }
+  };
   const res=ap&&ap.hasId? S.docs.filter(d => {
-    const title=normFa(d.title),exact=normFa(ap.t),similar=normFa(ap.sim);
-    if(exact&&!title.includes(exact)) return false;
-    if(similar&&!title.includes(similar)) return false;
+    if(ap.src.trim()&&!searchHas(d.source||'',ap.src)) return false;
     if(ap.n.trim()) {
       const hay=normFa([numStr(d),d.other].filter(Boolean).join(' '));
       if(!hay.includes(normFa(ap.n))) return false
@@ -3228,18 +3432,27 @@ function advView() {
     if(L&&val<L) return false;
     if(H&&val>H) return false;
     return true
-  }):[];
+  }).map(d => ({ d,x: hits(d),named: titleLike(d.title,t) })).filter(r => !t||r.named||r.x.c):[];
   const types=TYPES.map(t => `<label class="typecheck"><input type="checkbox" data-atype="${esc(t)}" ${q.types.includes(t)? 'checked':''}> ${esc(t)}</label>`).join('');
   const range=(side,label,cls) => `<div style="flex:1;min-width:0"><div class="mu">${label}</div><div class="row nw"><input data-aqpart="${side}Month" inputmode="numeric" maxlength="2" placeholder="ماه" value="${esc(q[side+'Month'])}" class="month-field ${cls}" style="flex:.65;text-align:center"><input data-aqpart="${side}Year" inputmode="numeric" maxlength="4" placeholder="سال" value="${esc(q[side+'Year'])}" class="year-field ${cls}" style="flex:1.35;text-align:center"></div></div>`;
   return pageHead('جستجوی پیشرفته','back')+`<div class="card">
- <div class="mu">عنوان</div><input id="aq_t" value="${esc(q.t)}" placeholder="مثلاً آیین دادرسی مدنی">
- <div class="mu">عنوان مشابه</div><input id="aq_sim" value="${esc(q.sim)}" placeholder="مثلاً آئین دادرسی مدنی">
- <div class="mu">شماره</div><input id="aq_n" value="${esc(q.n)}" placeholder="" dir="auto">
- <div class="mu" style="margin-top:8px">بازه زمانی</div><div class="row nw">${range('from','از تاریخ','from-date')}${range('to','تا تاریخ','to-date')}</div>
+ <div class="mu">عنوان یا متن:</div><input id="aq_t" value="${esc(q.t)}">
+ <div class="mu">شماره:</div><input id="aq_n" value="${esc(q.n)}" placeholder="" dir="auto">
+ <div class="mu">مرجع صدور:</div><input id="aq_src" value="${esc(q.src)}">
+ <div class="mu" style="margin-top:8px">بازه زمانی</div><div class="row nw">${range('from','از تاریخ:','from-date')}${range('to','تا تاریخ:','to-date')}</div>
  <div class="mu" style="margin-top:8px">مبنای تاریخ</div><div class="typechecks dk"><label class="typecheck"><input type="radio" name="dateKind" value="doc" ${q.dateKind==='doc'? 'checked':''}> تاریخ سند</label><label class="typecheck"><input type="radio" name="dateKind" value="approval" ${q.dateKind==='approval'? 'checked':''}> تاریخ تصویب</label></div>
  <div class="mu" style="margin-top:8px">نوع متن</div><div class="typechecks">${types}</div>
  <button class="b" style="width:100%;justify-content:center;margin-top:10px" data-a="aqsearch">جستجو</button></div>
- <div class="mu">${ap&&ap.hasId? fa(res.length)+' نتیجه':''}</div>${res.map(d => `<div class="card dc" data-a="open" data-v="${d.id}"><span class="tag">${esc(d.type)}</span><b class="ttlbig">${esc(d.title)}</b><div class="mu" style="font-size:11.5px">${esc(meta(d))}</div></div>`).join('')}`
+ <div class="mu">${ap&&ap.hasId? (waiting? 'در حال جستجو در متن مواد…':fa(res.length)+' نتیجه'):''}</div>${res.slice(0,V.aqLim||60).map(({ d,x }) => `<div class="card dc" data-a="open" data-v="${d.id}"><span class="tag">${esc(d.type)}</span><b class="ttlbig">${hq(d.title,t)}</b><div class="mu" style="font-size:11.5px">${esc(meta(d))}</div>${x.c? `<div class="mu" style="margin-top:2px">${fa(x.c)} ماده مطابق جستجو</div>`+x.top.map(a => `<div style="font-size:13px;border-top:1px dashed var(--bd);padding-top:2px;margin-top:2px">${snip(a,t)}</div>`).join('')+(x.c>3? `<div class="mu">و ${fa(x.c-3)} مورد دیگر…</div>`:''):''}</div>`).join('')}${res.length>(V.aqLim||60)? `<button class="b s" data-a="aqmore">نمایش بیشتر (${fa(res.length-(V.aqLim||60))})</button>`:''}`
+}
+/* a title matches as a phrase, or when all the typed words are in it in any order (the former «similar title») */
+function titleLike(title,t) {
+  if(!t) return false;
+  return searchHas(title,t)||t.split(/\s+/).every(w => searchHas(title,w))
+}
+function advRefresh() {
+  const f=document.activeElement;
+  if(f&&/^aq_/.test(f.id)) rerenderKeep(f.id,0); else render()
 }
 
 function formHtml() {
@@ -3287,7 +3500,9 @@ const ACI={
   add: ['pcirc','var(--add2)'],
   edit: ['edit','var(--ed2)'],
   del: ['trash','var(--del2)'],
-  view: ['eye','var(--pr)']
+  view: ['eye','var(--pr)'],
+  backup: ['cloud','var(--pr)'],
+  other: ['sliders','var(--pr)']
 };
 function setView() {
   const head=pageHead('تنظیمات','sback');
@@ -3302,9 +3517,11 @@ function setView() {
     ['add','افزودن',`<div class="trio">${trio('add','g','plus')}</div>`],
     ['edit','ویرایش',`<div class="trio">${trio('edit','o','edit')}</div>${listHtml()}`],
     ['del','حذف',`<div class="trio">${trio('del','r','trash')}</div>${listHtml()}`],
+    ['backup','پشتیبان‌گیری',backupBody()],
     ['view','حالت نمایشی',`<div class="tiles">${THEMES.map(([k,t,i]) => `<button class="tile ${curTheme()===k? 'on':''}" data-a="theme" data-v="${k}"><span class="tp tp-${k}"><i></i><i></i></span><span class="tl">${ic(i,15)} ${t}</span></button>`).join('')}</div>
   <div class="setrow"><span class="sl">${ic('type',17)} فونت</span><button class="fl" data-a="pickfont"><span>${(FONTS[S.font||'']||FONTS[''])[0]}</span><span class="chev">⌄</span></button></div>
-  <div class="setrow"><span class="sl">${ic('zoom',17)} اندازه‌ی متن</span><div class="step"><button data-a="zo" aria-label="کوچک‌تر">${ic('minus',16)}</button><b>${fa(S.zoom)}</b><button data-a="zi" aria-label="بزرگ‌تر">${ic('plus',16)}</button></div></div>`]
+  <div class="setrow"><span class="sl">${ic('zoom',17)} اندازه‌ی متن</span><div class="step"><button data-a="zo" aria-label="کوچک‌تر">${ic('minus',16)}</button><b>${fa(S.zoom)}</b><button data-a="zi" aria-label="بزرگ‌تر">${ic('plus',16)}</button></div></div>`],
+    ['other','سایر تنظیمات',otherBody()]
   ];
   if(V.sa) {
     const chosen=sections.find(x => x[0]===V.sa);
@@ -3312,21 +3529,38 @@ function setView() {
   }
   return head+sections.map(x => acc(...x)).join('')
 }
-function backupView() {
+/* the four backup buttons, shown in settings above «حالت نمایشی» */
+function backupBody() {
+  const b=(a,i,t,sub) => `<button class="b stile" data-a="${a}">${ic(i,20)}<span>${t}</span><small>${sub}</small></button>`;
+  return `<div class="trio">${b('bk','download','ذخیره فایل پشتیبان','با پیوست‌ها (ZIP)')}${b('bkshare','share','ارسال / ذخیره در فضای ابری','تلگرام، Drive و...')}${b('bknoatt','download','پشتیبان کم‌حجم‌تر','بدون پیوست')}<label class="b stile rst">${ic('upload',20)}<span>بازیابی از فایل پشتیبان</span><input type="file" id="rf" accept=".zip,.json,application/zip,application/json" multiple hidden></label></div>`
+}
+const SO_HELP={
+  cache: ['پاکسازی حافظه موقت','تمامی فونت ها و کتابخانه های ذخیره شده برای کار آفلاین پاک می شود ولی در صورت نیاز می توانید مجدداً آنها را دریافت کنید. سایر اطلاعات و داده های شما پاک نخواهد شد.'],
+  auto: ['پشتیبان‌گیری خودکار','این نسخه ها درون برنامه می مانند و از حذف اشتباه جلوگیری می کنند ولی اگر داده های برنامه پاک شود، این نسخه‌ها نیز حذف خواهند شد؛ پس فایل اصلی پشتیبان را در جای دیگری نگهداری کنید.'],
+  file: ['فایل ثابت پشتیبان','یک فایل تولید می کنید و پشتیبان خودکار همواره روی همان فایل ذخیره خواهد شد. در مرورگرهای فاقد این قابلیت، فایل های پشتیبان هر بار در حافظه گوشی بارگذاری می شوند و فایل های قدیمی را خودتان باید پاک کنید. برای فعال سازی ممکن است مرورگر به مجوز دسترسی نیاز داشته باشد.'],
+  notif: ['اعلان و هشدار','با روشن کردن یادآوری، اگر ده روز بعد از تغییرات پشتیبان نگرفته باشید اعلان دریافت می‌کنید. با روشن کردن هشدار حافظه، وقتی ۹۰ درصد فضای مجاز برنامه پر شود درون برنامه هشدار می‌بینید.']
+};
+function otherBody() {
   const a=S.auto,
     fmt=ts => new Date(ts).toLocaleString('fa-IR'),
-    tile=(act,i,t,sub,cls) => `<button class="atile ${cls||''}" data-a="${act}">${ic(i,26)}<span>${t}${sub? `<br><span class="sub">${sub}</span>`:''}</span></button>`;
-  return pageHead('پشتیبان‌گیری','home')+`<div class="card"><div class="kv">${ic('history',16)}<span>آخرین پشتیبان: ${esc(S.lastBackup||'هنوز نگرفته‌اید')}</span></div><div class="kv">${ic('cloud',16)}<span id="stg"></span></div><div class="kv">${ic('doc',16)}<span>محتوای پشتیبان: ${bkSum(S)}</span></div></div>
-  <div class="acts">${tile('bk','download','دریافت فایل پشتیبان','با پیوست‌ها (ZIP)','pri')}${tile('bknoatt','download','پشتیبان بدون پیوست','کم‌حجم‌تر')}${tile('bkshare','share','ارسال / ذخیره در فضای ابری','تلگرام، Drive و...')}
-  <label class="atile wide rst">${ic('upload',22)}<span>بازیابی از فایل پشتیبان</span><input type="file" id="rf" accept=".zip,.json,application/zip,application/json" multiple hidden></label></div>
-  <div class="card"><b>مهم</b><div class="mu">اگر داده‌های سایت (Site data) را از تنظیمات مرورگر پاک کنید، همه‌ی اطلاعات برنامه حذف می‌شود و فقط از فایل پشتیبان برمی‌گردد. اگر پشتیبان چند بخش است، هنگام بازیابی همه را با هم انتخاب کنید.</div>${window.showSaveFilePicker? '<button class="b s" data-a="bkfile">انتخاب فایل ثابت برای پشتیبان خودکار</button>':'<div class="mu">در این مرورگر، پشتیبان خودکار (اگر روشن باشد) به‌صورت دانلود انجام می‌شود و ممکن است مرورگر اجازه بخواهد. فایل‌های قدیمی Downloads را خودتان پاک کنید.</div>'}</div>
-  <div class="card"><div class="row nw"><b style="flex:1">حافظه‌ی موقت</b><button class="b s" data-a="clrcache">پاک‌سازی</button></div><div class="mu" style="margin-top:4px">فونت‌ها و کتابخانه‌های ذخیره‌شده برای کار آفلاین. پاک‌کردن آن‌ها به مقررات و یادداشت‌هایتان دست نمی‌زند و در صورت نیاز دوباره دریافت می‌شوند.</div></div>
-  <div class="card"><b>پشتیبان‌گیری خودکار</b>
-  <div class="row nw" style="margin-top:6px"><button class="fl pickbtn" style="flex:1" data-a="pickauto"><span>${({ off: 'خاموش',daily: 'روزانه',weekly: 'هفتگی',custom: 'سفارشی' })[a.mode]||'خاموش'}</span><span class="chev">⌄</span></button>${a.mode!=='off'? `<input id="au_t" type="time" value="${a.time}" style="width:110px">`:''}${a.mode==='custom'? `<input id="au_h" type="number" min="1" value="${a.hours}" style="width:64px"><span class="mu">ساعت</span>`:''}</div>
-  ${(S.autoList||[]).map(x => `<div class="row nw lr"><span style="flex:1" class="mu">${fmt(x.ts)}</span><button class="b s" data-a="autorest" data-v="${x.k}">بازیابی</button></div>`).join('')}
-  <div class="mu" style="margin-top:6px">این نسخه‌ها داخل خود برنامه می‌مانند و جلوی حذف اشتباه را می‌گیرند. اگر داده‌های برنامه پاک شود، از بین می‌روند؛ پس فایل پشتیبان را هم جای دیگری نگه دارید.</div></div>
-  <div class="card"><b>یادآوری</b><label style="display:flex;gap:8px;align-items:center;margin:6px 0"><input type="checkbox" id="rem" style="width:auto;margin:0" ${S.rem? 'checked':''}> اگر ۱۰ روز بعد از تغییرات پشتیبان نگرفتم، اعلان بده</label><div class="row"><button class="b s" data-a="notif">فعال‌سازی اعلان</button><span class="mu">${typeof Notification==='undefined'? 'این مرورگر اعلان ندارد':(Notification.permission==='granted'? 'اعلان فعال است':'اعلان فعال نیست')}</span></div></div>
-  <div class="mu" style="margin:8px 2px">همگام‌سازی: فایل پشتیبان را به دستگاه دیگر بفرستید (تلگرام، Drive و...) و آنجا «بازیابی از فایل پشتیبان» را بزنید. اطلاعات ادغام می‌شود و چیزی پاک نمی‌شود.</div>`
+    b=(k,act,v,i,t) => `<div class="socell"><button class="b stile ${V.so===k? 'on':''}" data-a="${act}" data-v="${v}">${ic(i,20)}<span>${t}</span></button><button class="sohelp" data-a="sohelp" data-v="${k}" aria-label="راهنمای ${SO_HELP[k][0]}">؟</button></div>`;
+  const auto=`<div class="row nw" style="margin-top:6px"><button class="fl pickbtn" style="flex:1" data-a="pickauto"><span>${({ off: 'خاموش',daily: 'روزانه',weekly: 'هفتگی',custom: 'سفارشی' })[a.mode]||'خاموش'}</span><span class="chev">⌄</span></button>${a.mode!=='off'? `<input id="au_t" type="time" value="${a.time}" style="width:110px">`:''}${a.mode==='custom'? `<input id="au_h" type="number" min="1" value="${a.hours}" style="width:64px"><span class="mu">ساعت</span>`:''}</div>
+  ${(S.autoList||[]).map(x => `<div class="row nw lr"><span style="flex:1" class="mu">${fmt(x.ts)}</span><button class="b s" data-a="autorest" data-v="${x.k}">بازیابی</button></div>`).join('')}`;
+  const granted=typeof Notification!=='undefined'&&Notification.permission==='granted',
+    sw=(id,t,on) => `<label class="swrow"><span>${t}</span><input type="checkbox" role="switch" class="sw" id="${id}" ${on? 'checked':''}></label>`;
+  const notif=sw('rem','اگر ۱۰ روز بعد از تغییرات پشتیبان نگرفتم، اعلان بده',S.rem&&granted)+sw('warnf','هشدار پر شدن حافظه موقت',S.warnFull)+(typeof Notification==='undefined'? '<div class="mu">این مرورگر اعلان ندارد</div>':'');
+  return `<div class="trio">${b('cache','clrcache','','trash','پاکسازی حافظه موقت')}${b('auto','so','auto','history','پشتیبان‌گیری خودکار')}${b('file',window.showSaveFilePicker? 'bkfile':'sohelp','file','doc','فایل ثابت پشتیبان')}${b('notif','so','notif','bell','اعلان و هشدار')}</div>${V.so==='auto'? auto:V.so==='notif'? notif:''}`
+}
+/* «اطلاعات برنامه» (the route is still called backup) */
+function backupView() {
+  const card=(i,t,body) => `<div class="card"><div class="kv">${ic(i,16)}<b>${t}</b></div><div class="mu">${body}</div></div>`;
+  return pageHead('اطلاعات برنامه','home')+
+    card('doc','محتوای برنامه',bkSum(S))+
+    card('cloud','فضای مصرفی','<span id="stg"></span>')+
+    card('history','آخرین پشتیبان',esc(S.lastBackup||'هنوز نگرفته‌اید'))+
+    card('sync','همگام‌سازی','فایل پشتیبان را به دستگاه دیگری بفرستید و در آنجا با مراجعه به «تنظیمات ← پشتیبان گیری» دکمه «بازیابی از فایل پشتیبان» را انتخاب کنید.<br>اطلاعات ادغام می شود و چیزی از بین نمی رود.')+
+    '<div class="card"><div class="mu"><b style="color:var(--del2)">هشدار مهم:</b> اگر داده های سایت (site data) را از تنظیمات مرورگر پاک کنید، تمامی اطلاعات و داده های برنامه نیز حذف می شود و فقط از طریق فایل های پشتیبان می توانید آنها را بازیابی کنید.<br>در صورتی که پشتیبان چند بخش است، هنگام بازیابی، همه فایل ها را با هم انتخاب کنید.</div></div>'+
+    '<button class="b g" style="width:100%;justify-content:center;margin-top:4px" data-a="checkupdate">به روز رسانی</button>'
 }
 /* learn the real height/estimate ratio from the cards that are on screen, so far-away cards are estimated well */
 let _calT=0;
@@ -3334,7 +3568,7 @@ function calibrate() {
   const box=$('#arts');
   if(!box||!box.classList.contains('cv')) return;
   let a=0,h=0,n=0;
-  for(const t of box.querySelectorAll('.art-t')) {
+  for(const t of cardsFrom(0)) {
     const r=t.getBoundingClientRect();
     if(r.bottom<0) continue;
     if(r.top>innerHeight) break;
@@ -3381,7 +3615,7 @@ function renderBnav() {
   if(vf) vf.textContent='';
 }
 function scrollRestore(y) {
-  const r=document.documentElement,f=V.page==='doc'&&y>1500;
+  const r=document.documentElement,f=V.page==='doc'&&y>1500&&useRs();
   if(f) r.classList.add('rs');
   scrollTo(0,y||0);
   if(f) setTimeout(() => r.classList.remove('rs'),400)
@@ -4089,7 +4323,7 @@ async function runAuto() {
   }
   S.auto.last=Date.now();
   save(true);
-  if(V.page==='backup') render()
+  if(V.page==='backup'||V.page==='settings') render()
 }
 async function notify(t,b) {
   try {
@@ -4107,8 +4341,19 @@ function checkRemind() {
   if(S.lc>(S.lbt||0)&&n-(S.lbt||S.born)>=864e6&&n-(S.ln||0)>864e5) {
     S.ln=n;
     save(true);
-    notify('یادآوری پشتیبان‌گیری','ده روز یا بیشتر از آخرین پشتیبان‌گیری گذشته است. از فهرست ← پشتیبان‌گیری فایل پشتیبان بگیرید.')
+    notify('یادآوری پشتیبان‌گیری','ده روز یا بیشتر از آخرین پشتیبان‌گیری گذشته است. از فهرست ← تنظیمات ← پشتیبان‌گیری فایل پشتیبان بگیرید.')
   }
+}
+/* in-app warning when 90% of the space the browser allows the app is used; once per start */
+let _spaceWarned=false;
+async function checkSpace() {
+  if(!S.warnFull||_spaceWarned) return;
+  try {
+    const e=await navigator.storage.estimate();
+    if(!e.quota||e.usage/e.quota<.9||getComputedStyle($('#modal')).display!=='none') return;
+    _spaceWarned=true;
+    askN('حافظه‌ی برنامه بیش از ۹۰ درصد پر شده است. از «تنظیمات ← پشتیبان‌گیری» فایل پشتیبان ذخیره کنید و فضای دستگاه را خالی کنید.',[['متوجه شدم',null,'s']])
+  } catch(err) { }
 }
 async function autoTick() {  
 try {
@@ -4116,7 +4361,8 @@ try {
       await runAuto();
       await autoToDevice()
     }
-    checkRemind()
+    checkRemind();
+    checkSpace()
   } catch(e) { }
 }
 
@@ -4876,7 +5122,8 @@ function showExit() {
   void im.offsetWidth;
   im.style.animation='';
   V.rewound=true;
-  const st=history.state,n=(st&&st.n)||0;
+  unwatchBack();
+  const n=onGuard()? 1:0;
   if(n>0) {
     V.rewind=true;
     setTimeout(() => { V.rewind=false },800);
@@ -4887,8 +5134,9 @@ document.addEventListener('click',ev => { if(exitOpen()&&ev.target.closest('#spl
 /* leaving the app: rewind the app's own history entries so the phone's back gesture really leaves instead of returning to the app */
 function leaveApp() {
   if(V.leaving) return;
-  const st=history.state,d=((st&&st.n)||0)+((st&&st.x)? 1:0);
+  const d=onGuard()? 1:0;
   V.leaving=true;
+  unwatchBack();
   V.rewound=true;
   try { save(true) } catch(e) { }
   if(d>0) {
@@ -4925,6 +5173,15 @@ const H={
     $('#modal').style.display='none';
     H.bk()
   },
+  so(v) {
+    V.so=V.so===v? '':v;
+    render()
+  },
+  sohelp(v) {
+    const h=SO_HELP[v];
+    if(h) askN(h[1],[['متوجه شدم',null,'s']])
+  },
+  checkupdate() { checkUpdate() },
   clrcache() {
     askN('حافظه‌ی موقت (فونت‌ها و کتابخانه‌های آفلاین) پاک شود؟ مقررات و یادداشت‌های شما حذف نمی‌شوند.',[['پاک شود',async () => {
       try { await caches.delete('qv-vendor') } catch(e) { }
@@ -5165,7 +5422,7 @@ const H={
     }
     if(v!==V.page) go(v); else render()
   },
-  back() { if(V.hs&&history.length>1) history.back(); else goBack() },
+  back() { goBack() },
   home() { go('home') },
   lastread() {
     const l=S.lastDoc;
@@ -5206,7 +5463,7 @@ const H={
   },
   exitAsk() { showExit() },
   open(v) {
-    const q=V.q.trim(),x=find(v);
+    const q=V.page==='advsearch'&&V.aqApplied? V.aqApplied.t.trim():'',x=find(v);
     V.ds=(q.length>=3&&x&&artsOf(x.text).some(a => searchHas(a,q)))? q:'';
     V.feat=false;
     go('doc',{ doc: v })
@@ -5218,16 +5475,21 @@ const H={
         return mm>=1&&mm<=12&&yy>=1300&&yy<=1600? yy*100+mm:0
       };
     const lo=part(q.fromMonth,q.fromYear),hi=part(q.toMonth,q.toYear);
-    if(!(q.t.trim()||q.sim.trim()||q.n.trim()||lo||hi)) {
-      toast('حداقل یکی از عنوان، عنوان مشابه، شماره یا بازه تاریخ را وارد کنید');
+    if(!(q.t.trim()||q.n.trim()||q.src.trim()||lo||hi)) {
+      toast('حداقل یکی از عنوان، شماره، مرجع صدور یا بازه تاریخ را وارد کنید');
       return
     }
     if(lo&&hi&&lo>hi) {
       toast('تاریخ شروع نباید بعد از تاریخ پایان باشد');
       return
     }
+    V.aqLim=60;
     V.aqApplied={ ...q,types: [...q.types],hasId: true };
     document.activeElement?.blur();
+    render()
+  },
+  aqmore() {
+    V.aqLim=(V.aqLim||60)+60;
     render()
   },
   type(v) {
@@ -5548,7 +5810,7 @@ const H={
       _settle++; /* jumping to a chosen article replaces restoring the old place */
       const e=document.querySelector('.art-t[data-k="'+v+'"]'),r=document.documentElement;
       if(e) {
-        r.classList.add('rs');
+        if(useRs()) r.classList.add('rs');
         e.scrollIntoView({ block: 'center' });
         setTimeout(() => {
           r.classList.remove('rs');
@@ -5727,7 +5989,7 @@ const H={
           render()
         } catch(e) { if(!(e&&e.name==='AbortError')) toast('اشتراک‌گذاری ناموفق بود') }
       } else
-        toast('اشتراک فایل پشتیبانی نمی‌شود؛ از «دریافت فایل پشتیبان» استفاده کنید')
+        toast('اشتراک فایل پشتیبانی نمی‌شود؛ از «ذخیره فایل پشتیبان» استفاده کنید')
     } catch(e) { toast('ساخت فایل پشتیبان ناموفق بود') }
   },
   autorest(v) {
@@ -6103,8 +6365,8 @@ document.addEventListener('input',ev => {
     if(t.id==='sq') V.dq=t.value; else V.q=t.value;
     if(!ev.isComposing) rerenderKeep(t.id,t.id==='q'? 400:140)
   }
-  else if(['aq_t','aq_sim','aq_n'].includes(t.id)) {
-    const k={ aq_t: 't',aq_sim: 'sim',aq_n: 'n' }[t.id];
+  else if(['aq_t','aq_n','aq_src'].includes(t.id)) {
+    const k={ aq_t: 't',aq_n: 'n',aq_src: 'src' }[t.id];
     V.aq[k]=t.value
   }
   else if(t.id==='rl_q') {
@@ -6200,7 +6462,15 @@ document.addEventListener('change',ev => {
   }
   else if(t.id==='rem') {
     S.rem=t.checked;
-    save(true)
+    save(true);
+    /* switching the reminder on also asks for permission to notify */
+    if(t.checked&&typeof Notification!=='undefined'&&Notification.permission!=='granted') H.notif()
+  }
+  else if(t.id==='warnf') {
+    S.warnFull=t.checked;
+    save(true);
+    _spaceWarned=false;
+    checkSpace()
   }
   else if(t.id==='rl_d') {
     V.rd=t.value;
@@ -6398,12 +6668,12 @@ function sxWorker() {
       SX.pend.delete(e.data.seq);
       if(q===undefined) return;
       SX.res.set(q,new Map(e.data.out.map(([id,c,top]) => [id,{ c,top }])));
-      if(V.page==='home'&&V.q.trim()===q) rerenderKeep('q',0)
+      if(V.page==='advsearch'&&V.aqApplied&&V.aqApplied.t.trim()===q) advRefresh()
     };
     SX.w.onerror=() => {
       SX.dead=true;
       SX.w=null;
-      if(V.page==='home') render()
+      if(V.page==='advsearch') advRefresh()
     }
   }
   catch(e) { SX.dead=true }
@@ -6452,9 +6722,20 @@ function sxFind(q) {
 /* ---------- reading position per document: article + distance from the top of the screen ---------- */
 const posCards=() => document.querySelectorAll('#app .art-t[data-k]');
 const posSnip=t => t.textContent.slice(0,60);
+/* the cards to search for a line at height y: in a long document only those of the first group reaching below it */
+function cardsFrom(y) {
+  const g=document.querySelectorAll('#app .ag');
+  if(!g.length) return posCards();
+  let lo=0,hi=g.length-1;
+  while(lo<hi) {
+    const m=(lo+hi)>>1;
+    if(g[m].getBoundingClientRect().bottom>y) hi=m; else lo=m+1
+  }
+  return g[lo].querySelectorAll('.art-t[data-k]')
+}
 function capturePos() {
   if(V.page!=='doc'||!V.doc||V.ds) return;
-  const c=posCards();
+  const c=cardsFrom(80);
   if(!c.length) return;
   let lo=0,hi=c.length-1;
   while(lo<hi) {
@@ -6490,28 +6771,34 @@ function restorePos(id) {
   },750);
   return true
 }
-/* opens the last document where the reader left it */
+/* the app always opens on the home page. Only when the phone closed it while another app or site, opened
+   from here, was in front, does it return to where the reader was */
 function resumeAtStart() {
-  const l=S.lastDoc,e=S.ext&&Date.now()-S.ext.at<18e5&&find(S.ext.id)? S.ext:null;
+  const x=S.ext;
   delete S.ext;
-  /* the app was closed while another app (translate, share) was open: go back to that article */
-  if(!e&&(!l||!S.pos||!S.pos[l.id])) return;
+  if(!x||Date.now()-x.at>=18e5) return;
   setTimeout(async () => {
-    const d=find(e? e.id:l.id);
-    if(!d||V.page!=='home'||V.q||getComputedStyle($('#modal')).display!=='none') return;
-    try { await ensureText(docsOfKeys([d.id,...relKeys()])) } catch(x) { return }
+    if(V.page!=='home'||V.q||getComputedStyle($('#modal')).display!=='none') return;
+    if(!x.id) {
+      if(['links','notes','marks','advsearch'].includes(x.page)) go(x.page);
+      return
+    }
+    const d=find(x.id);
+    if(!d) return;
+    try { await ensureText(docsOfKeys([d.id,...relKeys()])) } catch(err) { return }
     V.ds='';
     V.feat=false;
     go('doc',{ doc: d.id });
-    if(e) {
-      openCard(e.k);
-      settleCard(e.k,'top',e.top)
-    }
-  },V.rewind? 900:100)
+    openCard(x.k);
+    settleCard(x.k,'top',x.top)
+  },100)
 }
 addEventListener('visibilitychange',() => { if(document.visibilityState==='hidden'&&booted&&V.page==='doc') saveLastRead() });
 /* ---------- keep a card where it is on the screen while the page is changed ---------- */
 const cardOf=k => (document.querySelector('.art-t[data-k="'+k+'"]')||document.querySelector('[data-ae="'+k+'"]'))?.closest('.art');
+/* Forcing every card to be drawn (class rs) freezes the page for seconds when there are thousands of them,
+   so it is only used for short documents; long ones are corrected step by step instead. */
+const useRs=() => document.querySelectorAll('#app .art-t').length<=800;
 /* In long documents far-away cards only have estimated heights, so the card is corrected for a short while,
    also after the estimates come back. A touch, wheel or key from the reader stops it at once. */
 let _settle=0;
@@ -6519,13 +6806,13 @@ for(const t of ['touchstart','wheel','keydown','pointerdown']) addEventListener(
 function settleCard(k,edge,off) {
   const root=document.documentElement,id=++_settle,t0=performance.now();
   let n=0;
-  root.classList.add('rs');
+  if(useRs()) root.classList.add('rs');
   const step=() => {
     if(id!==_settle||V.page!=='doc') return root.classList.remove('rs');
     const c=cardOf(k);
     if(c) {
       const d=c.getBoundingClientRect()[edge]-off;
-      if(Math.abs(d)>1) scrollBy(0,d)
+      if(Math.abs(d)>=.5) scrollBy(0,d)
     }
     if(++n===6) root.classList.remove('rs');
     if(performance.now()-t0<700) requestAnimationFrame(step); else root.classList.remove('rs')
@@ -6581,7 +6868,14 @@ function openCard(k) {
 }
 /* call just before another app or window is opened */
 function leaveForApp() {
-  if(V.page!=='doc'||!V.doc) return;
+  _extLeft=false;
+  /* links and searches can be opened from other pages too */
+  if(V.page!=='doc'||!V.doc) {
+    S.ext={ page: V.page,at: Date.now() };
+    save(true);
+    if(useIdb) persistNow();
+    return
+  }
   const k=V.act||V.selKey||centerCard(),a=k&&cardOf(k);
   if(!a) return;
   _extLeft=false;
@@ -6591,10 +6885,11 @@ function leaveForApp() {
 }
 function comeBack() {
   const e=S.ext;
-  if(!e||V.page!=='doc'||V.doc!==e.id) return;
+  if(!e||(e.id&&(V.page!=='doc'||V.doc!==e.id))) return;
   delete S.ext;
   _extLeft=false;
   save(true);
+  if(!e.id) return;
   openCard(e.k);
   settleCard(e.k,'top',e.top)
 }
@@ -6610,12 +6905,17 @@ for(const t of ['touchstart','wheel']) addEventListener(t,() => {
     _extLeft=false
   }
 },{ passive: true });
+/* other ways of leaving for another site or window: web links, attachments, web search */
+document.addEventListener('click',ev => {
+  if(ev.target.closest('a[target="_blank"],[data-a="att"],[data-a="gg"],[data-a="site"]')) leaveForApp()
+},true);
 
 if('serviceWorker' in navigator) {
   const had=!!navigator.serviceWorker.controller;
   let shown=false;
   navigator.serviceWorker.addEventListener('controllerchange',() => {
-    if(!had||shown) return;
+    /* the update button reloads by itself */
+    if(!had||shown||V.updating) return;
     shown=true;
     if(V.edit)
       toast('نسخه‌ی جدید نصب شد؛ پس از ذخیره‌ی تغییرات، برنامه را دوباره باز کنید'); else
@@ -6641,19 +6941,62 @@ bootStore().then(() => {
     V.migFail=false;
     setTimeout(() => showStoreWarn('mig'),600)
   }
-  try {
-    const hn=history.state&&history.state.n;
-    if(hn>0) {
-      V.rewind=true;
-      setTimeout(() => { V.rewind=false },800);
-      history.go(-hn)
-    }
-  } catch(e) { }
+  watchBack();
   autoTick();
   startIndex();
   resumeAtStart();
   setTimeout(hideSplash,Math.max(0,1700-performance.now()))
 });
+/* ---------- «به روز رسانی» on the information page ---------- */
+const newer=(a,b) => {
+  const x=String(a).split('.'),y=String(b).split('.');
+  for(let i=0;i<Math.max(x.length,y.length);i++) if((+x[i]||0)!==(+y[i]||0)) return (+x[i]||0)>(+y[i]||0);
+  return false
+};
+async function checkUpdate() {
+  let latest='';
+  try {
+    const r=await fetch('version.json?t='+Date.now(),{ cache: 'no-store' });
+    if(r.ok) latest=(await r.json()).version
+  } catch(e) { }
+  if(!latest) return askN('بررسی نسخه ممکن نشد. اتصال اینترنت را بررسی کنید و دوباره امتحان کنید.',[['باشه',null,'s']]);
+  if(!newer(latest,APP_VERSION)) return askN('نسخه شما به روز است',[['باشه',null,'s']]);
+  askN('هشدار: نسخه‌ی تازه‌ی '+fa(latest)+' موجود است. برنامه به‌روز و دوباره باز می‌شود. اطلاعات شما پاک نمی‌شود.',[['به روز رسانی',() => applyUpdate(latest),'g'],['بعداً',null,'s']])
+}
+/* true once the new files are stored on the device; the old cache may still exist for a moment, so look in all */
+async function hasVersion(v) {
+  for(const k of await caches.keys()) {
+    const r=await (await caches.open(k)).match('./js/core.js');
+    if(r&&(await r.text()).includes("APP_VERSION='"+v+"'")) return true
+  }
+  return false
+}
+async function applyUpdate(latest) {
+  const fail=() => {
+    V.updating=false;
+    askN('به‌روزرسانی کامل نشد. چند دقیقه‌ی دیگر دوباره امتحان کنید.',[['باشه',null,'s']])
+  };
+  V.updating=true;
+  toast('در حال دریافت نسخه‌ی تازه…');
+  try {
+    const reg=await navigator.serviceWorker.getRegistration();
+    /* no service worker: a plain reload brings the new files */
+    if(!reg) return location.reload();
+    await reg.update();
+    /* wait until the new worker has finished installing and taken over */
+    const busy=() => reg.installing||reg.waiting||(reg.active&&reg.active.state!=='activated');
+    let found=false;
+    for(let i=0;i<120;i++) {
+      found=!busy()&&await hasVersion(latest);
+      if(found||(i>10&&!busy())) break;
+      await new Promise(r => setTimeout(r,500))
+    }
+    if(!found) return fail();
+    save(true);
+    if(useIdb) await persistNow();
+    location.reload()
+  } catch(e) { fail() }
+}
 </script>
 </body>
 </html>

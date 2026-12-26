@@ -13,7 +13,7 @@ async def main():
     for pg,want in [('doc','واژهb'),('notes','note'),('marks',''),('advsearch',''),('backup','')]:
         await fresh();await a.evaluate("p=>{V.page=p;V.doc=p==='doc'?'b':null;render()}",pg);await a.wait_for_timeout(500)
         ok(want in await a.inner_text('#app'),'page '+pg)
-    await fresh();await a.evaluate("SX.sent.clear()");await a.fill('#q','واژهb');await a.wait_for_timeout(1500)
+    await fresh();await a.evaluate("SX.sent.clear()");await a.evaluate("go('advsearch')");await a.fill('#aq_t','واژهb');await a.click('[data-a=aqsearch]');await a.wait_for_timeout(1500)
     ok(await a.locator('.card.dc').count()==1 and await a.evaluate("!hasText(S.docs[0])&&!SX.dead"),'worker searches unloaded texts by itself')
     ok(not errs,'no page errors %s'%errs[:2])
   srv.shutdown()

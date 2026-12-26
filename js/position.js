@@ -1,9 +1,20 @@
 /* ---------- reading position per document: article + distance from the top of the screen ---------- */
 const posCards=() => document.querySelectorAll('#app .art-t[data-k]');
 const posSnip=t => t.textContent.slice(0,60);
+/* the cards to search for a line at height y: in a long document only those of the first group reaching below it */
+function cardsFrom(y) {
+  const g=document.querySelectorAll('#app .ag');
+  if(!g.length) return posCards();
+  let lo=0,hi=g.length-1;
+  while(lo<hi) {
+    const m=(lo+hi)>>1;
+    if(g[m].getBoundingClientRect().bottom>y) hi=m; else lo=m+1
+  }
+  return g[lo].querySelectorAll('.art-t[data-k]')
+}
 function capturePos() {
   if(V.page!=='doc'||!V.doc||V.ds) return;
-  const c=posCards();
+  const c=cardsFrom(80);
   if(!c.length) return;
   let lo=0,hi=c.length-1;
   while(lo<hi) {
@@ -39,28 +50,34 @@ function restorePos(id) {
   },750);
   return true
 }
-/* opens the last document where the reader left it */
+/* the app always opens on the home page. Only when the phone closed it while another app or site, opened
+   from here, was in front, does it return to where the reader was */
 function resumeAtStart() {
-  const l=S.lastDoc,e=S.ext&&Date.now()-S.ext.at<18e5&&find(S.ext.id)? S.ext:null;
+  const x=S.ext;
   delete S.ext;
-  /* the app was closed while another app (translate, share) was open: go back to that article */
-  if(!e&&(!l||!S.pos||!S.pos[l.id])) return;
+  if(!x||Date.now()-x.at>=18e5) return;
   setTimeout(async () => {
-    const d=find(e? e.id:l.id);
-    if(!d||V.page!=='home'||V.q||getComputedStyle($('#modal')).display!=='none') return;
-    try { await ensureText(docsOfKeys([d.id,...relKeys()])) } catch(x) { return }
+    if(V.page!=='home'||V.q||getComputedStyle($('#modal')).display!=='none') return;
+    if(!x.id) {
+      if(['links','notes','marks','advsearch'].includes(x.page)) go(x.page);
+      return
+    }
+    const d=find(x.id);
+    if(!d) return;
+    try { await ensureText(docsOfKeys([d.id,...relKeys()])) } catch(err) { return }
     V.ds='';
     V.feat=false;
     go('doc',{ doc: d.id });
-    if(e) {
-      openCard(e.k);
-      settleCard(e.k,'top',e.top)
-    }
-  },V.rewind? 900:100)
+    openCard(x.k);
+    settleCard(x.k,'top',x.top)
+  },100)
 }
 addEventListener('visibilitychange',() => { if(document.visibilityState==='hidden'&&booted&&V.page==='doc') saveLastRead() });
 /* ---------- keep a card where it is on the screen while the page is changed ---------- */
 const cardOf=k => (document.querySelector('.art-t[data-k="'+k+'"]')||document.querySelector('[data-ae="'+k+'"]'))?.closest('.art');
+/* Forcing every card to be drawn (class rs) freezes the page for seconds when there are thousands of them,
+   so it is only used for short documents; long ones are corrected step by step instead. */
+const useRs=() => document.querySelectorAll('#app .art-t').length<=800;
 /* In long documents far-away cards only have estimated heights, so the card is corrected for a short while,
    also after the estimates come back. A touch, wheel or key from the reader stops it at once. */
 let _settle=0;
@@ -68,13 +85,13 @@ for(const t of ['touchstart','wheel','keydown','pointerdown']) addEventListener(
 function settleCard(k,edge,off) {
   const root=document.documentElement,id=++_settle,t0=performance.now();
   let n=0;
-  root.classList.add('rs');
+  if(useRs()) root.classList.add('rs');
   const step=() => {
     if(id!==_settle||V.page!=='doc') return root.classList.remove('rs');
     const c=cardOf(k);
     if(c) {
       const d=c.getBoundingClientRect()[edge]-off;
-      if(Math.abs(d)>1) scrollBy(0,d)
+      if(Math.abs(d)>=.5) scrollBy(0,d)
     }
     if(++n===6) root.classList.remove('rs');
     if(performance.now()-t0<700) requestAnimationFrame(step); else root.classList.remove('rs')
@@ -130,7 +147,14 @@ function openCard(k) {
 }
 /* call just before another app or window is opened */
 function leaveForApp() {
-  if(V.page!=='doc'||!V.doc) return;
+  _extLeft=false;
+  /* links and searches can be opened from other pages too */
+  if(V.page!=='doc'||!V.doc) {
+    S.ext={ page: V.page,at: Date.now() };
+    save(true);
+    if(useIdb) persistNow();
+    return
+  }
   const k=V.act||V.selKey||centerCard(),a=k&&cardOf(k);
   if(!a) return;
   _extLeft=false;
@@ -140,10 +164,11 @@ function leaveForApp() {
 }
 function comeBack() {
   const e=S.ext;
-  if(!e||V.page!=='doc'||V.doc!==e.id) return;
+  if(!e||(e.id&&(V.page!=='doc'||V.doc!==e.id))) return;
   delete S.ext;
   _extLeft=false;
   save(true);
+  if(!e.id) return;
   openCard(e.k);
   settleCard(e.k,'top',e.top)
 }
@@ -159,3 +184,7 @@ for(const t of ['touchstart','wheel']) addEventListener(t,() => {
     _extLeft=false
   }
 },{ passive: true });
+/* other ways of leaving for another site or window: web links, attachments, web search */
+document.addEventListener('click',ev => {
+  if(ev.target.closest('a[target="_blank"],[data-a="att"],[data-a="gg"],[data-a="site"]')) leaveForApp()
+},true);

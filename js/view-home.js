@@ -1,29 +1,9 @@
 /* ---------- views ---------- */
 const pageHead=(t,a,ex) => `<div class="ph"><button class="b s bk" data-a="${a}" data-tip="بازگشت" aria-label="بازگشت" style="height:34px;padding:0 10px">${ic('back',20)}</button><span class="ptitle" style="${t.length>14? 'font-size:18px;padding:0 70px':''}">${t}</span>${ex? `<span class="ex mu">${ex}</span>`:''}</div>`;
+/* the home box searches titles only; article text is searched from the advanced search page */
 function visDocs() {
-  const q=V.q.trim(),
-    qs=q.length>=3,
-    base=S.docs.filter(d => (!V.type||d.type===V.type)&&(!V.cat||d.cat===V.cat));
-  V.searching=false;
-  if(qs&&sxWorker()) {
-    const r=sxFind(q);
-    if(!r) {
-      V.searching=true;
-      return []
-    }
-    return base.filter(d => r.has(d.id)).map(d => {
-      const x=r.get(d.id),m=x.top.slice();
-      m.length=x.c;
-      return { d,m }
-    })
-  }
-  /* fallback where workers are not available */
-  return base.map(d => {
-    if(!qs) return { d,m: [] };
-    const tm=searchHas(d.title+numStr(d)+(d.other||'')+(d.source||''),q),
-      m=artsOf(d.text).filter(a => searchHas(a,q));
-    return (tm||m.length)? { d,m }:null
-  }).filter(Boolean)
+  const q=V.q.trim();
+  return S.docs.filter(d => (!V.type||d.type===V.type)&&(!V.cat||d.cat===V.cat)&&(!q||searchHas(d.title,q))).map(d => ({ d,m: [] }))
 }
 const snip=(a,q) => {
   const re=qre(q),
@@ -44,10 +24,10 @@ function homeLimit() {
 }
 function homeView() {
   const q=V.q.trim(),l=visDocs();
-  return `<div class="top htop"><span class="lg lg-s" aria-hidden="true"></span><div class="sbox">${ic('search',16)}<input id="q" class="srch sm" placeholder="جستجو در قوانین و مقررات" value="${esc(V.q)}"></div><span class="cnt">${fa(l.length)} مورد</span></div>
+  return `<div class="top htop"><button class="logobtn" data-a="menu" aria-label="باز کردن فهرست"><span class="lg lg-s" aria-hidden="true"></span></button><div class="sbox">${ic('search',16)}<input id="q" class="srch sm" placeholder="جستجو در عناوین قوانین و مقررات" value="${esc(V.q)}"></div><span class="cnt">${fa(l.length)} مورد</span></div>
  <div class="chips"><span class="chip ${!V.type? 'on':''}" data-a="type" data-v="">همه</span>${TYPES.map(t => `<span class="chip ${V.type===t? 'on':''}" data-a="type" data-v="${t}">${t}</span>`).join('')}</div>
  <div class="row nw" style="margin:0 0 4px"><button class="fl" style="flex:1;text-align:right;height:36px" data-a="pickhomecat">${esc(V.cat||'دسته‌بندی موضوعی')}　⌄</button><button class="fl fli ${V.mv? 'on':''}" data-a="mvt" data-tip="جابجایی" aria-label="جابجایی">${ic('swap',16)}</button></div>`+
-    (l.slice(0,homeLimit()).map(({ d,m },n) => `<div class="card dc" data-a="open" data-v="${d.id}"><div class="row nw"><div style="flex:1;min-width:0"><span class="tag">${esc(d.type)}</span><b class="ttlbig">${hq(d.title,q)}</b><div class="mu" style="font-size:11.5px;line-height:1.5">${esc(meta(d))}</div></div>${V.mv? `<div class="row nw">${n>0? IB('mv',d.id+':u','up','بالا'):''}${n<l.length-1? IB('mv',d.id+':d','down','پایین'):''}</div>`:''}</div>${m.length? `<div class="mu" style="margin-top:2px">${fa(m.length)} ماده مطابق جستجو</div>`+m.slice(0,3).map(a => `<div style="font-size:13px;border-top:1px dashed var(--bd);padding-top:2px;margin-top:2px">${snip(a,q)}</div>`).join('')+(m.length>3? `<div class="mu">و ${fa(m.length-3)} مورد دیگر…</div>`:''):''}</div>`).join('')+(l.length>V.lim? `<button class="b s" data-a="more">نمایش بیشتر (${fa(l.length-V.lim)})</button>`:'')||(V.searching? '<p class="mu">در حال جستجو…</p>':'')||'<p class="mu">موردی نیست. از فهرست ← تنظیمات ← افزودن، مقررات اضافه کنید.</p>');
+    (l.slice(0,homeLimit()).map(({ d,m },n) => `<div class="card dc" data-a="open" data-v="${d.id}"><div class="row nw"><div style="flex:1;min-width:0"><span class="tag">${esc(d.type)}</span><b class="ttlbig">${hq(d.title,q)}</b><div class="mu" style="font-size:11.5px;line-height:1.5">${esc(meta(d))}</div></div>${V.mv? `<div class="row nw">${n>0? IB('mv',d.id+':u','up','بالا'):''}${n<l.length-1? IB('mv',d.id+':d','down','پایین'):''}</div>`:''}</div>${m.length? `<div class="mu" style="margin-top:2px">${fa(m.length)} ماده مطابق جستجو</div>`+m.slice(0,3).map(a => `<div style="font-size:13px;border-top:1px dashed var(--bd);padding-top:2px;margin-top:2px">${snip(a,q)}</div>`).join('')+(m.length>3? `<div class="mu">و ${fa(m.length-3)} مورد دیگر…</div>`:''):''}</div>`).join('')+(l.length>V.lim? `<button class="b s" data-a="more">نمایش بیشتر (${fa(l.length-V.lim)})</button>`:'')||(V.q.trim()? '<p class="mu">عنوانی پیدا نشد. برای جستجو در متن مواد به «جستجوی پیشرفته» بروید.</p>':'')||'<p class="mu">موردی نیست. از فهرست ← تنظیمات ← افزودن، مقررات اضافه کنید.</p>');
 }
 /* normalised copies of every article, built once per document (keeps typing in the search box fast) */
 const _ai=new Map();
@@ -96,7 +76,7 @@ const introCard=(d,lrk) => {
   const t=introOf(d);
   if(!t) return '';
   const k=d.id+'_i',act=V.act===k,full=act||V.on[k]||(S.rel[k]||[]).length;
-  return `<div class="art hd intro${act? ' act':''}${lrk===k? ' lr':''}"><div class="mk">${mkHtml(k)}</div><div class="art-t" data-k="${k}"><div style="white-space:pre-wrap;line-height:1.85">${esc(t)}</div></div>${full? cardExtra(k,-1,act):''}</div>`
+  return `<div class="art hd intro${BOOK.test(t)? ' bk':''}${act? ' act':''}${lrk===k? ' lr':''}"><div class="mk">${mkHtml(k)}</div><div class="art-t" data-k="${k}"><div style="white-space:pre-wrap;line-height:1.85">${esc(t)}</div></div>${full? cardExtra(k,-1,act):''}</div>`
 };
 function artsPart(d) {
   const q=V.ds.trim(),
@@ -108,6 +88,14 @@ function artsPart(d) {
     nn=qs? nsp(n):'',
     rq=qs? qreM(q):null;
   let hits=0,out='';
+  /* long documents: cards are put in groups, and the browser only draws the groups near the screen */
+  let grp='',gn=0,gh=0;
+  const flush=() => {
+    if(!gn) return;
+    out+=`<div class="ag" style="contain-intrinsic-size:auto ${Math.round(gh)}px">${grp}</div>`;
+    grp='';
+    gn=gh=0
+  };
   const last=arts.length-1,
     big=arts.length>600,
     cpl=Math.max(10,Math.floor((innerWidth-72)/(S.zoom*.5))),
@@ -121,8 +109,14 @@ function artsPart(d) {
       while((m=rq.exec(a))&&m[0]) hits++
     }
     const act=V.act===k,full=act||V.on[k]||(S.rel[k]||[]).length;
-    out+=`<div class="art${act? ' act':''}${lrk===k? ' lr':''}${(HD2.test(a)||i===last)? ' hd':''}"><div class="mk">${mkHtml(k)}</div><div class="art-t" data-k="${k}"${big? ` style="--h:${Math.round(Math.max(1,Math.ceil(a.length/cpl))*lh)}px;contain-intrinsic-size:auto calc(var(--h)*var(--cr,1))"`:''}>${cardHtml(a,q)}</div>${full? cardExtra(k,i,act):''}</div>`
+    const card=`<div class="art${act? ' act':''}${lrk===k? ' lr':''}${BOOK.test(a)? ' hd bk':(HD2.test(a)||i===last)? ' hd':''}"><div class="mk">${mkHtml(k)}</div><div class="art-t" data-k="${k}"${big? ` style="--h:${Math.round(Math.max(1,Math.ceil(a.length/cpl))*lh)}px;contain-intrinsic-size:auto calc(var(--h)*var(--cr,1))"`:''}>${cardHtml(a,q)}</div>${full? cardExtra(k,i,act):''}</div>`;
+    if(!big) { out+=card; continue }
+    grp+=card;
+    /* estimated card: its text, padding and the gap below it */
+    gh+=Math.max(1,Math.ceil(a.length/cpl))*lh+33;
+    if(++gn===40) flush()
   }
+  flush();
   return { html: (qs? '':introCard(d,lrk))+(out||'<p class="mu">ماده‌ای مطابق جستجو نیست</p>'),hits: hits,qs: qs }
 }
 function docView() {

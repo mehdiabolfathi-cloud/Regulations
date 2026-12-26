@@ -18,7 +18,7 @@ async def main():
     await openDoc('a');A=await read(120);await home();await openDoc('b');B=await read(60);await home()
     await openDoc('a');r=await a.evaluate(WHERE);ok(same(r,A),'A kept its place after reading B %r %r'%(A,r))
     await home();await openDoc('b');r=await a.evaluate(WHERE);ok(same(r,B),'B kept its place %r %r'%(B,r))
-    await a.wait_for_timeout(800);await a.reload();await a.wait_for_timeout(3500);r=await a.evaluate(WHERE);ok(same(r,B),'restart opens last document at the same place %r'%r)
+    await a.wait_for_timeout(800);await a.reload();await a.wait_for_timeout(3500);ok(await a.evaluate('V.page')=='home','the app opens on the home page');await a.click('#bnav [data-v=lastread]');await a.wait_for_timeout(1500);r=await a.evaluate(WHERE);ok(same(r,B),'last read opens at the same place %r'%r)
     ok(not errs,'no page errors %s'%errs[:2])
   srv.shutdown()
 asyncio.run(main());sys.exit(bool(fails))

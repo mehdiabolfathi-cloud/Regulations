@@ -2,7 +2,17 @@
 const BLK=/^[\s\u200b-\u200f\u202a-\u202e\u2060\ufeff\u00a0]*$/,
   KWD=/^[\s\u200b-\u200f\u202a-\u202e\u2060\ufeff]*(?:ماده[\s\u200c]*واحده|ماده|اصل)(?=$|[\s\d۰-۹٠-٩\-–—:.)(\/«»])/;
 const PFX=/^([\s\u200b-\u200f\ufeff]*ماده(?=$|[\s\d۰-۹٠-٩\-_–—:.)(\/«»])(?:[\s\u200c]*واحده|[\s\u200c]*[\d۰-۹٠-٩]+(?:[\s\u200c]*(?:مکرر|الحاقی|اصلاحی|الحاقیه))?)?[\s\u200c]*[\-_:–—]?)/;
+const BOOK=/^[\s\u200b-\u200f\u202a-\u202e\ufeff]*[کك]تاب(?=$|[\s\d۰-۹٠-٩\-–—:.)(\/«»])/;
+/* display only: the text and the article numbering stay exactly as they are */
+const bookLines=(html,a) => {
+  const src=a.split('\n'),out=html.split('\n');
+  if(src.length<2||src.length!==out.length) return html;
+  return out.map((l,i) => i&&src[i].trim().length<60&&!/[.؛;]$/.test(src[i].trim())&&BOOK.test(src[i])? '<span class="bkl">'+l+'</span>':l).join('\n')
+};
 function cardHtml(a,q) {
+  return bookLines(cardHtml0(a,q),a)
+}
+function cardHtml0(a,q) {
   const m=PFX.exec(a);
   if(!m) return hq(a,q);
   const n=m[1].length;
@@ -21,9 +31,8 @@ function markLR(k) {
   if(t) t.closest('.art').classList.add('lr')
 }
 function topCard() {
-  const els=document.querySelectorAll('.art-t');
+  const d=document.querySelector('.dochead'),hh=Math.max(0,d? d.getBoundingClientRect().bottom:0)+2,els=cardsFrom(hh);
   if(!els.length) return '';
-  const d=document.querySelector('.dochead'),hh=Math.max(0,d? d.getBoundingClientRect().bottom:0)+2;
   let lo=0,hi=els.length-1,r=els.length-1;
   while(lo<=hi) {
     const m=(lo+hi)>>1;

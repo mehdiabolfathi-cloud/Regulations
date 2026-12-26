@@ -9,7 +9,7 @@ async def main():
       await a.evaluate("""S.docs=[{id:'a',title:'Ta',type:'قانون',cat:'',links:[],atts:[],_mig:1,text:'ماده ۱- یک\\n'+Array.from({length:80},(_,i)=>'ماده '+(i+2)+'- متن').join('\\n')}];S.notes={a_1:'n'};persistNow()""")
       await a.reload();await a.wait_for_timeout(5000)
       ok(await a.evaluate("S.docs.length===1&&!hasText(S.docs[0])"),name+': text released after start')
-      await a.fill('#q','متن');await a.wait_for_timeout(1500)
+      await a.fill('#q','Ta');await a.wait_for_timeout(1500)
       ok(await a.locator('.card.dc').count()==1 and await a.evaluate("!SX.dead"),name+': search works')
       await a.click('.card.dc');await a.wait_for_timeout(800)
       ok('متن' in await a.inner_text('#app'),name+': document opens')

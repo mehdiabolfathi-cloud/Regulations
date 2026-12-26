@@ -44,7 +44,9 @@ const ACI={
   add: ['pcirc','var(--add2)'],
   edit: ['edit','var(--ed2)'],
   del: ['trash','var(--del2)'],
-  view: ['eye','var(--pr)']
+  view: ['eye','var(--pr)'],
+  backup: ['cloud','var(--pr)'],
+  other: ['sliders','var(--pr)']
 };
 function setView() {
   const head=pageHead('تنظیمات','sback');
@@ -59,9 +61,11 @@ function setView() {
     ['add','افزودن',`<div class="trio">${trio('add','g','plus')}</div>`],
     ['edit','ویرایش',`<div class="trio">${trio('edit','o','edit')}</div>${listHtml()}`],
     ['del','حذف',`<div class="trio">${trio('del','r','trash')}</div>${listHtml()}`],
+    ['backup','پشتیبان‌گیری',backupBody()],
     ['view','حالت نمایشی',`<div class="tiles">${THEMES.map(([k,t,i]) => `<button class="tile ${curTheme()===k? 'on':''}" data-a="theme" data-v="${k}"><span class="tp tp-${k}"><i></i><i></i></span><span class="tl">${ic(i,15)} ${t}</span></button>`).join('')}</div>
   <div class="setrow"><span class="sl">${ic('type',17)} فونت</span><button class="fl" data-a="pickfont"><span>${(FONTS[S.font||'']||FONTS[''])[0]}</span><span class="chev">⌄</span></button></div>
-  <div class="setrow"><span class="sl">${ic('zoom',17)} اندازه‌ی متن</span><div class="step"><button data-a="zo" aria-label="کوچک‌تر">${ic('minus',16)}</button><b>${fa(S.zoom)}</b><button data-a="zi" aria-label="بزرگ‌تر">${ic('plus',16)}</button></div></div>`]
+  <div class="setrow"><span class="sl">${ic('zoom',17)} اندازه‌ی متن</span><div class="step"><button data-a="zo" aria-label="کوچک‌تر">${ic('minus',16)}</button><b>${fa(S.zoom)}</b><button data-a="zi" aria-label="بزرگ‌تر">${ic('plus',16)}</button></div></div>`],
+    ['other','سایر تنظیمات',otherBody()]
   ];
   if(V.sa) {
     const chosen=sections.find(x => x[0]===V.sa);
@@ -69,19 +73,36 @@ function setView() {
   }
   return head+sections.map(x => acc(...x)).join('')
 }
-function backupView() {
+/* the four backup buttons, shown in settings above «حالت نمایشی» */
+function backupBody() {
+  const b=(a,i,t,sub) => `<button class="b stile" data-a="${a}">${ic(i,20)}<span>${t}</span><small>${sub}</small></button>`;
+  return `<div class="trio">${b('bk','download','ذخیره فایل پشتیبان','با پیوست‌ها (ZIP)')}${b('bkshare','share','ارسال / ذخیره در فضای ابری','تلگرام، Drive و...')}${b('bknoatt','download','پشتیبان کم‌حجم‌تر','بدون پیوست')}<label class="b stile rst">${ic('upload',20)}<span>بازیابی از فایل پشتیبان</span><input type="file" id="rf" accept=".zip,.json,application/zip,application/json" multiple hidden></label></div>`
+}
+const SO_HELP={
+  cache: ['پاکسازی حافظه موقت','تمامی فونت ها و کتابخانه های ذخیره شده برای کار آفلاین پاک می شود ولی در صورت نیاز می توانید مجدداً آنها را دریافت کنید. سایر اطلاعات و داده های شما پاک نخواهد شد.'],
+  auto: ['پشتیبان‌گیری خودکار','این نسخه ها درون برنامه می مانند و از حذف اشتباه جلوگیری می کنند ولی اگر داده های برنامه پاک شود، این نسخه‌ها نیز حذف خواهند شد؛ پس فایل اصلی پشتیبان را در جای دیگری نگهداری کنید.'],
+  file: ['فایل ثابت پشتیبان','یک فایل تولید می کنید و پشتیبان خودکار همواره روی همان فایل ذخیره خواهد شد. در مرورگرهای فاقد این قابلیت، فایل های پشتیبان هر بار در حافظه گوشی بارگذاری می شوند و فایل های قدیمی را خودتان باید پاک کنید. برای فعال سازی ممکن است مرورگر به مجوز دسترسی نیاز داشته باشد.'],
+  notif: ['اعلان و هشدار','با روشن کردن یادآوری، اگر ده روز بعد از تغییرات پشتیبان نگرفته باشید اعلان دریافت می‌کنید. با روشن کردن هشدار حافظه، وقتی ۹۰ درصد فضای مجاز برنامه پر شود درون برنامه هشدار می‌بینید.']
+};
+function otherBody() {
   const a=S.auto,
     fmt=ts => new Date(ts).toLocaleString('fa-IR'),
-    tile=(act,i,t,sub,cls) => `<button class="atile ${cls||''}" data-a="${act}">${ic(i,26)}<span>${t}${sub? `<br><span class="sub">${sub}</span>`:''}</span></button>`;
-  return pageHead('پشتیبان‌گیری','home')+`<div class="card"><div class="kv">${ic('history',16)}<span>آخرین پشتیبان: ${esc(S.lastBackup||'هنوز نگرفته‌اید')}</span></div><div class="kv">${ic('cloud',16)}<span id="stg"></span></div><div class="kv">${ic('doc',16)}<span>محتوای پشتیبان: ${bkSum(S)}</span></div></div>
-  <div class="acts">${tile('bk','download','دریافت فایل پشتیبان','با پیوست‌ها (ZIP)','pri')}${tile('bknoatt','download','پشتیبان بدون پیوست','کم‌حجم‌تر')}${tile('bkshare','share','ارسال / ذخیره در فضای ابری','تلگرام، Drive و...')}
-  <label class="atile wide rst">${ic('upload',22)}<span>بازیابی از فایل پشتیبان</span><input type="file" id="rf" accept=".zip,.json,application/zip,application/json" multiple hidden></label></div>
-  <div class="card"><b>مهم</b><div class="mu">اگر داده‌های سایت (Site data) را از تنظیمات مرورگر پاک کنید، همه‌ی اطلاعات برنامه حذف می‌شود و فقط از فایل پشتیبان برمی‌گردد. اگر پشتیبان چند بخش است، هنگام بازیابی همه را با هم انتخاب کنید.</div>${window.showSaveFilePicker? '<button class="b s" data-a="bkfile">انتخاب فایل ثابت برای پشتیبان خودکار</button>':'<div class="mu">در این مرورگر، پشتیبان خودکار (اگر روشن باشد) به‌صورت دانلود انجام می‌شود و ممکن است مرورگر اجازه بخواهد. فایل‌های قدیمی Downloads را خودتان پاک کنید.</div>'}</div>
-  <div class="card"><div class="row nw"><b style="flex:1">حافظه‌ی موقت</b><button class="b s" data-a="clrcache">پاک‌سازی</button></div><div class="mu" style="margin-top:4px">فونت‌ها و کتابخانه‌های ذخیره‌شده برای کار آفلاین. پاک‌کردن آن‌ها به مقررات و یادداشت‌هایتان دست نمی‌زند و در صورت نیاز دوباره دریافت می‌شوند.</div></div>
-  <div class="card"><b>پشتیبان‌گیری خودکار</b>
-  <div class="row nw" style="margin-top:6px"><button class="fl pickbtn" style="flex:1" data-a="pickauto"><span>${({ off: 'خاموش',daily: 'روزانه',weekly: 'هفتگی',custom: 'سفارشی' })[a.mode]||'خاموش'}</span><span class="chev">⌄</span></button>${a.mode!=='off'? `<input id="au_t" type="time" value="${a.time}" style="width:110px">`:''}${a.mode==='custom'? `<input id="au_h" type="number" min="1" value="${a.hours}" style="width:64px"><span class="mu">ساعت</span>`:''}</div>
-  ${(S.autoList||[]).map(x => `<div class="row nw lr"><span style="flex:1" class="mu">${fmt(x.ts)}</span><button class="b s" data-a="autorest" data-v="${x.k}">بازیابی</button></div>`).join('')}
-  <div class="mu" style="margin-top:6px">این نسخه‌ها داخل خود برنامه می‌مانند و جلوی حذف اشتباه را می‌گیرند. اگر داده‌های برنامه پاک شود، از بین می‌روند؛ پس فایل پشتیبان را هم جای دیگری نگه دارید.</div></div>
-  <div class="card"><b>یادآوری</b><label style="display:flex;gap:8px;align-items:center;margin:6px 0"><input type="checkbox" id="rem" style="width:auto;margin:0" ${S.rem? 'checked':''}> اگر ۱۰ روز بعد از تغییرات پشتیبان نگرفتم، اعلان بده</label><div class="row"><button class="b s" data-a="notif">فعال‌سازی اعلان</button><span class="mu">${typeof Notification==='undefined'? 'این مرورگر اعلان ندارد':(Notification.permission==='granted'? 'اعلان فعال است':'اعلان فعال نیست')}</span></div></div>
-  <div class="mu" style="margin:8px 2px">همگام‌سازی: فایل پشتیبان را به دستگاه دیگر بفرستید (تلگرام، Drive و...) و آنجا «بازیابی از فایل پشتیبان» را بزنید. اطلاعات ادغام می‌شود و چیزی پاک نمی‌شود.</div>`
+    b=(k,act,v,i,t) => `<div class="socell"><button class="b stile ${V.so===k? 'on':''}" data-a="${act}" data-v="${v}">${ic(i,20)}<span>${t}</span></button><button class="sohelp" data-a="sohelp" data-v="${k}" aria-label="راهنمای ${SO_HELP[k][0]}">؟</button></div>`;
+  const auto=`<div class="row nw" style="margin-top:6px"><button class="fl pickbtn" style="flex:1" data-a="pickauto"><span>${({ off: 'خاموش',daily: 'روزانه',weekly: 'هفتگی',custom: 'سفارشی' })[a.mode]||'خاموش'}</span><span class="chev">⌄</span></button>${a.mode!=='off'? `<input id="au_t" type="time" value="${a.time}" style="width:110px">`:''}${a.mode==='custom'? `<input id="au_h" type="number" min="1" value="${a.hours}" style="width:64px"><span class="mu">ساعت</span>`:''}</div>
+  ${(S.autoList||[]).map(x => `<div class="row nw lr"><span style="flex:1" class="mu">${fmt(x.ts)}</span><button class="b s" data-a="autorest" data-v="${x.k}">بازیابی</button></div>`).join('')}`;
+  const granted=typeof Notification!=='undefined'&&Notification.permission==='granted',
+    sw=(id,t,on) => `<label class="swrow"><span>${t}</span><input type="checkbox" role="switch" class="sw" id="${id}" ${on? 'checked':''}></label>`;
+  const notif=sw('rem','اگر ۱۰ روز بعد از تغییرات پشتیبان نگرفتم، اعلان بده',S.rem&&granted)+sw('warnf','هشدار پر شدن حافظه موقت',S.warnFull)+(typeof Notification==='undefined'? '<div class="mu">این مرورگر اعلان ندارد</div>':'');
+  return `<div class="trio">${b('cache','clrcache','','trash','پاکسازی حافظه موقت')}${b('auto','so','auto','history','پشتیبان‌گیری خودکار')}${b('file',window.showSaveFilePicker? 'bkfile':'sohelp','file','doc','فایل ثابت پشتیبان')}${b('notif','so','notif','bell','اعلان و هشدار')}</div>${V.so==='auto'? auto:V.so==='notif'? notif:''}`
+}
+/* «اطلاعات برنامه» (the route is still called backup) */
+function backupView() {
+  const card=(i,t,body) => `<div class="card"><div class="kv">${ic(i,16)}<b>${t}</b></div><div class="mu">${body}</div></div>`;
+  return pageHead('اطلاعات برنامه','home')+
+    card('doc','محتوای برنامه',bkSum(S))+
+    card('cloud','فضای مصرفی','<span id="stg"></span>')+
+    card('history','آخرین پشتیبان',esc(S.lastBackup||'هنوز نگرفته‌اید'))+
+    card('sync','همگام‌سازی','فایل پشتیبان را به دستگاه دیگری بفرستید و در آنجا با مراجعه به «تنظیمات ← پشتیبان گیری» دکمه «بازیابی از فایل پشتیبان» را انتخاب کنید.<br>اطلاعات ادغام می شود و چیزی از بین نمی رود.')+
+    '<div class="card"><div class="mu"><b style="color:var(--del2)">هشدار مهم:</b> اگر داده های سایت (site data) را از تنظیمات مرورگر پاک کنید، تمامی اطلاعات و داده های برنامه نیز حذف می شود و فقط از طریق فایل های پشتیبان می توانید آنها را بازیابی کنید.<br>در صورتی که پشتیبان چند بخش است، هنگام بازیابی، همه فایل ها را با هم انتخاب کنید.</div></div>'+
+    '<button class="b g" style="width:100%;justify-content:center;margin-top:4px" data-a="checkupdate">به روز رسانی</button>'
 }

@@ -4,7 +4,7 @@ function calibrate() {
   const box=$('#arts');
   if(!box||!box.classList.contains('cv')) return;
   let a=0,h=0,n=0;
-  for(const t of box.querySelectorAll('.art-t')) {
+  for(const t of cardsFrom(0)) {
     const r=t.getBoundingClientRect();
     if(r.bottom<0) continue;
     if(r.top>innerHeight) break;
@@ -51,7 +51,7 @@ function renderBnav() {
   if(vf) vf.textContent='';
 }
 function scrollRestore(y) {
-  const r=document.documentElement,f=V.page==='doc'&&y>1500;
+  const r=document.documentElement,f=V.page==='doc'&&y>1500&&useRs();
   if(f) r.classList.add('rs');
   scrollTo(0,y||0);
   if(f) setTimeout(() => r.classList.remove('rs'),400)

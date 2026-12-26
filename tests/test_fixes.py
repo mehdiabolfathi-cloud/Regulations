@@ -21,5 +21,7 @@ async def main():
     ok('popup value escaped',x.startswith('a">') and not await a.evaluate('!!window.PWN'))
     r=await a.evaluate("""()=>{const d={id:'m',title:'م',text:'ماده ۵ - اصلی.\\nماده ۵ مکرر - افزوده.'};S.docs.push(d);V.rPick='m';V.rn='5';V.rv=null;const first=relFind(d,'5'),chips=relPrevHtml().split('data-a="rlvar"').length-1;V.rv=1;return [first,chips,relFind(d,'5'),rlabel('m_1').t]}""")
     ok('mokarrar selectable',r[:3]==[0,2,1] and 'مکرر' in r[3],r)
+    k=await a.evaluate("()=>{S.docs.push({id:'k',title:'ک',type:'قانون',cat:'مدنی',text:'كتاب اول - اموال\\n\\nماده ۱ - متن.\\nکتاب دوم - تعهدات\\n\\nماده ۲ - متن.',links:[],atts:[],_mig:1});go('doc',{doc:'k'});return [document.querySelectorAll('.art.bk').length,document.querySelectorAll('.bkl').length,artsOf(find('k').text).length]}")
+    ok('book headings coloured, numbering unchanged',k==[1,1,2],k)
     ok('no page errors',not errs,errs);await b.close()
 asyncio.run(main())

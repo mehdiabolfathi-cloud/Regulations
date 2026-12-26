@@ -1,5 +1,9 @@
 /* ---------- icons ---------- */
 const IC={
+  bell: '<path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/>',
+  info: '<circle cx="12" cy="12" r="10"/><path d="M12 16v-5M12 8h.01"/>',
+  sync: '<path d="M21 3v6h-6M3 21v-6h6"/><path d="M3.5 9a9 9 0 0 1 14.85-3.36L21 9M3 15l2.65 3.36A9 9 0 0 0 20.5 15"/>',
+  sliders: '<path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/>',
   swap: '<path d="M7 4v16M3 8l4-4 4 4M17 20V4M13 16l4 4 4-4"/>',
   menu: '<path d="M4 6h16M4 12h16M4 18h16"/>',
   back: '<path d="M5 12h14M13 6l6 6-6 6"/>',

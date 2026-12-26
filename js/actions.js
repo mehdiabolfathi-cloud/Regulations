@@ -200,7 +200,8 @@ function showExit() {
   void im.offsetWidth;
   im.style.animation='';
   V.rewound=true;
-  const st=history.state,n=(st&&st.n)||0;
+  unwatchBack();
+  const n=onGuard()? 1:0;
   if(n>0) {
     V.rewind=true;
     setTimeout(() => { V.rewind=false },800);
@@ -211,8 +212,9 @@ document.addEventListener('click',ev => { if(exitOpen()&&ev.target.closest('#spl
 /* leaving the app: rewind the app's own history entries so the phone's back gesture really leaves instead of returning to the app */
 function leaveApp() {
   if(V.leaving) return;
-  const st=history.state,d=((st&&st.n)||0)+((st&&st.x)? 1:0);
+  const d=onGuard()? 1:0;
   V.leaving=true;
+  unwatchBack();
   V.rewound=true;
   try { save(true) } catch(e) { }
   if(d>0) {
@@ -249,6 +251,15 @@ const H={
     $('#modal').style.display='none';
     H.bk()
   },
+  so(v) {
+    V.so=V.so===v? '':v;
+    render()
+  },
+  sohelp(v) {
+    const h=SO_HELP[v];
+    if(h) askN(h[1],[['متوجه شدم',null,'s']])
+  },
+  checkupdate() { checkUpdate() },
   clrcache() {
     askN('حافظه‌ی موقت (فونت‌ها و کتابخانه‌های آفلاین) پاک شود؟ مقررات و یادداشت‌های شما حذف نمی‌شوند.',[['پاک شود',async () => {
       try { await caches.delete('qv-vendor') } catch(e) { }
@@ -489,7 +500,7 @@ const H={
     }
     if(v!==V.page) go(v); else render()
   },
-  back() { if(V.hs&&history.length>1) history.back(); else goBack() },
+  back() { goBack() },
   home() { go('home') },
   lastread() {
     const l=S.lastDoc;
@@ -530,7 +541,7 @@ const H={
   },
   exitAsk() { showExit() },
   open(v) {
-    const q=V.q.trim(),x=find(v);
+    const q=V.page==='advsearch'&&V.aqApplied? V.aqApplied.t.trim():'',x=find(v);
     V.ds=(q.length>=3&&x&&artsOf(x.text).some(a => searchHas(a,q)))? q:'';
     V.feat=false;
     go('doc',{ doc: v })
@@ -542,16 +553,21 @@ const H={
         return mm>=1&&mm<=12&&yy>=1300&&yy<=1600? yy*100+mm:0
       };
     const lo=part(q.fromMonth,q.fromYear),hi=part(q.toMonth,q.toYear);
-    if(!(q.t.trim()||q.sim.trim()||q.n.trim()||lo||hi)) {
-      toast('حداقل یکی از عنوان، عنوان مشابه، شماره یا بازه تاریخ را وارد کنید');
+    if(!(q.t.trim()||q.n.trim()||q.src.trim()||lo||hi)) {
+      toast('حداقل یکی از عنوان، شماره، مرجع صدور یا بازه تاریخ را وارد کنید');
       return
     }
     if(lo&&hi&&lo>hi) {
       toast('تاریخ شروع نباید بعد از تاریخ پایان باشد');
       return
     }
+    V.aqLim=60;
     V.aqApplied={ ...q,types: [...q.types],hasId: true };
     document.activeElement?.blur();
+    render()
+  },
+  aqmore() {
+    V.aqLim=(V.aqLim||60)+60;
     render()
   },
   type(v) {
@@ -872,7 +888,7 @@ const H={
       _settle++; /* jumping to a chosen article replaces restoring the old place */
       const e=document.querySelector('.art-t[data-k="'+v+'"]'),r=document.documentElement;
       if(e) {
-        r.classList.add('rs');
+        if(useRs()) r.classList.add('rs');
         e.scrollIntoView({ block: 'center' });
         setTimeout(() => {
           r.classList.remove('rs');
@@ -1051,7 +1067,7 @@ const H={
           render()
         } catch(e) { if(!(e&&e.name==='AbortError')) toast('اشتراک‌گذاری ناموفق بود') }
       } else
-        toast('اشتراک فایل پشتیبانی نمی‌شود؛ از «دریافت فایل پشتیبان» استفاده کنید')
+        toast('اشتراک فایل پشتیبانی نمی‌شود؛ از «ذخیره فایل پشتیبان» استفاده کنید')
     } catch(e) { toast('ساخت فایل پشتیبان ناموفق بود') }
   },
   autorest(v) {

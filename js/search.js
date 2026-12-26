@@ -50,12 +50,12 @@ function sxWorker() {
       SX.pend.delete(e.data.seq);
       if(q===undefined) return;
       SX.res.set(q,new Map(e.data.out.map(([id,c,top]) => [id,{ c,top }])));
-      if(V.page==='home'&&V.q.trim()===q) rerenderKeep('q',0)
+      if(V.page==='advsearch'&&V.aqApplied&&V.aqApplied.t.trim()===q) advRefresh()
     };
     SX.w.onerror=() => {
       SX.dead=true;
       SX.w=null;
-      if(V.page==='home') render()
+      if(V.page==='advsearch') advRefresh()
     }
   }
   catch(e) { SX.dead=true }

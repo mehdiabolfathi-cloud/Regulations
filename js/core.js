@@ -1,3 +1,5 @@
+/* for every release change this, version.json and the cache name in sw.js together */
+const APP_VERSION='2.20.4';
 
 const TYPES=['قانون','آیین‌نامه','تصویب‌نامه','رأی','بخشنامه','دستورالعمل','ابلاغیه','نظریه','سایر'];
 const LANGS={ en: 'انگلیسی',fr: 'فرانسوی',fa: 'فارسی',ar: 'عربی' };
@@ -16,6 +18,7 @@ let S={
   born: 0,
   ln: 0,
   rem: true,
+  warnFull: false,
   auto: { mode: 'off',time: '20:00',hours: 24,last: 0 },
   autoList: [],
   tl: 'en',

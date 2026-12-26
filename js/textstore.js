@@ -42,7 +42,8 @@ const docsOfKeys=keys => {
 };
 const relKeys=() => Object.entries(S.rel||{}).flatMap(([k,v]) => [k,...v]);
 function textNeeds(page=V.page,id=V.doc) {
-  if(page==='home') return SX.w||!SX.dead? []:S.docs;
+  /* both searches read article text inside the worker */
+  if(page==='home'||page==='advsearch') return SX.w||!SX.dead? []:S.docs;
   if(page==='doc') return docsOfKeys([id,...relKeys()]);
   if(page==='notes') return docsOfKeys(Object.keys(S.notes||{}));
   if(page==='marks'||page==='bm') return docsOfKeys(Object.keys(S.bm||{}));
@@ -55,7 +56,7 @@ function deferRender() {
   return true
 }
 /* buttons: load what the action may read before it runs */
-const NO_TEXT=new Set(['type','more','mvt','mv','pickhomecat','theme','notif','appclose','clrcache']);
+const NO_TEXT=new Set(['type','more','mvt','mv','pickhomecat','theme','notif','appclose','clrcache','aqsearch','aqmore','so','sohelp','checkupdate']);
 async function loadForAction(name,v) {
   if(NO_TEXT.has(name)) return true;
   const one=v&&S.docs.find(d => d.id===idOfKey(v));

@@ -474,3 +474,32 @@ label.pickopt{
   outline:2px solid var(--pr);
   outline-offset:2px
 }
+.art.hd.bk{
+  background:rgba(46,139,87,.16);
+  border-color:rgba(46,139,87,.55);
+  border-right:5px solid #2e8b57
+}
+.art.lr.hd.bk{
+  border-right-color:var(--ac)
+}
+.art-t .bkl{
+  display:block;
+  font-weight:700;
+  background:rgba(46,139,87,.18);
+  border-right:4px solid #2e8b57;
+  border-radius:6px;
+  padding:2px 8px;
+  white-space:pre-wrap
+}
+/* groups of cards in very long documents (the side padding keeps card shadows from being cut off) */
+.ag{
+  content-visibility:auto;
+  margin:0 -6px;
+  padding:0 6px
+}
+.ag:has(.art.act){
+  content-visibility:visible
+}
+.rs .ag{
+  content-visibility:visible
+}

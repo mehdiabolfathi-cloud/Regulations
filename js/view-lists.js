@@ -75,10 +75,21 @@ function advView() {
     const mm=+nrm(String(m||'')),yy=+nrm(String(y||''));
     return mm>=1&&mm<=12&&yy>=1300&&yy<=1600? yy*100+mm:0
   };
+  /* title or article text; article text is searched from three letters on */
+  const t=ap&&ap.hasId? ap.t.trim():'',deep=t.length>=3;
+  let waiting=false,found=null;
+  if(deep&&sxWorker()) {
+    found=sxFind(t);
+    waiting=!found&&!SX.dead
+  }
+  const hits=d => {
+    if(!deep||waiting) return { c: 0,top: [] };
+    if(found) return found.get(d.id)||{ c: 0,top: [] };
+    const m=artsOf(d.text).filter(a => searchHas(a,t));
+    return { c: m.length,top: m.slice(0,3) }
+  };
   const res=ap&&ap.hasId? S.docs.filter(d => {
-    const title=normFa(d.title),exact=normFa(ap.t),similar=normFa(ap.sim);
-    if(exact&&!title.includes(exact)) return false;
-    if(similar&&!title.includes(similar)) return false;
+    if(ap.src.trim()&&!searchHas(d.source||'',ap.src)) return false;
     if(ap.n.trim()) {
       const hay=normFa([numStr(d),d.other].filter(Boolean).join(' '));
       if(!hay.includes(normFa(ap.n))) return false
@@ -90,16 +101,25 @@ function advView() {
     if(L&&val<L) return false;
     if(H&&val>H) return false;
     return true
-  }):[];
+  }).map(d => ({ d,x: hits(d),named: titleLike(d.title,t) })).filter(r => !t||r.named||r.x.c):[];
   const types=TYPES.map(t => `<label class="typecheck"><input type="checkbox" data-atype="${esc(t)}" ${q.types.includes(t)? 'checked':''}> ${esc(t)}</label>`).join('');
   const range=(side,label,cls) => `<div style="flex:1;min-width:0"><div class="mu">${label}</div><div class="row nw"><input data-aqpart="${side}Month" inputmode="numeric" maxlength="2" placeholder="ماه" value="${esc(q[side+'Month'])}" class="month-field ${cls}" style="flex:.65;text-align:center"><input data-aqpart="${side}Year" inputmode="numeric" maxlength="4" placeholder="سال" value="${esc(q[side+'Year'])}" class="year-field ${cls}" style="flex:1.35;text-align:center"></div></div>`;
   return pageHead('جستجوی پیشرفته','back')+`<div class="card">
- <div class="mu">عنوان</div><input id="aq_t" value="${esc(q.t)}" placeholder="مثلاً آیین دادرسی مدنی">
- <div class="mu">عنوان مشابه</div><input id="aq_sim" value="${esc(q.sim)}" placeholder="مثلاً آئین دادرسی مدنی">
- <div class="mu">شماره</div><input id="aq_n" value="${esc(q.n)}" placeholder="" dir="auto">
- <div class="mu" style="margin-top:8px">بازه زمانی</div><div class="row nw">${range('from','از تاریخ','from-date')}${range('to','تا تاریخ','to-date')}</div>
+ <div class="mu">عنوان یا متن:</div><input id="aq_t" value="${esc(q.t)}">
+ <div class="mu">شماره:</div><input id="aq_n" value="${esc(q.n)}" placeholder="" dir="auto">
+ <div class="mu">مرجع صدور:</div><input id="aq_src" value="${esc(q.src)}">
+ <div class="mu" style="margin-top:8px">بازه زمانی</div><div class="row nw">${range('from','از تاریخ:','from-date')}${range('to','تا تاریخ:','to-date')}</div>
  <div class="mu" style="margin-top:8px">مبنای تاریخ</div><div class="typechecks dk"><label class="typecheck"><input type="radio" name="dateKind" value="doc" ${q.dateKind==='doc'? 'checked':''}> تاریخ سند</label><label class="typecheck"><input type="radio" name="dateKind" value="approval" ${q.dateKind==='approval'? 'checked':''}> تاریخ تصویب</label></div>
  <div class="mu" style="margin-top:8px">نوع متن</div><div class="typechecks">${types}</div>
  <button class="b" style="width:100%;justify-content:center;margin-top:10px" data-a="aqsearch">جستجو</button></div>
- <div class="mu">${ap&&ap.hasId? fa(res.length)+' نتیجه':''}</div>${res.map(d => `<div class="card dc" data-a="open" data-v="${d.id}"><span class="tag">${esc(d.type)}</span><b class="ttlbig">${esc(d.title)}</b><div class="mu" style="font-size:11.5px">${esc(meta(d))}</div></div>`).join('')}`
+ <div class="mu">${ap&&ap.hasId? (waiting? 'در حال جستجو در متن مواد…':fa(res.length)+' نتیجه'):''}</div>${res.slice(0,V.aqLim||60).map(({ d,x }) => `<div class="card dc" data-a="open" data-v="${d.id}"><span class="tag">${esc(d.type)}</span><b class="ttlbig">${hq(d.title,t)}</b><div class="mu" style="font-size:11.5px">${esc(meta(d))}</div>${x.c? `<div class="mu" style="margin-top:2px">${fa(x.c)} ماده مطابق جستجو</div>`+x.top.map(a => `<div style="font-size:13px;border-top:1px dashed var(--bd);padding-top:2px;margin-top:2px">${snip(a,t)}</div>`).join('')+(x.c>3? `<div class="mu">و ${fa(x.c-3)} مورد دیگر…</div>`:''):''}</div>`).join('')}${res.length>(V.aqLim||60)? `<button class="b s" data-a="aqmore">نمایش بیشتر (${fa(res.length-(V.aqLim||60))})</button>`:''}`
+}
+/* a title matches as a phrase, or when all the typed words are in it in any order (the former «similar title») */
+function titleLike(title,t) {
+  if(!t) return false;
+  return searchHas(title,t)||t.split(/\s+/).every(w => searchHas(title,w))
+}
+function advRefresh() {
+  const f=document.activeElement;
+  if(f&&/^aq_/.test(f.id)) rerenderKeep(f.id,0); else render()
 }

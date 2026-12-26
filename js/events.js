@@ -150,8 +150,8 @@ document.addEventListener('input',ev => {
     if(t.id==='sq') V.dq=t.value; else V.q=t.value;
     if(!ev.isComposing) rerenderKeep(t.id,t.id==='q'? 400:140)
   }
-  else if(['aq_t','aq_sim','aq_n'].includes(t.id)) {
-    const k={ aq_t: 't',aq_sim: 'sim',aq_n: 'n' }[t.id];
+  else if(['aq_t','aq_n','aq_src'].includes(t.id)) {
+    const k={ aq_t: 't',aq_n: 'n',aq_src: 'src' }[t.id];
     V.aq[k]=t.value
   }
   else if(t.id==='rl_q') {
@@ -247,7 +247,15 @@ document.addEventListener('change',ev => {
   }
   else if(t.id==='rem') {
     S.rem=t.checked;
-    save(true)
+    save(true);
+    /* switching the reminder on also asks for permission to notify */
+    if(t.checked&&typeof Notification!=='undefined'&&Notification.permission!=='granted') H.notif()
+  }
+  else if(t.id==='warnf') {
+    S.warnFull=t.checked;
+    save(true);
+    _spaceWarned=false;
+    checkSpace()
   }
   else if(t.id==='rl_d') {
     V.rd=t.value;

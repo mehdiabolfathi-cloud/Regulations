@@ -1,5 +1,5 @@
 
-const C='qv-v2201-s6',
+const C='qv-v2204-s14',
   VC='qv-vendor',
   A=['./','./index.html','./css/base.css','./css/features.css','./css/dialogs-forms.css','./css/modern.css','./css/backup.css','./css/reading.css','./js/core.js','./js/text.js','./js/icons.js','./js/storage.js','./js/textstore.js','./js/state.js','./js/articles.js','./js/format.js','./js/navigation.js','./js/view-home.js','./js/view-lists.js','./js/view-forms.js','./js/render.js','./js/export.js','./js/share.js','./js/integrity.js','./js/backup.js','./js/bigbackup.js','./js/files.js','./js/relations.js','./js/settings.js','./js/actions.js','./js/events.js','./js/search.js','./js/position.js','./js/main.js','./manifest.json','./icon-192.png','./icon-512.png','./icon-maskable-512.png'];
 /* optional offline libraries: files that are missing are simply skipped (see vendor/README-vendor.txt) */
@@ -41,6 +41,8 @@ self.addEventListener('fetch',e => {
   const r=e.request;
   if(r.method!=='GET') return;
   const u=new URL(r.url);
+  /* the update check must always reach the server */
+  if(u.pathname.endsWith('/version.json')) return;
   if(u.hostname.includes('google.com')||u.hostname==='translate.googleapis.com') return;
   const cdn=/^(cdn\.jsdelivr\.net|fonts\.googleapis\.com|fonts\.gstatic\.com)$/.test(u.hostname);
   const vend=u.origin===location.origin&&u.pathname.includes('/vendor/');
@@ -86,7 +88,7 @@ async function chk() {
   const n=Date.now();
   if(m.lc>(m.lbt||0)&&n-(m.lbt||m.born||n)>=864e6)
     await self.registration.showNotification('یادآوری پشتیبان‌گیری',{
-      body: 'ده روز یا بیشتر از آخرین پشتیبان‌گیری گذشته است. از فهرست ← پشتیبان‌گیری فایل پشتیبان بگیرید.',
+      body: 'ده روز یا بیشتر از آخرین پشتیبان‌گیری گذشته است. از فهرست ← تنظیمات ← پشتیبان‌گیری فایل پشتیبان بگیرید.',
       icon: 'icon-192.png',
       tag: 'qv-bk'
     })

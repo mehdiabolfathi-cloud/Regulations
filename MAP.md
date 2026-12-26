@@ -37,3 +37,6 @@ base → features → dialogs-forms → modern → backup → reading
 | جستجوی صفحه اصلی (Worker) | search.js |
 | متن مقرره بر حسب نیاز | textstore.js |
 | محل آخرین مطالعه | position.js |
+
+## انتشار نسخه‌ی تازه
+سه جا با هم عوض شود: APP_VERSION در js/core.js، فایل version.json، نام کش C در sw.js. وگرنه دکمه‌ی «به روز رسانی» نسخه‌ی تازه را نمی‌بیند یا نصب نمی‌کند (تست tests/test_update.py).

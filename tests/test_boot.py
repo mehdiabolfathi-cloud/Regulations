@@ -28,7 +28,7 @@ async def main():
     a=await page(c,NOIDB);ok(await locked(a),'IndexedDB error after use: locked warning')
     await a.evaluate("S.notes.z='x';save()");ok(await a.evaluate("localStorage.getItem('qv2')===null"),'locked: nothing written');await a.close()
     a=await page(c);ok('keep' in await notes(a),'data intact after recovery')
-    await a.evaluate("idb('put','__state',{notes:S.notes,order:['missing']})");await a.close()
+    await a.wait_for_timeout(900);await a.evaluate("idb('put','__state',{notes:S.notes,order:['missing']})");await a.close()
     a=await page(c);ok(await locked(a),'incomplete data: locked');await c.close()
     c=await ctx();a=await page(c,SEEDOLD+';'+NOIDB)
     ok(not await locked(a) and await a.evaluate("S.docs.length===1&&!useIdb"),'old data + IndexedDB error: works from localStorage')

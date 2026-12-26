@@ -99,3 +99,109 @@
 #arts{
   padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))
 }
+/* backup and other-settings buttons inside settings: same four-column row as the other sections */
+.trio .b.stile{
+  height:auto;
+  min-height:92px;
+  text-align:center;
+  line-height:1.5;
+  font-size:12px
+}
+.trio .stile small{
+  font-size:10px;
+  font-weight:400;
+  opacity:.8
+}
+.trio label.stile{
+  display:flex;
+  align-items:center;
+  cursor:pointer
+}
+.stile.on{
+  outline:2px solid var(--tx);
+  outline-offset:-4px
+}
+.socell{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:5px
+}
+.socell .stile{
+  width:100%;
+  flex:1
+}
+.sohelp{
+  width:30px;
+  height:30px;
+  border-radius:50%;
+  border:1px solid var(--bd);
+  background:transparent;
+  color:var(--pr);
+  font:700 15px/1 inherit
+}
+/* every button starts its icon at the same height, whatever the length of its text */
+.trio .b.stile{
+  justify-content:flex-start;
+  padding-top:14px;
+  margin:0;
+  box-sizing:border-box
+}
+.trio .stile>svg{
+  flex:none
+}
+.sohelp{
+  width:38px;
+  height:38px;
+  font-size:22px
+}
+.swrow{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin:12px 0
+}
+input[type=checkbox].sw{
+  -webkit-appearance:none;
+  appearance:none;
+  flex:none;
+  width:46px;
+  height:26px;
+  margin:0;
+  padding:0;
+  border:0;
+  border-radius:13px;
+  background:#9aa5b1;
+  position:relative;
+  cursor:pointer
+}
+input[type=checkbox].sw::after{
+  content:"";
+  position:absolute;
+  top:3px;
+  right:3px;
+  width:20px;
+  height:20px;
+  border-radius:50%;
+  background:#fff;
+  transition:right .15s
+}
+input[type=checkbox].sw:checked{
+  background:var(--pr)
+}
+input[type=checkbox].sw:checked::after{
+  right:23px
+}
+.mttl{
+  font-size:14px;
+  white-space:nowrap
+}
+.logobtn{
+  border:0;
+  background:none;
+  padding:0;
+  margin:0;
+  display:flex;
+  cursor:pointer
+}
