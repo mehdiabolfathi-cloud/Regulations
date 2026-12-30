@@ -25,7 +25,8 @@ function cleanDoc(d) {
   if(!o.title.trim()) return null;
   for(const k of ['numA','numB','other','source','dd','mm','yy','dd2','mm2','yy2']) o[k]=asStr(d[k]);
   o.links=(Array.isArray(d.links)? d.links:[]).map(x => ({ t: asStr(x&&x.t),u: normUrl(x&&x.u) })).filter(x => x.u);
-  o.atts=(Array.isArray(d.atts)? d.atts:[]).filter(a => a&&idOk(a.id)).map(a => ({ id: String(a.id),name: asStr(a.name) }));
+  o.atts=(Array.isArray(d.atts)? d.atts:[]).filter(a => a&&idOk(a.id)).map(a => Object.assign({ id: String(a.id),name: asStr(a.name) },
+    +a.size>0? { size: +a.size }:{},a.k==='i'||(Number.isInteger(a.k)&&a.k>=0)? { k: a.k }:{}));
   o._mig=d._mig? 1:0;
   migDoc(o);
   o.intro=splitDoc(o.text).intro;
@@ -38,6 +39,7 @@ function cleanState(j) {
     out={
       docs: arr(Z.docs).map(cleanDoc).filter(Boolean),
       notes: {},
+      fmt: {},
       bm: {},
       rel: {},
       bmcat: {},
@@ -48,6 +50,10 @@ function cleanState(j) {
   for(const [k,v] of Object.entries(obj(Z.notes))) if(NOTE_OK.test(k)&&typeof v==='string'&&v.trim()) out.notes[k]=v;
   for(const [k,v] of Object.entries(obj(Z.bm))) if(NOTE_OK.test(k)) out.bm[k]=+v||Date.now();
   for(const [k,v] of Object.entries(obj(Z.rel))) if(REL_OK.test(k)) out.rel[k]=arr(v).filter(x => typeof x==='string'&&REL_OK.test(x));
+  for(const [k,v] of Object.entries(obj(Z.fmt))) if(NOTE_OK.test(k)&&Array.isArray(v)) {
+    const l=v.filter(f => f&&typeof f.t==='string'&&f.t&&FMT.includes(f.s)&&Number.isInteger(f.n)&&f.n>=0&&f.n<1000).map(f => ({ t: f.t,n: f.n,s: f.s }));
+    if(l.length) out.fmt[k]=l
+  }
   for(const [k,v] of Object.entries(obj(Z.bmcat))) if(NOTE_OK.test(k)) {
     const r=(Array.isArray(v)? v:[v]).filter(x => typeof x==='string'&&idOk(x));
     if(r.length) out.bmcat[k]=[...new Set(r)]
@@ -61,7 +67,7 @@ function cleanState(j) {
 function artMap(oldT,newT) {
   const ky=x => {
     const q=PFX.exec(x),r=(q? x.slice(q[1].length):x).trim();
-    return r||x.trim()
+    return faClean(r||x.trim())
   },
     a=splitDoc0(oldT).arts.map(ky),
     b=splitDoc0(newT).arts.map(ky),
@@ -109,9 +115,9 @@ function remapKeys(id,m) {
       const i=+k.slice(pre.length),n=m[i];
       return (n===undefined||n<0)? null:pre+n
     };
-  for(const o of ['notes','bm','bmcat']) {
+  for(const o of ['notes','bm','bmcat','fmt']) {
     const n={};
-    for(const k of Object.keys(S[o])) {
+    for(const k of Object.keys(S[o]||{})) {
       const nk=mv(k);
       if(nk!==null) n[nk]=S[o][k]
     }

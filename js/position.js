@@ -3,14 +3,17 @@ const posCards=() => document.querySelectorAll('#app .art-t[data-k]');
 const posSnip=t => t.textContent.slice(0,60);
 /* the cards to search for a line at height y: in a long document only those of the first group reaching below it */
 function cardsFrom(y) {
-  const g=document.querySelectorAll('#app .ag');
-  if(!g.length) return posCards();
+  treeBuild();
+  /* cards hidden in closed branches have no place on the screen */
+  const seen=list => [...list].filter(e => !e.closest('.tz'));
+  const g=seen(document.querySelectorAll('#app .ag'));
+  if(!g.length) return seen(posCards());
   let lo=0,hi=g.length-1;
   while(lo<hi) {
     const m=(lo+hi)>>1;
     if(g[m].getBoundingClientRect().bottom>y) hi=m; else lo=m+1
   }
-  return g[lo].querySelectorAll('.art-t[data-k]')
+  return seen(g[lo].querySelectorAll('.art-t[data-k]'))
 }
 function capturePos() {
   if(V.page!=='doc'||!V.doc||V.ds) return;
@@ -37,6 +40,7 @@ function posTarget(p) {
 function restorePos(id) {
   const p=S.pos&&S.pos[id],t=p&&posTarget(p);
   if(!t) return false;
+  if(!t.dataset.k.endsWith('_i')) reveal(t.dataset.k);
   settleCard(t.dataset.k,'top',p.off);
   const run=_settle;
   setTimeout(() => {
@@ -137,6 +141,7 @@ function returnToReading() {
 let _extLeft=false;
 function openCard(k) {
   ensureKey(k);
+  if(!k.endsWith('_i')) reveal(k);
   const a=cardOf(k),t=a&&a.querySelector('.tb');
   if(!a) return;
   a.classList.add('act');

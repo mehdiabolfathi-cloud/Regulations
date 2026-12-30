@@ -57,7 +57,9 @@ function restoreObj(Z,mode='add') {
     if(c&&c.text!==d.text) maps.set(d.id,over? artMap(c.text,d.text):artMap(d.text,c.text))
   }
   /* article numbers follow the text version that is kept */
-  for(const n of ['notes','bm','bmcat','rel']) {
+  S.fmt=S.fmt||{};
+  Z.fmt=Z.fmt||{};
+  for(const n of ['notes','bm','bmcat','rel','fmt']) {
     if(over) S[n]=reKey(S[n],maps,true).out; else {
       const r=reKey(Z[n],maps,false);
       Z[n]=r.out;
@@ -66,7 +68,12 @@ function restoreObj(Z,mode='add') {
   }
   for(const d of Z.docs) {
     const i=S.docs.findIndex(x => x.id===d.id);
-    if(i<0) S.docs.push(d); else if(over) S.docs[i]=d
+    if(i<0) S.docs.push(d); else if(over) S.docs[i]=d; else {
+      /* files attached in the other copy are added too, on the matching article */
+      const c=S.docs[i],more=(d.atts||[]).filter(a => !(c.atts||[]).some(x => x.id===a.id)),m=maps.get(d.id);
+      if(m) moveAtts(more,n => m[n]);
+      c.atts=[...(c.atts||[]),...more]
+    }
   }
   for(const [k,v] of Object.entries(Z.notes)) {
     const c=S.notes[k];
@@ -74,6 +81,7 @@ function restoreObj(Z,mode='add') {
       S.notes[k]=v; else if(mode==='merge'&&!c.includes(v.trim())) S.notes[k]=c+'\n— از پشتیبان —\n'+v
   }
   for(const n of ['bm','bmcat']) for(const [k,v] of Object.entries(Z[n])) if(!(k in S[n])||over) S[n][k]=v;
+  for(const [k,v] of Object.entries(Z.fmt)) S.fmt[k]=[...new Map([...(S.fmt[k]||[]),...v].map(f => [f.s+f.n+f.t,f])).values()];
   for(const [k,v] of Object.entries(Z.rel)) S.rel[k]=[...new Set([...(S.rel[k]||[]),...v])];
   Z.mcats.forEach(c => {
     const o=S.mcats.find(x => x.id===c.id);

@@ -41,7 +41,7 @@
   :root:not([data-theme="light"]){
     --bg:#0f1a2b;
     --card:#17263d;
-    --tx:#e6eefb;
+    --tx:#d5deeb;
     --mu:#93a7c4;
     --pr:#4c8fe8;
     --p2:#78adf2;
@@ -66,7 +66,7 @@
 :root[data-theme="dark"]{
   --bg:#0f1a2b;
   --card:#17263d;
-  --tx:#e6eefb;
+  --tx:#d5deeb;
   --mu:#93a7c4;
   --pr:#4c8fe8;
   --p2:#78adf2;
@@ -90,7 +90,7 @@
 :root[data-theme="black"]{
   --bg:#000;
   --card:#121214;
-  --tx:#eaeaea;
+  --tx:#cfcfcf;
   --mu:#9a9aa3;
   --pr:#4c8fe8;
   --p2:#78adf2;
@@ -118,7 +118,7 @@
   user-select:none;
   -webkit-touch-callout:none
 }
-input,textarea,.art-t,.sl,.sl *{
+input,textarea,.art-t,.art-t *,.sl,.sl *{
   -webkit-user-select:text;
   user-select:text
 }
@@ -1268,6 +1268,89 @@ label.pickopt{
 .rs .ag{
   content-visibility:visible
 }
+/* one colour per kind of heading; the tint is mixed with the card colour, so it follows day and night */
+.art.hk{--hk:#d98c1f}
+.art.hki{--hk:#64748b}
+.art.hk0{--hk:#8e5bd0}
+.art.hk1{--hk:#2e8b57}
+.art.hk2{--hk:#2f7fd3}
+.art.hk3{--hk:#d98c1f}
+.art.hk4{--hk:#c2557a}
+.art.hk5{--hk:#8a7a2c}
+.art.hk6{--hk:#13998f}
+.art.hk7{--hk:#c65a3a}
+.art.hd.hk{
+  background:color-mix(in srgb,var(--hk) 15%,var(--card));
+  border:1px solid color-mix(in srgb,var(--hk) 55%,transparent);
+  border-right:5px solid var(--hk)
+}
+.art.hd.hk.lr{
+  border-right-color:var(--ac)
+}
+.art.hd.hk.act{
+  border-color:var(--ac)
+}
+/* bold headings and titles a step smaller than the running text */
+.ttlbig{
+  font-size:calc(14.5px * var(--zoom,1))
+}
+.art-t b,.art.hd .art-t{
+  font-size:.92em
+}
+.art.hd .art-t b{
+  font-size:1em
+}
+:root.jst .art-t,:root.jst .art-t div{
+  text-align:justify;
+  text-align-last:start
+}
+.rres button.on{
+  background:color-mix(in srgb,var(--pr) 18%,transparent);
+  border-right:4px solid var(--pr)
+}
+.catts .lr{
+  align-items:center;
+  font-size:13px
+}
+.art .tb{
+  flex-wrap:wrap
+}
+.fm-b{font-weight:800}
+.fm-i{font-style:italic}
+.fm-u{text-decoration:underline;text-underline-offset:4px}
+.fm-h{background:rgba(255,213,0,.4);border-radius:3px}
+#seltb{flex-wrap:wrap;justify-content:center;width:max-content;max-width:min(96vw,230px);border-radius:18px}
+#seltb [data-a="sfmt"]{display:none}
+.art.intro .art-t,.art.lst .art-t{font-weight:400}
+.art:not(.act)>[data-rl]{display:none}
+#efmt_pv{white-space:pre-wrap;max-height:140px;overflow:auto;margin-top:6px}
+#bigx{position:fixed;inset:0;z-index:60;background:var(--bg);display:flex;flex-direction:column;gap:8px;padding:10px}
+#bigx textarea{flex:1;width:100%;min-height:0;margin:0;font:inherit;line-height:1.9;resize:none}
+.art-t .tbl{border-collapse:collapse;width:100%;white-space:normal;margin:6px 0;table-layout:auto}
+.art-t .tbl td{border:1px solid var(--bd);padding:3px 6px;white-space:pre-wrap;vertical-align:top}
+/* while an article or its note is being edited, only that box's own buttons show */
+.art:has([data-ae]) .tb,.art:has(textarea[data-nk]) .tb,.art:has([data-ae]) [data-np],.art:has([data-ae]) [data-rl],.art:has([data-ae]) .catts{display:none!important}
+.fbtns label.ib{display:inline-flex;align-items:center;justify-content:center;margin:0;cursor:pointer}
+.bxbar{display:flex;align-items:center;gap:2px}
+.bxbar .b{margin:0;padding:0;min-width:0;width:32px;height:36px;flex:0 1 32px;display:flex;align-items:center;justify-content:center}
+.bxbar .bxgap{flex:1 1 4px}
+#bx_pv{max-height:22vh;overflow:auto;white-space:pre-wrap;margin:0}
+#tblbox{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:14px}
+#tblbox .card{width:100%;max-width:340px;max-height:90vh;overflow:auto}
+.tnum{flex:1;font-size:13px}
+.tnum input{width:100%}
+#modal{z-index:80}
+#toast{z-index:90}
+/* branches */
+.art.tz,.ag.tz{display:none!important}
+.art.tn{position:relative;cursor:pointer;padding-left:62px!important}
+.art.tn::after{content:"‹";position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:22px;line-height:1;opacity:.6}
+.art.tn.topen::after{content:"⌄"}
+.art.tn .tmore{position:absolute;left:28px;top:50%;transform:translateY(-50%);border:0;background:none;color:inherit;opacity:.6;padding:4px;margin:0}
+.art.tn.act::after,.art.tn.act .tmore{top:24px}
+.art.vh .vt{font-weight:700;font-size:.92em}
+/* closed introduction: its first two lines */
+.art.intro.cl .art-t{max-height:3.7em;overflow:hidden;cursor:pointer}
 
 /* ===== v2.12 dialogs, popovers, forms, settings ===== */
 #modal{
@@ -2121,7 +2204,7 @@ input[type=checkbox].sw:checked::after{
 <div id="modal" role="dialog" aria-modal="true"></div>
 <div id="seltb"><button data-a="sa" data-v="cp" title="کپی"></button><button data-a="sa" data-v="tr" title="ترجمه"></button><button data-a="sa" data-v="sh" title="اشتراک"></button></div>
 <script>/* for every release change this, version.json and the cache name in sw.js together */
-const APP_VERSION='2.20.4';
+const APP_VERSION='2.24.2';
 
 const TYPES=['قانون','آیین‌نامه','تصویب‌نامه','رأی','بخشنامه','دستورالعمل','ابلاغیه','نظریه','سایر'];
 const LANGS={ en: 'انگلیسی',fr: 'فرانسوی',fa: 'فارسی',ar: 'عربی' };
@@ -2129,6 +2212,8 @@ let S={
   docs: [],
   cats: ['عمومی','مدنی','کیفری','اداری'],
   notes: {},
+  fmt: {},
+  tree: {},
   bm: {},
   rel: {},
   theme: '',
@@ -2141,6 +2226,7 @@ let S={
   ln: 0,
   rem: true,
   warnFull: false,
+  justify: false,
   auto: { mode: 'off',time: '20:00',hours: 24,last: 0 },
   autoList: [],
   tl: 'en',
@@ -2478,6 +2564,20 @@ const $=s => document.querySelector(s);
 const esc=s => String(s??'').replace(/[&<>"']/g,c => ({ '&': '&amp;','<': '&lt;','>': '&gt;','"': '&quot;',"'": '&#39;' }[c]));
 const rx=s => s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
 const nrm=s => String(s).replace(/[۰-۹]/g,c => '۰۱۲۳۴۵۶۷۸۹'.indexOf(c)).replace(/[٠-٩]/g,c => '٠١٢٣٤٥٦٧٨٩'.indexOf(c));
+/* Persian digits and «ی» for text that is brought in, saved or printed. Web links, e-mail addresses and
+   Latin words (with a number right after them, as in «ISO 9001») are left exactly as they are. */
+function faClean(s) {
+  let latin=false;
+  return String(s??'').split(/(\s+)/).map(w => {
+    if(!w.trim()) return w;
+    if(/:\/\/|^www\.|@|\.(com|ir|org|net)\b/i.test(w)) { latin=false; return w }
+    const has=/[A-Za-z]/.test(w),keep=has||(latin&&/^[0-9.\-:\/]+$/.test(w));
+    latin=has;
+    const t=w.replace(/ي/g,'ی').replace(/ك/g,'ک').replace(/ة/g,'ه');
+    return keep? t:t.replace(/[0-9]/g,c => '۰۱۲۳۴۵۶۷۸۹'[c]).replace(/[٠-٩]/g,c => '۰۱۲۳۴۵۶۷۸۹'['٠١٢٣٤٥٦٧٨٩'.indexOf(c)])
+  }).join('')
+}
+const faDoc=d => Object.assign({},d,{ title: faClean(d.title),text: faClean(d.text),source: faClean(d.source) });
 // Search-only Persian/Arabic normalization. Original legal wording is never modified.
 const normFa0=s => String(s??'').normalize('NFKC')
   .replace(/[يى]/g,'ی').replace(/ك/g,'ک').replace(/[ۀة]/g,'ه')
@@ -2524,6 +2624,18 @@ function toast(m) {
 }
 /* ---------- icons ---------- */
 const IC={
+  full: '<path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/>',
+  more: '<path d="M12 5h.01M12 12h.01M12 19h.01" stroke-width="3"/>',
+  fbold: '<path d="M7 5h6a3.5 3.5 0 0 1 0 7H7zM7 12h7a3.5 3.5 0 0 1 0 7H7z"/>',
+  fitalic: '<path d="M11 5h7M6 19h7M14.5 5l-5 14"/>',
+  funder: '<path d="M7 4v7a5 5 0 0 0 10 0V4M6 20h12"/>',
+  fmark: '<path d="M15 3l6 6-8 8H9l-2-2v-4zM9 17l-3 1 1-3"/><path d="M4 21h16" stroke="#f2c200" stroke-width="4"/>',
+  folderopen: '<path d="M3 18V6a1 1 0 0 1 1-1h5l2 2h7a1 1 0 0 1 1 1v2"/><path d="M3 18l3-8h15l-3 9H4a1 1 0 0 1-1-1z"/>',
+  disk: '<path d="M5 3h11l5 5v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M7 3v5h8V3M7 21v-7h10v7"/>',
+  undo: '<path d="M9 14L4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-4"/>',
+  table: '<path d="M3 5h18v14H3zM3 10h18M3 15h18M9 5v14M15 5v14"/>',
+  camera: '<path d="M4 7h3l2-3h6l2 3h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/>',
+  justify: '<path d="M3 6h18M3 10h18M3 14h18M3 18h18"/>',
   bell: '<path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/>',
   info: '<circle cx="12" cy="12" r="10"/><path d="M12 16v-5M12 8h.01"/>',
   sync: '<path d="M21 3v6h-6M3 21v-6h6"/><path d="M3.5 9a9 9 0 0 1 14.85-3.36L21 9M3 15l2.65 3.36A9 9 0 0 0 20.5 15"/>',
@@ -2697,7 +2809,7 @@ function deferRender() {
   return true
 }
 /* buttons: load what the action may read before it runs */
-const NO_TEXT=new Set(['type','more','mvt','mv','pickhomecat','theme','notif','appclose','clrcache','aqsearch','aqmore','so','sohelp','checkupdate']);
+const NO_TEXT=new Set(['type','more','mvt','mv','pickhomecat','theme','notif','appclose','clrcache','aqsearch','aqmore','so','sohelp','checkupdate','camera','efmt','bigx','tmore','bxclose','bxsave','bxundo','bxfmt','bxtable','emic','sofile','catt','cattdel']);
 async function loadForAction(name,v) {
   if(NO_TEXT.has(name)) return true;
   const one=v&&S.docs.find(d => d.id===idOfKey(v));
@@ -2785,7 +2897,7 @@ const nextTheme=() => {
   const o=['light','dark','black'];
   return o[(o.indexOf(curTheme())+1)%3]
 };
-function theme() { if(S.theme) root.setAttribute('data-theme',S.theme); else root.removeAttribute('data-theme') }
+function theme() { root.classList.toggle('jst',!!S.justify); if(S.theme) root.setAttribute('data-theme',S.theme); else root.removeAttribute('data-theme') }
 const FONTS={
   '': ['پیش‌فرض','Tahoma,Arial,sans-serif'],
   vazir: ['وزیرمتن',"'QV Vazirmatn','Vazirmatn',Tahoma,Arial,sans-serif"],
@@ -2832,10 +2944,10 @@ const BOOK=/^[\s\u200b-\u200f\u202a-\u202e\ufeff]*[کك]تاب(?=$|[\s\d۰-۹٠-
 const bookLines=(html,a) => {
   const src=a.split('\n'),out=html.split('\n');
   if(src.length<2||src.length!==out.length) return html;
-  return out.map((l,i) => i&&src[i].trim().length<60&&!/[.؛;]$/.test(src[i].trim())&&BOOK.test(src[i])? '<span class="bkl">'+l+'</span>':l).join('\n')
+  return out.map((l,i) => i&&src[i].trim().length<60&&!/[.؛;]$/.test(src[i].trim())&&(BOOK.test(src[i])||headKind(src[i]))? '<span class="hl'+(BOOK.test(src[i])? ' bkl':'')+'">'+l+'</span>':l).join('\n')
 };
 function cardHtml(a,q) {
-  return bookLines(cardHtml0(a,q),a)
+  return tableHtml(bookLines(cardHtml0(a,q),a))
 }
 function cardHtml0(a,q) {
   const m=PFX.exec(a);
@@ -2916,7 +3028,7 @@ const introHtml=d => {
 };
 const introPrint=d => {
   const t=introOf(d);
-  return t? `<div style="padding:8px 0;border-bottom:1.5px solid #888;white-space:pre-wrap;page-break-inside:avoid">${esc(t)}</div>`:''
+  return t? `<div style="padding:8px 0;border-bottom:1.5px solid #888;white-space:pre-wrap;text-align:justify;page-break-inside:avoid">${fmtTable(t,d.id+'_i',true)}</div>`:''
 };
 
 const find=id => S.docs.find(d => d.id===id);
@@ -3134,6 +3246,7 @@ function closeOverlay() {
     if(no) no.click(); else m.style.display='none';
     return true
   }
+  if(bigClose()) return true;
   const box=document.getElementById('partsbox');
   if(box) { box.remove(); return true }
   const pv=shown('pv');
@@ -3235,7 +3348,7 @@ const qreM=q => {
   return r
 };
 /* extra parts of an article card (toolbar, translation, relations, note) are created only when a card is opened */
-const cardExtra=(k,i,act) => `<div class="row tb" data-tb="${k}" style="display:${act? 'flex':'none'}">${IB('bm',k,S.bm[k]? 'bmf':'bm','نشانه‌گذاری')}${IB('tts',i,'spk','خواندن')}${IB('trn',k,'tr','ترجمه')}${IB('shr',i,'share','اشتراک')}${IB('rel',k,'rel','ارتباط با ماده‌ی دیگر')}${IB('nt',k,'note','یادداشت')}<span style="margin-right:auto">${IB('aedit',k,'edit','ویرایش ماده')}</span></div><div data-tr="${k}"></div><div data-rl="${k}">${relHtml(k)}</div><div data-np="${k}">${V.on[k]? noteBox(k):''}</div><div class="nv" data-nv="${k}" style="display:none"></div>`;
+const cardExtra=(k,i,act) => `<div class="row tb" data-tb="${k}" style="display:${act? 'flex':'none'}">${IB('bm',k,S.bm[k]? 'bmf':'bm','نشانه‌گذاری')}${IB('tts',i,'spk','خواندن')}${IB('trn',k,'tr','ترجمه')}${IB('shr',i,'share','اشتراک')}${IB('rel',k,'rel','ارتباط با ماده‌ی دیگر')}${IB('nt',k,'note','یادداشت')}${IB('catt',k,'clip','پیوست فایل')}<span style="margin-right:auto">${IB('aedit',k,'edit','ویرایش ماده')}</span></div><div data-tr="${k}"></div><div data-rl="${k}">${relHtml(k)}</div><div data-np="${k}">${V.on[k]? noteBox(k):''}</div><div class="nv" data-nv="${k}" style="display:none"></div>`;
 function ensureCard(ar) {
   if(!ar||ar.querySelector('.tb')) return;
   const t=ar.querySelector('.art-t');
@@ -3248,11 +3361,19 @@ function ensureKey(k) {
   if(t) ensureCard(t.closest('.art'));
   return t
 }
+/* display only: which kind of heading a card starts with, so each kind gets its own colour */
+const HEAD_KINDS=['جلد','کتاب','باب','فصل','مبحث','گفتار','قسمت','بخش'];
+const headKind=a => {
+  const line=String(a).split('\n')[0].replace(/[\u200b-\u200f\u202a-\u202e\ufeff]/g,'').replace(/ك/g,'ک').trim();
+  if(line.length>90) return '';
+  const i=HEAD_KINDS.findIndex(w => new RegExp('^'+w+'(?=$|[\\s\\d۰-۹٠-٩\\-–—:.)(/«»])').test(line));
+  return i<0? '':' hd hk hk'+i
+};
 const introCard=(d,lrk) => {
   const t=introOf(d);
   if(!t) return '';
   const k=d.id+'_i',act=V.act===k,full=act||V.on[k]||(S.rel[k]||[]).length;
-  return `<div class="art hd intro${BOOK.test(t)? ' bk':''}${act? ' act':''}${lrk===k? ' lr':''}"><div class="mk">${mkHtml(k)}</div><div class="art-t" data-k="${k}"><div style="white-space:pre-wrap;line-height:1.85">${esc(t)}</div></div>${full? cardExtra(k,-1,act):''}</div>`
+  return `<div class="art hd intro hk hki${BOOK.test(t)? ' bk':''}${act? ' act':''}${lrk===k? ' lr':''}"><div class="mk">${mkHtml(k)}</div><div class="art-t" data-k="${k}"><div style="white-space:pre-wrap;line-height:1.85">${esc(t).replace(/^(\s*)(مقدمه)(?![آ-ی\u200c])/,'$1<b>$2</b>')}</div></div>${full? cardExtra(k,-1,act):''}</div>`
 };
 function artsPart(d) {
   const q=V.ds.trim(),
@@ -3285,7 +3406,7 @@ function artsPart(d) {
       while((m=rq.exec(a))&&m[0]) hits++
     }
     const act=V.act===k,full=act||V.on[k]||(S.rel[k]||[]).length;
-    const card=`<div class="art${act? ' act':''}${lrk===k? ' lr':''}${BOOK.test(a)? ' hd bk':(HD2.test(a)||i===last)? ' hd':''}"><div class="mk">${mkHtml(k)}</div><div class="art-t" data-k="${k}"${big? ` style="--h:${Math.round(Math.max(1,Math.ceil(a.length/cpl))*lh)}px;contain-intrinsic-size:auto calc(var(--h)*var(--cr,1))"`:''}>${cardHtml(a,q)}</div>${full? cardExtra(k,i,act):''}</div>`;
+    const card=`<div class="art${act? ' act':''}${lrk===k? ' lr':''}${BOOK.test(a)? ' hd bk':(HD2.test(a)||i===last)? ' hd':''}${headKind(a)}${i===last&&!HD2.test(a)? ' lst':''}"><div class="mk">${mkHtml(k)}</div><div class="art-t" data-k="${k}"${big? ` style="--h:${Math.round(Math.max(1,Math.ceil(a.length/cpl))*lh)}px;contain-intrinsic-size:auto calc(var(--h)*var(--cr,1))"`:''}>${cardHtml(a,q)}</div>${d.atts&&d.atts.length&&cardAtts(k).length? cardAttHtml(k):''}${full? cardExtra(k,i,act):''}</div>`;
     if(!big) { out+=card; continue }
     grp+=card;
     /* estimated card: its text, padding and the gap below it */
@@ -3303,7 +3424,7 @@ function docView() {
   <div class="card dc ttlcard doc-title-sticky" style="margin-top:2px"><div class="row nw" style="justify-content:space-between"><div data-a="dfeat" style="flex:1;min-width:0"><span class="tag">${esc(d.type)}</span><b class="ttlbig">${esc(d.title)}</b><div class="mu" style="line-height:1.5">${esc(meta(d))}</div></div></div>
   <div id="feat" style="display:${V.feat? 'block':'none'};border-top:1px dashed var(--bd);margin-top:5px;padding-top:4px">
   ${(d.links||[]).filter(x => safeUrl(x.u)).map(x => `<div><a href="${esc(safeUrl(x.u))}" target="_blank" rel="noopener" style="color:var(--pr)">${ic('link',14)} ${esc(x.t||x.u)}</a></div>`).join('')}
-  ${(d.atts||[]).map(a => `<div><a href="#" data-a="att" data-v="${a.id}" style="color:var(--pr)">${ic('clip',14)} ${esc(a.name)}</a></div>`).join('')}
+  ${(d.atts||[]).filter(a => a.k===undefined).map(a => `<div><a href="#" data-a="att" data-v="${a.id}" style="color:var(--pr)">${ic('clip',14)} ${esc(a.name)}</a></div>`).join('')}
   <div class="row nw" style="justify-content:space-between"><label style="display:flex;gap:6px;align-items:center;flex:1"><input type="checkbox" id="wn" style="width:auto;margin:0" ${V.wn? 'checked':''}> خروجی همراه با یادداشت‌ها</label><span class="row nw" style="gap:2px">${IB('pv','','printer','اشتراک و چاپ')}${IB('dedit',d.id,'edit','ویرایش')}</span></div></div></div></div>
   <div id="doctr" data-tr=""></div>
   <div id="arts" class="${artsOf(d.text).length>600? 'cv':''}" style="font-size:${S.zoom}px;margin-top:6px">${r.html}</div>
@@ -3470,8 +3591,8 @@ function formHtml() {
  ${showOther? `<div class="mu">شماره</div><input id="f_o" maxlength="32" value="${esc(e.other)}" dir="ltr">`:''}${showSource? `<div class="mu">مرجع صدور</div><input id="f_src" value="${esc(e.source)}">`:''}
  ${showDoc? `<div class="mu">تاریخ سند</div><div class="row nw"><input id="f_dd" data-dig="2" inputmode="numeric" placeholder="روز" value="${esc(e.dd)}"><input id="f_mm" data-dig="2" inputmode="numeric" placeholder="ماه" value="${esc(e.mm)}"><input id="f_yy" data-dig="4" inputmode="numeric" placeholder="سال" value="${esc(e.yy)}"></div>`:''}
  ${showApproval? `<div class="mu">تاریخ تصویب</div><div class="row nw"><input id="f_dd2" data-dig="2" inputmode="numeric" placeholder="روز" value="${esc(e.dd2)}"><input id="f_mm2" data-dig="2" inputmode="numeric" placeholder="ماه" value="${esc(e.mm2)}"><input id="f_yy2" data-dig="4" inputmode="numeric" placeholder="سال" value="${esc(e.yy2)}"></div>`:''}
- <textarea id="f_x" placeholder="متن را وارد کنید؛ هر ماده یا بخش را با یک خط خالی جدا کنید">${esc(e.text)}</textarea><div class="row"><button class="b s" data-a="mic">${ic('mic',15)} صدا به متن</button><label class="b s">${ic('doc',15)} فایل به متن<input type="file" id="f_af" accept=".pdf,.docx,.txt,image/*" multiple hidden></label></div>
- ${(e.atts||[]).map(a => `<div class="row nw lr"><span style="flex:1">${esc(a.name)}</span>${IB('attdel',a.id,'x','حذف')}</div>`).join('')}<div class="mu" style="margin-top:6px">لینک‌ها</div>${(e.links||[]).map((x,i) => `<div class="row nw" data-lr="${i}"><input class="lt" placeholder="عنوان" value="${esc(x.t)}"><input class="lu" dir="ltr" placeholder="https://" value="${esc(x.u)}">${IB('flk',i,'x','حذف')}</div>`).join('')}<button class="b s addl" data-a="addlink">${ic('plus',15)} افزودن لینک</button><div class="dact fbar"><button class="b g" data-a="savef">ذخیره</button><button class="b s" data-a="sback">انصراف</button></div></div>`
+ <textarea id="f_x" placeholder="متن را وارد کنید؛ هر ماده یا بخش را با یک خط خالی جدا کنید">${esc(e.text)}</textarea><div class="row fbtns">${IB('bigx','','full','باز کردن متن')}<label class="b s ib" data-tip="فایل به متن" aria-label="فایل به متن">${ic('folderopen')}<input type="file" id="f_af" accept=".pdf,.docx,.txt,image/*" multiple hidden></label>${IB('mic','','mic','گفتار')}${IB('camera','','camera','دوربین')}${IB('addlink','','link','افزودن لینک')}<label class="b s ib" data-tip="افزودن پیوست" aria-label="افزودن پیوست">${ic('clip')}<input type="file" id="f_att" accept="image/*,application/pdf" multiple hidden></label></div>
+ ${(e.atts||[]).map(a => `<div class="row nw lr"><span style="flex:1">${esc(a.name)}</span>${IB('attdel',a.id,'x','حذف')}</div>`).join('')}${(e.links||[]).map((x,i) => `<div class="row nw" data-lr="${i}"><input class="lt" placeholder="عنوان" value="${esc(x.t)}"><input class="lu" dir="ltr" placeholder="https://" value="${esc(x.u)}">${IB('flk',i,'x','حذف')}</div>`).join('')}<div class="dact fbar"><button class="b g" data-a="savef">ذخیره</button><button class="b s" data-a="sback">انصراف</button></div></div>`
 }
 function listHtml() {
   const [m,k]=V.sb.split(':');
@@ -3520,7 +3641,8 @@ function setView() {
     ['backup','پشتیبان‌گیری',backupBody()],
     ['view','حالت نمایشی',`<div class="tiles">${THEMES.map(([k,t,i]) => `<button class="tile ${curTheme()===k? 'on':''}" data-a="theme" data-v="${k}"><span class="tp tp-${k}"><i></i><i></i></span><span class="tl">${ic(i,15)} ${t}</span></button>`).join('')}</div>
   <div class="setrow"><span class="sl">${ic('type',17)} فونت</span><button class="fl" data-a="pickfont"><span>${(FONTS[S.font||'']||FONTS[''])[0]}</span><span class="chev">⌄</span></button></div>
-  <div class="setrow"><span class="sl">${ic('zoom',17)} اندازه‌ی متن</span><div class="step"><button data-a="zo" aria-label="کوچک‌تر">${ic('minus',16)}</button><b>${fa(S.zoom)}</b><button data-a="zi" aria-label="بزرگ‌تر">${ic('plus',16)}</button></div></div>`],
+  <div class="setrow"><span class="sl">${ic('zoom',17)} اندازه‌ی متن</span><div class="step"><button data-a="zo" aria-label="کوچک‌تر">${ic('minus',16)}</button><b>${fa(S.zoom)}</b><button data-a="zi" aria-label="بزرگ‌تر">${ic('plus',16)}</button></div></div>
+  <label class="setrow"><span class="sl">${ic('justify',17)} تراز دو طرفه‌ی متن مواد</span><input type="checkbox" role="switch" class="sw" id="just" ${S.justify? 'checked':''}></label>`],
     ['other','سایر تنظیمات',otherBody()]
   ];
   if(V.sa) {
@@ -3543,24 +3665,29 @@ const SO_HELP={
 function otherBody() {
   const a=S.auto,
     fmt=ts => new Date(ts).toLocaleString('fa-IR'),
-    b=(k,act,v,i,t) => `<div class="socell"><button class="b stile ${V.so===k? 'on':''}" data-a="${act}" data-v="${v}">${ic(i,20)}<span>${t}</span></button><button class="sohelp" data-a="sohelp" data-v="${k}" aria-label="راهنمای ${SO_HELP[k][0]}">؟</button></div>`;
+    b=(k,act,v,i,t) => `<div class="socell"><button class="b stile ${V.so===k? 'on':''}" data-a="${act}" data-v="${v}">${ic(i,20)}<span>${t}</span></button></div>`;
   const auto=`<div class="row nw" style="margin-top:6px"><button class="fl pickbtn" style="flex:1" data-a="pickauto"><span>${({ off: 'خاموش',daily: 'روزانه',weekly: 'هفتگی',custom: 'سفارشی' })[a.mode]||'خاموش'}</span><span class="chev">⌄</span></button>${a.mode!=='off'? `<input id="au_t" type="time" value="${a.time}" style="width:110px">`:''}${a.mode==='custom'? `<input id="au_h" type="number" min="1" value="${a.hours}" style="width:64px"><span class="mu">ساعت</span>`:''}</div>
   ${(S.autoList||[]).map(x => `<div class="row nw lr"><span style="flex:1" class="mu">${fmt(x.ts)}</span><button class="b s" data-a="autorest" data-v="${x.k}">بازیابی</button></div>`).join('')}`;
   const granted=typeof Notification!=='undefined'&&Notification.permission==='granted',
     sw=(id,t,on) => `<label class="swrow"><span>${t}</span><input type="checkbox" role="switch" class="sw" id="${id}" ${on? 'checked':''}></label>`;
   const notif=sw('rem','اگر ۱۰ روز بعد از تغییرات پشتیبان نگرفتم، اعلان بده',S.rem&&granted)+sw('warnf','هشدار پر شدن حافظه موقت',S.warnFull)+(typeof Notification==='undefined'? '<div class="mu">این مرورگر اعلان ندارد</div>':'');
-  return `<div class="trio">${b('cache','clrcache','','trash','پاکسازی حافظه موقت')}${b('auto','so','auto','history','پشتیبان‌گیری خودکار')}${b('file',window.showSaveFilePicker? 'bkfile':'sohelp','file','doc','فایل ثابت پشتیبان')}${b('notif','so','notif','bell','اعلان و هشدار')}</div>${V.so==='auto'? auto:V.so==='notif'? notif:''}`
+  return `<div class="trio">${b('cache','clrcache','','trash','پاکسازی حافظه موقت')}${b('auto','so','auto','history','پشتیبان‌گیری خودکار')}${b('file','sofile','','doc','فایل ثابت پشتیبان')}${b('notif','so','notif','bell','اعلان و هشدار')}</div>${V.so==='auto'? auto+'<div class="mu">'+SO_HELP.auto[1]+'</div>':V.so==='notif'? notif+'<div class="mu">'+SO_HELP.notif[1]+'</div>':''}`
 }
 /* «اطلاعات برنامه» (the route is still called backup) */
 function backupView() {
   const card=(i,t,body) => `<div class="card"><div class="kv">${ic(i,16)}<b>${t}</b></div><div class="mu">${body}</div></div>`;
   return pageHead('اطلاعات برنامه','home')+
     card('doc','محتوای برنامه',bkSum(S))+
-    card('cloud','فضای مصرفی','<span id="stg"></span>')+
+    card('cloud','فضای مصرفی','<span id="stg"></span>'+attTotal())+
     card('history','آخرین پشتیبان',esc(S.lastBackup||'هنوز نگرفته‌اید'))+
     card('sync','همگام‌سازی','فایل پشتیبان را به دستگاه دیگری بفرستید و در آنجا با مراجعه به «تنظیمات ← پشتیبان گیری» دکمه «بازیابی از فایل پشتیبان» را انتخاب کنید.<br>اطلاعات ادغام می شود و چیزی از بین نمی رود.')+
     '<div class="card"><div class="mu"><b style="color:var(--del2)">هشدار مهم:</b> اگر داده های سایت (site data) را از تنظیمات مرورگر پاک کنید، تمامی اطلاعات و داده های برنامه نیز حذف می شود و فقط از طریق فایل های پشتیبان می توانید آنها را بازیابی کنید.<br>در صورتی که پشتیبان چند بخش است، هنگام بازیابی، همه فایل ها را با هم انتخاب کنید.</div></div>'+
-    '<button class="b g" style="width:100%;justify-content:center;margin-top:4px" data-a="checkupdate">به روز رسانی</button>'
+    '<button class="b g" style="width:100%;justify-content:center;margin-top:4px" data-a="checkupdate">به روز رسانی</button>'+
+    `<div class="mu" style="text-align:center;margin:10px 0">نسخه ${fa(APP_VERSION)}</div>`
+}
+function attTotal() {
+  const all=S.docs.flatMap(d => d.atts||[]),n=all.reduce((s,a) => s+(a.size||0),0);
+  return all.length? '<br>پیوست‌ها: '+fa(all.length)+' فایل'+(n? '، '+sizeText(n):''):''
 }
 /* learn the real height/estimate ratio from the cards that are on screen, so far-away cards are estimated well */
 let _calT=0;
@@ -3698,13 +3825,14 @@ const WM='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAASwAAAGSCAYAAABZvfxwAAAO
   WMH=402;
 const WMCSS='*{-webkit-print-color-adjust:exact;print-color-adjust:exact}body::before{content:"";position:fixed;left:0;right:0;top:0;bottom:0;background:url('+WM+') center no-repeat;background-size:min(62%,380px) auto;z-index:-1}';
 const WMB=() => Uint8Array.from(atob(WM.split(',')[1]),c => c.charCodeAt(0));
-const docText=d => d.title+'\n'+meta(d)+'\n\n'+d.text;
+const docText=d => { d=faDoc(d); return d.title+'\n'+meta(d)+'\n\n'+d.text };
 function fullHtml(d) {
+  d=faDoc(d);
   const body=artsOf(d.text).map((a,i) => {
     const n=V.wn&&S.notes[d.id+'_'+i];
-    return `<div style="padding:8px 0;border-bottom:1.5px solid #888;white-space:pre-wrap;page-break-inside:avoid">${esc(a)}${n? `<div style="font-size:11px;color:#555;margin-top:5px;border-right:3px solid #1e63c6;padding-right:7px">یادداشت: ${esc(n)}</div>`:''}</div>`
+    return `<div style="padding:8px 0;border-bottom:1.5px solid #888;white-space:pre-wrap;text-align:justify;page-break-inside:avoid">${fmtTable(a,d.id+'_'+i)}${n? `<div style="font-size:11px;color:#555;margin-top:5px;border-right:3px solid #1e63c6;padding-right:7px">یادداشت: ${esc(n)}</div>`:''}</div>`
   }).join('');
-  return `<html dir="rtl" lang="fa"><head><meta charset="utf-8"><title>${esc(d.title)}</title><style>${WMCSS}body{font-family:Tahoma,Vazirmatn,sans-serif;font-size:14px;line-height:2;margin:14px}</style></head><body><h2>${esc(d.title)}</h2><p>${esc(d.type+' | '+meta(d))}</p><hr>${introPrint(d)}${body}</body></html>`
+  return `<html dir="rtl" lang="fa"><head><meta charset="utf-8"><title>${esc(d.title)}</title><style>.tbl{border-collapse:collapse;width:100%}.tbl td{border:1px solid #666;padding:3px 6px}.fm-b{font-weight:800}.fm-i{font-style:italic}.fm-u{text-decoration:underline}.fm-h{background:#ffe866}${WMCSS}body{font-family:Tahoma,Vazirmatn,sans-serif;font-size:14px;line-height:2;margin:14px;text-align:justify}</style></head><body><h2>${esc(d.title)}</h2><p>${esc(d.type+' | '+meta(d))}</p><hr>${introPrint(d)}${body}</body></html>`
 }
 function marksData(ids) {
   const all=markItems(),out=[];
@@ -3713,7 +3841,7 @@ function marksData(ids) {
   return out
 }
 function marksHtml(g) {
-  return `<html dir="rtl" lang="fa"><head><meta charset="utf-8"><title>نشانه‌ها</title><style>${WMCSS}body{font-family:Tahoma,Vazirmatn,sans-serif;font-size:14px;line-height:2;margin:14px}h3{margin:18px 0 4px;border-bottom:2px solid #1e63c6;padding-bottom:4px}</style></head><body><h2>نشانه‌های ذخیره‌شده</h2>${g.map(c => `<h3>${esc(c.name)} <small style="font-weight:400;color:#666">(${fa(c.items.length)} نشانه)</small></h3>`+(c.items.map(x => `<div style="padding:8px 0;border-bottom:1.5px solid #888;white-space:pre-wrap;page-break-inside:avoid"><div style="font-size:11px;color:#555">${esc(x.d.title)}</div>${esc(x.a)}</div>`).join('')||'<p style="color:#666">این دسته‌بندی خالی است.</p>')).join('')}</body></html>`
+  return `<html dir="rtl" lang="fa"><head><meta charset="utf-8"><title>نشانه‌ها</title><style>.tbl{border-collapse:collapse;width:100%}.tbl td{border:1px solid #666;padding:3px 6px}.fm-b{font-weight:800}.fm-i{font-style:italic}.fm-u{text-decoration:underline}.fm-h{background:#ffe866}${WMCSS}body{font-family:Tahoma,Vazirmatn,sans-serif;font-size:14px;line-height:2;margin:14px;text-align:justify}h3{margin:18px 0 4px;border-bottom:2px solid #1e63c6;padding-bottom:4px}</style></head><body><h2>نشانه‌های ذخیره‌شده</h2>${g.map(c => `<h3>${esc(c.name)} <small style="font-weight:400;color:#666">(${fa(c.items.length)} نشانه)</small></h3>`+(c.items.map(x => `<div style="padding:8px 0;border-bottom:1.5px solid #888;white-space:pre-wrap;page-break-inside:avoid"><div style="font-size:11px;color:#555">${esc(x.d.title)}</div>${esc(x.a)}</div>`).join('')||'<p style="color:#666">این دسته‌بندی خالی است.</p>')).join('')}</body></html>`
 }
 function marksDocx(g) {
   const P=[wp('نشانه‌های ذخیره‌شده',34,{ bold: 1,a: 120 })];
@@ -3722,7 +3850,7 @@ function marksDocx(g) {
     if(!c.items.length) P.push(wp('این دسته‌بندی خالی است.',22,{ col: '666666' }));
     for(const x of c.items) {
       P.push(wp(x.d.title,19,{ col: '666666',b: 100,a: 20 }));
-      P.push(wp(x.a.trim(),26,{ a: 160,bd: 1 }))
+      P.push(wruns(x.a.trim(),x.k,26,{ a: 160,bd: 1 }))
     }
   }
   return docxPack(P,'نشانه‌ها')
@@ -3757,8 +3885,7 @@ function printHtml(h) {
   f.style.cssText='position:fixed;width:0;height:0;border:0';
   document.body.appendChild(f);
   f.onload=() => {
-    f.contentWindow.focus();
-    f.contentWindow.print();
+    namedPrint(f.contentWindow);
     setTimeout(() => f.remove(),90000)
   };
   f.srcdoc=h
@@ -3815,17 +3942,58 @@ function zip(files) {
   return new Blob([...parts,...cd,new Uint8Array(en.buffer)])
 }
 const X=s => String(s).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g,'').replace(/[&<>]/g,c => ({ '&': '&amp;','<': '&lt;','>': '&gt;' }[c]));
-const wr=(sz,o) => `<w:rPr><w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma"/>${o.bold? '<w:b/><w:bCs/>':''}${o.col? `<w:color w:val="${o.col}"/>`:''}<w:sz w:val="${sz}"/><w:szCs w:val="${sz}"/><w:rtl/></w:rPr>`;
-const wp=(txt,sz,o={}) => `<w:p><w:pPr>${o.bd? '<w:pBdr><w:bottom w:val="single" w:sz="8" w:space="6" w:color="999999"/></w:pBdr>':''}<w:bidi/><w:spacing w:before="${o.b||0}" w:after="${o.a||120}" w:line="360" w:lineRule="auto"/></w:pPr>${String(txt).split('\n').map((l,i) => `${i? '<w:r><w:br/></w:r>':''}<w:r>${wr(sz,o)}<w:t xml:space="preserve">${X(l)}</w:t></w:r>`).join('')}</w:p>`;
+const wr=(sz,o) => `<w:rPr><w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma"/>${o.bold? '<w:b/><w:bCs/>':''}${o.i? '<w:i/><w:iCs/>':''}${o.col? `<w:color w:val="${o.col}"/>`:''}<w:sz w:val="${sz}"/><w:szCs w:val="${sz}"/>${o.h? '<w:highlight w:val="yellow"/>':''}${o.u? '<w:u w:val="single"/>':''}<w:rtl/></w:rPr>`;
+const wp=(txt,sz,o={}) => `<w:p><w:pPr>${o.bd? '<w:pBdr><w:bottom w:val="single" w:sz="8" w:space="6" w:color="999999"/></w:pBdr>':''}<w:bidi/>${o.j? '<w:jc w:val="both"/>':''}<w:spacing w:before="${o.b||0}" w:after="${o.a||120}" w:line="360" w:lineRule="auto"/></w:pPr>${String(txt).split('\n').map((l,i) => `${i? '<w:r><w:br/></w:r>':''}<w:r>${wr(sz,o)}<w:t xml:space="preserve">${X(l)}</w:t></w:r>`).join('')}</w:p>`;
+/* one paragraph per line, made of runs with their own style */
+const wruns=(txt,k,sz,o={},plain) => {
+  const lines=[[]];
+  for(const g of segs(txt,k,plain)) g.t.split('\n').forEach((t,i) => {
+    if(i) lines.push([]);
+    if(t) lines[lines.length-1].push({ t,s: g.s })
+  });
+  const row=l => isRow(l.map(g => g.t).join(''));
+  const table=rows => '<w:tbl><w:tblPr><w:bidiVisual/><w:tblW w:w="5000" w:type="pct"/><w:tblBorders>'+['top','left','bottom','right','insideH','insideV'].map(n => `<w:${n} w:val="single" w:sz="6" w:color="666666"/>`).join('')+'</w:tblBorders></w:tblPr>'+rows.map((l,y) => {
+    const g=rows.map(r => rowCells(r.map(q => q.t).join(''))),tc=(t,w,v) => '<w:tc><w:tcPr>'+(w>1? '<w:gridSpan w:val="'+w+'"/>':'')+v+'</w:tcPr>'+wp(t,sz,{ a: 40 })+'</w:tc>';
+    let out='';
+    for(let i=0;i<g[y].length;) {
+      let top=y;
+      while(top>0&&g[top][i]==='^^') top--;
+      let w=1;
+      while(g[top][i+w]==='<<') w++;
+      const down=g[y+1]&&g[y+1][i]==='^^';
+      out+=top<y? tc('',w,'<w:vMerge/>'):tc(g[y][i]==='<<'? '':g[y][i],w,down? '<w:vMerge w:val="restart"/>':'');
+      i+=w
+    }
+    return '<w:tr>'+out+'</w:tr>'
+  }).join('')+'</w:tbl>';
+  let held=[];
+  return lines.map((l,i) => {
+    if(row(l)) {
+      held.push(l);
+      if(i<lines.length-1&&row(lines[i+1])) return '';
+      const t=table(held);
+      held=[];
+      /* Word needs a paragraph after a table */
+      return t+(i===lines.length-1? wp('',sz,{ a: 60,bd: o.bd }):'')
+    }
+    const end=i===lines.length-1,head=wp('',sz,Object.assign({},o,{ j: 1,b: i? 0:o.b,a: end? o.a:1,bd: end&&o.bd })).split('<w:r>')[0];
+    return head+l.map(g => `<w:r>${wr(sz,Object.assign({},o,{ bold: g.s.includes('b'),i: g.s.includes('i'),u: g.s.includes('u'),h: g.s.includes('h') }))}<w:t xml:space="preserve">${X(g.t)}</w:t></w:r>`).join('')+'</w:p>'
+  }).join('')
+};
+const wpj=(txt,sz,o={}) => String(txt).split('\n').map((l,i,all) => {
+  const end=i===all.length-1;
+  return wp(l,sz,Object.assign({},o,{ j: 1,b: i? 0:o.b,a: end? o.a:1,bd: end&&o.bd }))
+}).join('');
 function docxFile(d) {
+  d=faDoc(d);
   const P=[wp(d.title,34,{ bold: 1,a: 60 }),wp(d.type+' | '+meta(d),20,{ col: '666666',a: 200,bd: 1 })];
   {
     const it=introOf(d);
-    if(it) P.push(wp(it.trim(),26,{ b: 80,a: 160,bd: 1 }))
+    if(it) P.push(wruns(it.trim(),d.id+'_i',26,{ b: 80,a: 160,bd: 1 },true))
   }
   artsOf(d.text).forEach((a,i) => {
     const n=V.wn&&S.notes[d.id+'_'+i];
-    P.push(wp(a.trim(),26,{ b: 160,a: n? 60:160,bd: !n }));
+    P.push(wruns(a.trim(),d.id+'_'+i,26,{ b: 160,a: n? 60:160,bd: !n }));
     if(n) P.push(wp('یادداشت: '+n,19,{ col: '555555',a: 160,bd: 1 }))
   });
   return docxPack(P,d.title)
@@ -4054,7 +4222,8 @@ function cleanDoc(d) {
   if(!o.title.trim()) return null;
   for(const k of ['numA','numB','other','source','dd','mm','yy','dd2','mm2','yy2']) o[k]=asStr(d[k]);
   o.links=(Array.isArray(d.links)? d.links:[]).map(x => ({ t: asStr(x&&x.t),u: normUrl(x&&x.u) })).filter(x => x.u);
-  o.atts=(Array.isArray(d.atts)? d.atts:[]).filter(a => a&&idOk(a.id)).map(a => ({ id: String(a.id),name: asStr(a.name) }));
+  o.atts=(Array.isArray(d.atts)? d.atts:[]).filter(a => a&&idOk(a.id)).map(a => Object.assign({ id: String(a.id),name: asStr(a.name) },
+    +a.size>0? { size: +a.size }:{},a.k==='i'||(Number.isInteger(a.k)&&a.k>=0)? { k: a.k }:{}));
   o._mig=d._mig? 1:0;
   migDoc(o);
   o.intro=splitDoc(o.text).intro;
@@ -4067,6 +4236,7 @@ function cleanState(j) {
     out={
       docs: arr(Z.docs).map(cleanDoc).filter(Boolean),
       notes: {},
+      fmt: {},
       bm: {},
       rel: {},
       bmcat: {},
@@ -4077,6 +4247,10 @@ function cleanState(j) {
   for(const [k,v] of Object.entries(obj(Z.notes))) if(NOTE_OK.test(k)&&typeof v==='string'&&v.trim()) out.notes[k]=v;
   for(const [k,v] of Object.entries(obj(Z.bm))) if(NOTE_OK.test(k)) out.bm[k]=+v||Date.now();
   for(const [k,v] of Object.entries(obj(Z.rel))) if(REL_OK.test(k)) out.rel[k]=arr(v).filter(x => typeof x==='string'&&REL_OK.test(x));
+  for(const [k,v] of Object.entries(obj(Z.fmt))) if(NOTE_OK.test(k)&&Array.isArray(v)) {
+    const l=v.filter(f => f&&typeof f.t==='string'&&f.t&&FMT.includes(f.s)&&Number.isInteger(f.n)&&f.n>=0&&f.n<1000).map(f => ({ t: f.t,n: f.n,s: f.s }));
+    if(l.length) out.fmt[k]=l
+  }
   for(const [k,v] of Object.entries(obj(Z.bmcat))) if(NOTE_OK.test(k)) {
     const r=(Array.isArray(v)? v:[v]).filter(x => typeof x==='string'&&idOk(x));
     if(r.length) out.bmcat[k]=[...new Set(r)]
@@ -4090,7 +4264,7 @@ function cleanState(j) {
 function artMap(oldT,newT) {
   const ky=x => {
     const q=PFX.exec(x),r=(q? x.slice(q[1].length):x).trim();
-    return r||x.trim()
+    return faClean(r||x.trim())
   },
     a=splitDoc0(oldT).arts.map(ky),
     b=splitDoc0(newT).arts.map(ky),
@@ -4138,9 +4312,9 @@ function remapKeys(id,m) {
       const i=+k.slice(pre.length),n=m[i];
       return (n===undefined||n<0)? null:pre+n
     };
-  for(const o of ['notes','bm','bmcat']) {
+  for(const o of ['notes','bm','bmcat','fmt']) {
     const n={};
-    for(const k of Object.keys(S[o])) {
+    for(const k of Object.keys(S[o]||{})) {
       const nk=mv(k);
       if(nk!==null) n[nk]=S[o][k]
     }
@@ -4220,7 +4394,9 @@ function restoreObj(Z,mode='add') {
     if(c&&c.text!==d.text) maps.set(d.id,over? artMap(c.text,d.text):artMap(d.text,c.text))
   }
   /* article numbers follow the text version that is kept */
-  for(const n of ['notes','bm','bmcat','rel']) {
+  S.fmt=S.fmt||{};
+  Z.fmt=Z.fmt||{};
+  for(const n of ['notes','bm','bmcat','rel','fmt']) {
     if(over) S[n]=reKey(S[n],maps,true).out; else {
       const r=reKey(Z[n],maps,false);
       Z[n]=r.out;
@@ -4229,7 +4405,12 @@ function restoreObj(Z,mode='add') {
   }
   for(const d of Z.docs) {
     const i=S.docs.findIndex(x => x.id===d.id);
-    if(i<0) S.docs.push(d); else if(over) S.docs[i]=d
+    if(i<0) S.docs.push(d); else if(over) S.docs[i]=d; else {
+      /* files attached in the other copy are added too, on the matching article */
+      const c=S.docs[i],more=(d.atts||[]).filter(a => !(c.atts||[]).some(x => x.id===a.id)),m=maps.get(d.id);
+      if(m) moveAtts(more,n => m[n]);
+      c.atts=[...(c.atts||[]),...more]
+    }
   }
   for(const [k,v] of Object.entries(Z.notes)) {
     const c=S.notes[k];
@@ -4237,6 +4418,7 @@ function restoreObj(Z,mode='add') {
       S.notes[k]=v; else if(mode==='merge'&&!c.includes(v.trim())) S.notes[k]=c+'\n— از پشتیبان —\n'+v
   }
   for(const n of ['bm','bmcat']) for(const [k,v] of Object.entries(Z[n])) if(!(k in S[n])||over) S[n][k]=v;
+  for(const [k,v] of Object.entries(Z.fmt)) S.fmt[k]=[...new Map([...(S.fmt[k]||[]),...v].map(f => [f.s+f.n+f.t,f])).values()];
   for(const [k,v] of Object.entries(Z.rel)) S.rel[k]=[...new Set([...(S.rel[k]||[]),...v])];
   Z.mcats.forEach(c => {
     const o=S.mcats.find(x => x.id===c.id);
@@ -4651,6 +4833,10 @@ async function docxText(f) {
   /* tracked deletions, moved-away text and field codes are not part of the document */
   xml=xml.replace(/<w:(del|moveFrom)\b[^>]*(?<!\/)>[\s\S]*?<\/w:\1>/g,'')
     .replace(/<w:(delText|instrText|delInstrText)\b[^>]*(?<!\/)>[\s\S]*?<\/w:\1>/g,'');
+  /* Word tables become «| a | b |» lines */
+  const plain=s => s.replace(/<\/w:p>/g,' ').replace(/<[^>]+>/g,'').replace(/\|/g,'/').replace(/\s+/g,' ').trim();
+  xml=xml.replace(/<w:tbl>[\s\S]*?<\/w:tbl>/g,t => (t.match(/<w:tr[\s>][\s\S]*?<\/w:tr>/g)||[])
+    .map(r => '<w:p><w:t>| '+(r.match(/<w:tc>[\s\S]*?<\/w:tc>/g)||[]).map(plain).join(' | ')+' |</w:t></w:p>').join(''));
   return xml.replace(/<\/w:p>/g,'\n').replace(/<w:br\/>/g,'\n').replace(/<w:tab\/>/g,' ').replace(/<[^>]+>/g,'').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&apos;/g,"'").replace(/&amp;/g,'&').replace(/\n{3,}/g,'\n\n').trim()
 }
 /* PDF: rebuild lines from item positions (pdf.js gives fragments, not lines) */
@@ -4753,10 +4939,21 @@ function joinWrapped(t) {
   }
   return out.join('\n')
 }
+/* only for texts that have no «ماده» / «اصل»: there «۱-», «۱-۱» and «الف)» are the units themselves */
+const ITEM=/^\s*(?:[0-9۰-۹]+(?:[\-.–][0-9۰-۹]+)*\s*[\-–—.)ـ:]|[0-9۰-۹]+(?:[\-.–][0-9۰-۹]+)+\s|(?:الف|[بپتثجچحخدذرزس])\s*[\-–—)ـ])/;
+function splitItems(t) {
+  if(/^\s*(ماده|اصل)(\s|$)/m.test(t)) return t;
+  const out=[];
+  for(const l of String(t).split('\n')) {
+    if(ITEM.test(l)&&out.length&&out[out.length-1].trim()) out.push('');
+    out.push(l)
+  }
+  return out.join('\n')
+}
 document.addEventListener('paste',ev => {
   const x=ev.target;
   if(!x||x.id!=='f_x'||!ev.clipboardData) return;
-  const raw=ev.clipboardData.getData('text/plain').replace(/\r\n?/g,'\n'),txt=joinWrapped(raw);
+  const raw=ev.clipboardData.getData('text/plain').replace(/\r\n?/g,'\n'),txt=splitItems(joinWrapped(raw));
   if(txt===raw) return;
   ev.preventDefault();
   x.setRangeText(txt,x.selectionStart,x.selectionEnd,'end');
@@ -4773,7 +4970,7 @@ async function f2t(f) {
 async function addFile(f) {
   toast('در حال تبدیل... ممکن است کمی طول بکشد');
   try {
-    const txt=await f2t(f),n=f.name.toLowerCase();
+    const txt=splitItems(faClean(await f2t(f))),n=f.name.toLowerCase();
     grab();
     V.edit.text=(V.edit.text? V.edit.text+'\n':'')+txt;
     render();
@@ -4783,6 +4980,627 @@ async function addFile(f) {
     toast(e.message==='doc'? 'فرمت doc قدیمی پشتیبانی نمی‌شود؛ فایل را به docx تبدیل کنید':e&&e.message==='load'? 'دریافت کتابخانه‌ی تبدیل از اینترنت ممکن نشد؛ اتصال اینترنت را بررسی کنید (فقط برای PDF و عکس لازم است).':'تبدیل فایل انجام نشد؛ PDF و عکس به دریافت کتابخانه OCR از اینترنت نیاز دارند. اگر فایل در نمایشگر RAR باز است، آن را استخراج و در Chrome یا نسخه نصب‌شده برنامه اجرا کنید.')
   }
 }
+/* ---------- camera: photograph a page and read its text ---------- */
+function takePhoto(k) {
+  const i=document.createElement('input');
+  i.type='file';
+  i.accept='image/*';
+  i.setAttribute('capture','environment');
+  i.onchange=() => { if(i.files[0]) readPhoto(i.files[0],k) };
+  i.click()
+}
+async function readPhoto(f,k) {
+  if(k==='bigx') {
+    toast('در حال خواندن متن عکس... ممکن است کمی طول بکشد');
+    try {
+      const t=faClean(joinWrapped(await f2t(f))).trim();
+      if(!t) return toast('متنی در عکس پیدا نشد');
+      if(BX) bxInsert((bxBox().value? '\n':'')+t)
+    } catch(e) { toast('خواندن متن عکس انجام نشد؛ بار اول به اینترنت نیاز دارد') }
+    return
+  }
+  /* in the add / edit form the photo is treated like any other imported file */
+  if(!k) return addFile(f);
+  toast('در حال خواندن متن عکس... ممکن است کمی طول بکشد');
+  try {
+    const txt=faClean(joinWrapped(await f2t(f))).trim(),box=document.querySelector('[data-ae="'+k+'"] textarea');
+    if(!txt) return toast('متنی در عکس پیدا نشد');
+    if(!box) return toast('کادر ویرایش بسته شده است؛ متن اضافه نشد');
+    /* at the cursor; nothing already written is replaced */
+    const at=box.selectionEnd||box.value.length; /* cursor never placed: add at the end */
+    box.setRangeText((at&&box.value[at-1]!=='\n'? '\n':'')+txt,at,at,'end');
+    toast('متن عکس اضافه شد؛ پیش از ذخیره آن را بازبینی کنید')
+  } catch(e) {
+    toast('خواندن متن عکس انجام نشد؛ بار اول به اینترنت نیاز دارد')
+  }
+}
+/* ---------- files attached to one card: kept in the document's own list (so backup, restore and delete
+   cover them), with k = the card's number ---------- */
+const cardOfKey=k => { const n=k.lastIndexOf('_'); return { d: find(k.slice(0,n)),k: k.slice(n+1) } };
+const cardAtts=key => { const { d,k }=cardOfKey(key); return d? (d.atts||[]).filter(a => a.k!==undefined&&String(a.k)===k):[] };
+const sizeText=n => n? (n<1048576? fa(Math.max(1,Math.round(n/1024)))+' کیلوبایت':fa((n/1048576).toFixed(1))+' مگابایت'):'';
+const cardAttHtml=key => `<div class="catts" data-ca="${key}">${cardAtts(key).map(a => `<div class="row nw lr"><a href="#" data-a="att" data-v="${a.id}" style="flex:1;color:var(--pr)">${ic('clip',14)} ${esc(a.name)}</a><span class="mu">${sizeText(a.size)}</span>${IB('cattdel',key+'|'+a.id,'x','حذف پیوست')}</div>`).join('')}</div>`;
+/* after article numbers change; a file whose article is gone moves to the document's own list, never deleted */
+function moveAtts(atts,fn) {
+  for(const a of atts||[]) if(a.k!==undefined&&a.k!=='i') {
+    const n=fn(+a.k);
+    if(n===undefined||n===null||n<0) delete a.k; else a.k=n
+  }
+}
+function refCardAtts(key) {
+  const t=document.querySelector('.art-t[data-k="'+key+'"]');
+  if(!t) return;
+  t.closest('.art').querySelector('[data-ca]')?.remove();
+  if(cardAtts(key).length) t.insertAdjacentHTML('afterend',cardAttHtml(key));
+  refMk(key)
+}
+/* photos are reduced to at most 2000 px; the original is kept when that would not be smaller */
+async function smallImage(f) {
+  const bmp=await createImageBitmap(f),r=Math.min(1,2000/Math.max(bmp.width,bmp.height)),c=document.createElement('canvas');
+  c.width=Math.round(bmp.width*r);
+  c.height=Math.round(bmp.height*r);
+  const x=c.getContext('2d');
+  x.fillStyle='#fff';
+  x.fillRect(0,0,c.width,c.height);
+  x.drawImage(bmp,0,0,c.width,c.height);
+  const b=await new Promise(ok => c.toBlob(ok,'image/jpeg',.82));
+  return b&&b.size<f.size? new File([b],f.name.replace(/\.[^.]*$/,'')+'.jpg',{ type: 'image/jpeg' }):f
+}
+async function storeCardAtt(key,f) {
+  const { d,k }=cardOfKey(key);
+  if(!d) return;
+  const id='f'+Date.now()+Math.random().toString(36).slice(2,6);
+  try { await idb('put',id,f) } catch(e) {
+    storeFull(e);
+    return toast('ذخیره‌ی پیوست ناموفق بود')
+  }
+  d.atts=d.atts||[];
+  d.atts.push({ id,name: f.name,size: f.size,k: k==='i'? 'i':+k });
+  save();
+  refCardAtts(key);
+  toast('پیوست اضافه شد '+sizeText(f.size))
+}
+function pickCardAtt(key) {
+  if(!useIdb) return toast('این مرورگر امکان ذخیره‌ی پیوست را ندارد');
+  const i=document.createElement('input');
+  i.type='file';
+  i.accept='image/*,application/pdf';
+  i.onchange=async () => {
+    const f=i.files[0];
+    if(!f) return;
+    if(!/^image\/(jpeg|png|webp)/.test(f.type)) return storeCardAtt(key,f);
+    let small=f;
+    try { small=await smallImage(f) } catch(e) { }
+    if(small===f) return storeCardAtt(key,f);
+    askN('عکس با چه حجمی پیوست شود؟',[['فشرده ('+sizeText(small.size)+')',() => storeCardAtt(key,small),'g'],['اصلی ('+sizeText(f.size)+')',() => storeCardAtt(key,f),'s'],['انصراف',null,'s']])
+  };
+  i.click()
+}
+function delCardAtt(v) {
+  const [key,id]=v.split('|'),{ d }=cardOfKey(key);
+  if(!d) return;
+  askN('این پیوست حذف شود؟',[['حذف',() => {
+    d.atts=(d.atts||[]).filter(a => a.id!==id);
+    save();
+    refCardAtts(key);
+    idb('delete',id).catch(() => { })
+  },'r'],['انصراف',null,'s']])
+}
+/* ---------- bold / italic / underline / highlight ----------
+   Kept apart from the law text (S.fmt[card] = [{t: words, n: which occurrence, s: style}]), so search and
+   article numbers never change. A mark whose words were edited away simply stops showing. */
+const FMT=['b','i','u','h'];
+function fmtRanges(text,list) {
+  const out=[];
+  for(const f of list||[]) {
+    let at=-1;
+    for(let n=0;n<=f.n;n++) {
+      at=text.indexOf(f.t,at+1);
+      if(at<0) break
+    }
+    if(at>=0) out.push({ a: at,b: at+f.t.length,s: f.s })
+  }
+  return out
+}
+/* wraps the marked words inside one element; its plain text stays the same */
+function fmtPaint(el,list) {
+  const rs=fmtRanges(el.textContent,list);
+  if(!rs.length) return;
+  const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),nodes=[];
+  while(w.nextNode()) nodes.push(w.currentNode);
+  let pos=0;
+  for(const node of nodes) {
+    const t=node.data,a=pos,b=pos+t.length;
+    pos=b;
+    const cuts=[...new Set([0,t.length,...rs.flatMap(r => [r.a-a,r.b-a]).filter(x => x>0&&x<t.length)])].sort((x,y) => x-y);
+    if(!rs.some(r => r.a<b&&r.b>a)) continue;
+    const frag=document.createDocumentFragment();
+    for(let i=0;i<cuts.length-1;i++) {
+      const part=t.slice(cuts[i],cuts[i+1]),on=rs.filter(r => r.a<=a+cuts[i]&&r.b>=a+cuts[i+1]).map(r => 'fm-'+r.s);
+      if(!on.length) frag.append(part); else {
+        const s=document.createElement('span');
+        s.className=on.join(' ');
+        s.textContent=part;
+        frag.append(s)
+      }
+    }
+    node.replaceWith(frag)
+  }
+}
+function fmtCard(el) {
+  el.querySelectorAll('span[class^="fm-"]').forEach(s => s.replaceWith(s.textContent));
+  el.normalize();
+  el.dataset.fm='1';
+  fmtPaint(el,(S.fmt||{})[el.dataset.k])
+}
+/* cards are redrawn in many places (render, search, edit), so new ones are painted as they appear */
+new MutationObserver(() => {
+  if(V.page!=='doc') return;
+  for(const k of Object.keys(S.fmt||{})) {
+    const el=document.querySelector('#app .art-t[data-k="'+k+'"]:not([data-fm])');
+    if(el) fmtCard(el)
+  }
+}).observe(document.getElementById('app'),{ childList: true,subtree: true });
+/* ---------- printed / Word text: headings and «ماده ۱» bold as on screen, plus the reader's marks ---------- */
+function segs(text,k,plain) {
+  const rs=fmtRanges(text,((S.fmt||{})[k]||[]).map(f => Object.assign({},f,{ t: faClean(f.t) })));
+  const m=plain&&text.match(/^(\s*)مقدمه(?![آ-ی\u200c])/);
+  if(m) rs.push({ a: m[1].length,b: m[0].length,s: 'b' });
+  if(!plain) {
+    const d=document.createElement('div');
+    d.innerHTML=cardHtml(text,'');
+    if(HD2.test(text)||BOOK.test(text)||headKind(text)) rs.push({ a: 0,b: text.length,s: 'b' });
+    else if(d.firstChild&&d.firstChild.nodeName==='B') rs.push({ a: 0,b: d.firstChild.textContent.length,s: 'b' })
+  }
+  const cuts=[...new Set([0,text.length,...rs.flatMap(r => [r.a,r.b]).filter(x => x>0&&x<text.length)])].sort((a,b) => a-b);
+  return cuts.slice(0,-1).map((a,i) => ({ t: text.slice(a,cuts[i+1]),s: [...new Set(rs.filter(r => r.a<=a&&r.b>=cuts[i+1]).map(r => r.s))] }))
+}
+function fmtHtml(text,k,plain) {
+  return segs(text,k,plain).map(x => x.s.length? `<span class="${x.s.map(s => 'fm-'+s).join(' ')}">${esc(x.t)}</span>`:esc(x.t)).join('')
+}
+const fmtTable=(text,k,plain) => tableHtml(fmtHtml(text,k,plain));
+/* the PDF takes its file name from the page title */
+function namedPrint(win) {
+  const old=document.title,name=win.document.title;
+  if(name) document.title=name;
+  const back=() => document.title=old;
+  addEventListener('afterprint',back,{ once: true });
+  setTimeout(back,60000);
+  win.focus();
+  win.print()
+}
+/* ---------- tables: consecutive lines like «| الف | ب |» are drawn as a table (the text stays text) ---------- */
+const isRow=s => /^\s*\|.*\|\s*$/.test(s);
+/* a cell «<<» joins the cell before it, «^^» the cell above it */
+const rowCells=l => l.trim().slice(1,-1).split('|').map(c => c.trim());
+const isJoin=c => c==='<<'||c==='&lt;&lt;'||c==='^^';
+function tableGrid(rows) {
+  const g=rows.map(rowCells);
+  return g.map((r,y) => r.map((c,x) => {
+    if(isJoin(c)) return null;
+    let w=1,h=1;
+    while(r[x+w]==='<<'||r[x+w]==='&lt;&lt;') w++;
+    while(g[y+h]&&g[y+h][x]==='^^') h++;
+    return { c,w,h }
+  }))
+}
+function tableHtml(html) {
+  if(html.indexOf('|')<0) return html;
+  let out='',rows=[],prevText=false;
+  const flush=() => {
+    if(!rows.length) return;
+    out+='<table class="tbl">'+tableGrid(rows).map(r => '<tr>'+r.map(c => c? `<td colspan="${c.w}" rowspan="${c.h}">${c.c}</td>`:'').join('')+'</tr>').join('')+'</table>';
+    rows=[];
+    prevText=false
+  };
+  for(const l of html.split('\n')) {
+    if(isRow(l.replace(/<[^>]*>/g,''))) { rows.push(l); continue }
+    flush();
+    out+=(prevText? '\n':'')+l;
+    prevText=true
+  }
+  flush();
+  return out
+}
+/* ---------- the full-screen editor: the only place for formatting and tables ---------- */
+let BX=null;
+/* position of every non-blank character, so a card can be found in the text whatever its spacing */
+const solid=s => { const at=[]; let t=''; for(let i=0;i<s.length;i++) if(!/\s/.test(s[i])) { at.push(i); t+=s[i] } return { t,at } };
+function cardSpans(text) {
+  const all=solid(text),out=[],p=splitDoc(text);
+  let from=0;
+  for(const [k,card] of [['i',p.intro],...artsOf(text).map((a,i) => [i,a])]) {
+    if(!card) continue;
+    const c=solid(card),i=all.t.indexOf(c.t,from);
+    if(i<0||!c.t) continue;
+    from=i+c.t.length;
+    out.push({ k,card,c,all,i })
+  }
+  return out
+}
+const lower=(list,x) => { let n=0; while(n<list.length&&list[n]<x) n++; return n };
+function marksFromCards(id,text) {
+  const out=[];
+  for(const { k,card,c,all,i } of cardSpans(text)) for(const r of fmtRanges(card,(S.fmt||{})[id+'_'+k])) {
+    const a=lower(c.at,r.a),b=lower(c.at,r.b);
+    if(b>a) out.push({ a: all.at[i+a],b: all.at[i+b-1]+1,s: r.s })
+  }
+  return out
+}
+/* moves marks through a change from text «was» to text «now» */
+function shiftMarks(marks,was,now) {
+  let p=0,q=0;
+  const max=Math.min(was.length,now.length);
+  while(p<max&&was[p]===now[p]) p++;
+  while(q<max-p&&was[was.length-1-q]===now[now.length-1-q]) q++;
+  const end=was.length-q,d=now.length-was.length;
+  return marks.map(m => ({ s: m.s,a: m.a<p? m.a:m.a>=end? m.a+d:now.length-q,b: m.b<=p? m.b:m.b>=end? m.b+d:p })).filter(m => m.b>m.a)
+}
+/* stores the editor's marks card by card, after the document has been saved */
+function applyMarks(id,text,p) {
+  const marks=shiftMarks(p.marks,p.text,text);
+  S.fmt=S.fmt||{};
+  for(const k of Object.keys(S.fmt)) if(k.slice(0,k.lastIndexOf('_'))===id) delete S.fmt[k];
+  for(const { k,card,c,all,i } of cardSpans(text)) {
+    const list=[];
+    for(const m of marks) {
+      const a=lower(all.at,m.a)-i,b=lower(all.at,m.b)-i,x=Math.max(a,0),y=Math.min(b,c.t.length);
+      if(y<=x) continue;
+      const from=c.at[x],words=card.slice(from,c.at[y-1]+1);
+      let n=0;
+      for(let j=card.indexOf(words);j>=0&&j<from;j=card.indexOf(words,j+1)) n++;
+      list.push({ t: words,n,s: m.s })
+    }
+    if(list.length) S.fmt[id+'_'+k]=list
+  }
+}
+const bxBox=() => $('#bigx textarea');
+const bxState=() => ({ text: BX.text,marks: BX.marks.map(m => ({ ...m })) });
+const bxSame=(a,b) => a.text===b.text&&JSON.stringify(a.marks)===JSON.stringify(b.marks);
+function bxRemember() {
+  const s=bxState();
+  if(!BX.undo.length||!bxSame(BX.undo[BX.undo.length-1],s)) BX.undo.push(s)
+}
+function bxPreview() {
+  const pv=$('#bx_pv');
+  if(!pv) return;
+  pv.textContent='';
+  let pos=0;
+  for(const line of BX.text.split('\n')) {
+    const end=pos+line.length,ms=BX.marks.filter(m => m.a<end&&m.b>pos);
+    if(ms.length) {
+      const d=document.createElement('div');
+      let html='';
+      const cuts=[...new Set([0,line.length,...ms.flatMap(m => [m.a-pos,m.b-pos]).filter(x => x>0&&x<line.length)])].sort((a,b) => a-b);
+      for(let i=0;i<cuts.length-1;i++) {
+        const on=ms.filter(m => m.a-pos<=cuts[i]&&m.b-pos>=cuts[i+1]).map(m => 'fm-'+m.s);
+        html+=`<span class="${on.join(' ')}">${esc(line.slice(cuts[i],cuts[i+1]))}</span>`
+      }
+      d.innerHTML=html;
+      pv.appendChild(d)
+    }
+    pos=end+1
+  }
+  pv.style.display=pv.firstChild? '':'none'
+}
+/* every change to the text goes through here */
+function bxSet(text) {
+  BX.marks=shiftMarks(BX.marks,BX.text,text);
+  BX.text=text;
+  bxPreview()
+}
+function bxInsert(t,a,b) {
+  const box=bxBox();
+  if(!box) return;
+  bxRemember();
+  const from=a!==undefined? a:box.selectionEnd||box.value.length;
+  box.setRangeText(t,from,b!==undefined? b:from,'end');
+  bxSet(box.value)
+}
+function bigEdit() {
+  if(!$('#f_x')) return;
+  grab();
+  const e=V.edit,text=e.text||'';
+  let marks=[];
+  if(V.pfmt&&V.pfmt.edit===e) marks=shiftMarks(V.pfmt.marks,V.pfmt.text,text);
+  else {
+    const old=e.id&&S.docs.find(x => x.id===e.id);
+    if(old) marks=shiftMarks(marksFromCards(e.id,old.text),old.text,text)
+  }
+  BX={ text,marks,undo: [],at: 0 };
+  BX.saved=bxState();
+  const b=(a,i,t,v='') => IB(a,v,i,t);
+  const d=document.createElement('div');
+  d.id='bigx';
+  d.innerHTML=`<div class="bxbar">${b('bxclose','x','بستن')}${b('camera','camera','دوربین','bigx')}${b('emic','mic','گفتار','bigx')}<span class="bxgap"></span>${b('bxfmt','fbold','بولد','b')}${b('bxfmt','fitalic','ایتالیک','i')}${b('bxfmt','funder','آندرلاین','u')}${b('bxfmt','fmark','هایلایت','h')}${b('bxtable','table','جدول')}<span class="bxgap"></span>${b('bxundo','undo','برگرداندن')}${b('bxsave','disk','ذخیره')}</div><textarea placeholder="متن را وارد کنید؛ هر ماده یا بخش را با یک خط خالی جدا کنید"></textarea><div id="bx_pv" class="np"></div>`;
+  const box=d.querySelector('textarea');
+  box.value=text;
+  /* typing is remembered in small steps: a new step after a pause or a new word */
+  box.addEventListener('beforeinput',ev => {
+    const now=Date.now();
+    if(now-BX.at>900||ev.data===' '||ev.inputType!=='insertText') bxRemember();
+    BX.at=now
+  });
+  box.addEventListener('input',() => bxSet(box.value));
+  document.body.appendChild(d);
+  bxPreview()
+}
+function bxFormat(s) {
+  const box=bxBox();
+  let a=box.selectionStart,b=box.selectionEnd;
+  while(a<b&&/\s/.test(box.value[a])) a++;
+  while(b>a&&/\s/.test(box.value[b-1])) b--;
+  if(a===b) return toast('اول بخشی از متن را انتخاب کنید');
+  bxRemember();
+  const mine=BX.marks.filter(m => m.s===s).sort((x,y) => x.a-y.a);
+  let reach=a;
+  for(const m of mine) if(m.a<=reach&&m.b>reach) reach=m.b;
+  const had=reach>=b,rest=BX.marks.filter(m => m.s!==s||m.b<=a||m.a>=b);
+  /* pressing the same button again takes the style off the chosen words only */
+  for(const m of mine) if(m.b>a&&m.a<b) {
+    if(m.a<a) rest.push({ a: m.a,b: a,s });
+    if(m.b>b) rest.push({ a: b,b: m.b,s })
+  }
+  if(!had) rest.push({ a,b,s });
+  BX.marks=rest;
+  bxPreview();
+  box.focus();
+  box.setSelectionRange(a,b)
+}
+async function bxSave() {
+  const box=bxBox();
+  bxSet(faClean(box.value));
+  if(box.value!==BX.text) box.value=BX.text;
+  grab();
+  V.edit.text=BX.text;
+  const x=$('#f_x');
+  if(x) x.value=BX.text;
+  V.pfmt={ edit: V.edit,text: BX.text,marks: bxState().marks };
+  BX.saved=bxState();
+  if(!validate()) {
+    toast('متن در فرم نگه داشته شد؛ برای ذخیره‌ی مقرره، مشخصات فرم را کامل کنید');
+    return false
+  }
+  const id=V.edit.id;
+  const ok=await doSave();
+  /* stay in the editor, on a fresh copy of what was just saved */
+  const d=ok&&S.docs.find(y => id? y.id===id:y.text===BX.text);
+  if(d) {
+    V.edit=JSON.parse(JSON.stringify(d));
+    V.rm=[];
+    V.pf={};
+    render()
+  }
+  return ok
+}
+function bxUndo() {
+  const s=BX.undo.pop();
+  if(!s) return toast('تغییر دیگری برای برگرداندن نیست');
+  const wasSaved=bxSame(bxState(),BX.saved);
+  BX.text=s.text;
+  BX.marks=s.marks;
+  BX.at=0;
+  bxBox().value=s.text;
+  bxPreview();
+  /* what had already been saved is taken back in the stored copy too */
+  if(wasSaved) bxSave()
+}
+function bxRemove() {
+  document.getElementById('tblbox')?.remove();
+  document.getElementById('bigx')?.remove();
+  BX=null
+}
+/* the close button and the phone's back button */
+function bigClose() {
+  if(!document.getElementById('bigx')) return false;
+  const tb=document.getElementById('tblbox');
+  if(tb) { tb.remove(); return true }
+  askN('صفحه‌ی متن بسته شود؟ تغییرات ذخیره‌نشده با «بستن» از بین می‌روند.',[['بستن',bxRemove,'r'],['ذخیره و بستن',async () => { await bxSave(); bxRemove() },'g'],['انصراف',null,'s']]);
+  return true
+}
+/* ---------- tables ---------- */
+function tableAt(text,pos) {
+  const lines=text.split('\n');
+  let start=0,n=0;
+  while(n<lines.length-1&&start+lines[n].length<pos) start+=lines[n++].length+1;
+  if(!isRow(lines[n]||'')) return null;
+  let a=n,b=n;
+  while(a>0&&isRow(lines[a-1])) a--;
+  while(isRow(lines[b+1]||'')) b++;
+  const from=lines.slice(0,a).join('\n').length+(a? 1:0),block=lines.slice(a,b+1).join('\n');
+  return { from,to: from+block.length,g: lines.slice(a,b+1).map(rowCells) }
+}
+const tableText=g => g.map(r => '| '+r.join(' | ')+' |').join('\n');
+function tableSize(g,rows,cols) {
+  const out=[];
+  for(let y=0;y<rows;y++) {
+    const r=[];
+    for(let x=0;x<cols;x++) r.push(g[y]&&g[y][x]!==undefined? g[y][x]:'');
+    out.push(r)
+  }
+  return out
+}
+function tableMerge(g,y1,x1,y2,x2) {
+  const words=[];
+  for(let y=y1;y<=y2;y++) for(let x=x1;x<=x2;x++) {
+    if(g[y][x]&&!isJoin(g[y][x])) words.push(g[y][x]);
+    g[y][x]=y>y1? '^^':'<<'
+  }
+  g[y1][x1]=words.join(' ');
+  return g
+}
+function tableBox() {
+  const box=bxBox(),pos=box.selectionStart,t=tableAt(box.value,pos);
+  const d=document.createElement('div');
+  d.id='tblbox';
+  const num=(id,l,v) => `<label class="tnum">${l}<input id="${id}" type="number" min="1" max="50" value="${v}"></label>`;
+  d.innerHTML=`<div class="card"><b>${t? 'ویرایش جدول':'جدول تازه'}</b><div class="row nw">${num('tb_r','تعداد سطر',t? t.g.length:2)}${num('tb_c','تعداد ستون',t? Math.max(...t.g.map(r => r.length)):2)}</div>${t? `<div class="mu">ادغام خانه‌ها: شماره‌ی اولین و آخرین خانه</div><div class="row nw">${num('tm_y1','از سطر',1)}${num('tm_x1','از ستون',1)}</div><div class="row nw">${num('tm_y2','تا سطر',1)}${num('tm_x2','تا ستون',2)}</div>`:''}<div class="dact">${t? '<button class="b s" id="tb_m">ادغام</button>':''}<button class="b g" id="tb_ok">تأیید</button>${t? '<button class="b r" id="tb_del">حذف جدول</button>':''}<button class="b s" id="tb_no">انصراف</button></div></div>`;
+  document.body.appendChild(d);
+  const val=id => Math.min(50,Math.max(1,parseInt(nrm($('#'+id).value),10)||1));
+  const put=text => {
+    if(t) bxInsert(text,t.from,t.to); else {
+      const at=pos||box.value.length;
+      bxInsert((at&&box.value[at-1]!=='\n'? '\n':'')+text+'\n',at,at)
+    }
+    d.remove()
+  };
+  $('#tb_ok').onclick=() => put(tableText(tableSize(t? t.g:[],val('tb_r'),val('tb_c'))));
+  $('#tb_no').onclick=() => d.remove();
+  if(!t) return;
+  $('#tb_del').onclick=() => put('');
+  $('#tb_m').onclick=() => {
+    const g=tableSize(t.g,val('tb_r'),val('tb_c')),y1=val('tm_y1')-1,x1=val('tm_x1')-1,y2=val('tm_y2')-1,x2=val('tm_x2')-1;
+    if(y2<y1||x2<x1||y2>=g.length||x2>=g[0].length||(y1===y2&&x1===x2)) return toast('محدوده‌ی ادغام درست نیست');
+    put(tableText(tableMerge(g,y1,x1,y2,x2)))
+  }
+}
+/* speech and camera write into the editor that asked for them */
+function speakInto(v) {
+  listenFa(t => {
+    if(v==='bigx') return bxInsert((bxBox().value? ' ':'')+t);
+    const b=$('#ae_t');
+    if(b) b.value+=(b.value? ' ':'')+t
+  },v==='bigx'? bxBox():$('#ae_t'))
+}
+/* ---------- headings as branches ----------
+   Display only: every card stays in the page, closed branches are just hidden, so numbering, notes and
+   bookmarks never change. A heading line glued inside a card gets its own branch row (no number). */
+const treeSet=() => new Set((S.tree||{})[V.doc]||[]);
+function treeStore(set) {
+  S.tree=S.tree||{};
+  S.tree[V.doc]=[...set];
+  save()
+}
+const kindOf=text => { const m=headKind(text).match(/hk(\d)/); return m? +m[1]:-1 };
+const gluedLine=l => l.trim().length<60&&!/[.؛;:،]$/.test(l.trim())&&kindOf(l)>=0;
+let _treeDone=null;
+/* builds the branch rows once for a freshly drawn page */
+function treeBuild() {
+  const box=$('#arts'),d=V.page==='doc'&&find(V.doc);
+  if(!box||!d||V.ds) return null;
+  const first=box.firstElementChild;
+  if(first&&first===_treeDone) return box;
+  const nodes=[];
+  for(const card of box.querySelectorAll('.art:not(.vh)')) {
+    const t=card.querySelector('.art-t[data-k]');
+    if(!t) continue;
+    const k=t.dataset.k,i=k.slice(k.lastIndexOf('_')+1),text=i==='i'? introOf(d):artsOf(d.text)[+i];
+    if(text===undefined) continue;
+    const own=i==='i'? -1:kindOf(text),lines=i==='i'? []:text.split('\n');
+    nodes.push({ card,k,id: k,kind: own,intro: i==='i' });
+    let after=card,n=0;
+    for(const l of lines.slice(1)) if(gluedLine(l)) {
+      const row=document.createElement('div');
+      row.className='art vh hd hk hk'+kindOf(l);
+      row.innerHTML='<div class="vt"></div>';
+      row.firstChild.textContent=l.trim();
+      after.after(row);
+      after=row;
+      nodes.push({ card: row,id: k+'#'+(++n),kind: kindOf(l) })
+    }
+    /* that line is now shown by its own row */
+    if(n) t.querySelectorAll('.hl').forEach(x => x.style.display='none')
+  }
+  if(!nodes.some(x => x.kind>=0||x.intro)) return null;
+  /* «بخش» is the lowest level, unless this law uses it above «باب» / «فصل» */
+  const at=w => nodes.findIndex(x => x.kind===HEAD_KINDS.indexOf(w)),b=at('بخش'),low=[at('باب'),at('فصل')].filter(x => x>=0);
+  const high=b>=0&&low.length&&b<Math.min(...low);
+  for(const x of nodes) x.rank=x.kind<0? 99:(high&&x.kind===HEAD_KINDS.indexOf('بخش'))? 1.5:x.kind;
+  box._nodes=nodes;
+  /* a «مقدمه» of one or two lines is a branch itself: the articles up to the first heading sit under it */
+  box._lead=null;
+  const intro=nodes.find(x => x.intro),body=intro&&intro.card.querySelector('.art-t>div');
+  if(body&&/^\s*مقدمه(?![آ-ی\u200c])/.test(introOf(d))&&body.scrollHeight<=2.4*parseFloat(getComputedStyle(body).lineHeight)) {
+    const under=[];
+    for(const x of nodes.slice(nodes.indexOf(intro)+1)) {
+      if(x.kind>=0) break;
+      under.push(x)
+    }
+    if(under.length) {
+      box._lead=intro;
+      under.forEach(x => x.lead=true)
+    }
+  }
+  for(const x of nodes) {
+    x.card.dataset.node=x.id;
+    /* the introduction keeps its tools behind «⋮» too, as a tap opens and closes its text */
+    if(x.kind>=0||x.intro) {
+      x.card.classList.add('tn');
+      if(x.k&&!x.card.querySelector('.tmore')) x.card.insertAdjacentHTML('beforeend',`<button class="tmore" data-a="tmore" data-v="${x.k}" aria-label="امکانات سرفصل">${ic('more',16)}</button>`)
+    }
+  }
+  _treeDone=box.firstElementChild;
+  treeShow(box);
+  return box
+}
+/* hides what is inside closed branches */
+function treeShow(box) {
+  const open=treeSet(),stack=[];
+  for(const x of box._nodes) {
+    if(x.intro) {
+      x.card.classList.toggle('cl',!open.has(x.id));
+      x.card.classList.toggle('topen',open.has(x.id));
+      continue
+    }
+    if(x.kind>=0) while(stack.length&&stack[stack.length-1].rank>=x.rank) stack.pop();
+    x.card.classList.toggle('tz',x.lead? !open.has(box._lead.id):stack.some(p => !p.open));
+    if(x.kind>=0) {
+      const on=open.has(x.id);
+      x.card.classList.toggle('topen',on);
+      stack.push({ rank: x.rank,open: on,id: x.id })
+    }
+  }
+  for(const g of box.querySelectorAll('.ag')) {
+    const all=g.children.length,seen=g.querySelectorAll(':scope>.art:not(.tz)').length;
+    g.classList.toggle('tz',!seen);
+    /* the height guess of a group must count only the cards that show */
+    g.dataset.h=g.dataset.h||(g.style.containIntrinsicSize.match(/[\d.]+px/)||['0px'])[0].slice(0,-2);
+    if(seen&&seen<all) g.style.containIntrinsicSize='auto '+Math.round(g.dataset.h*seen/all)+'px'
+  }
+}
+/* the branches a card sits in, outermost first */
+function treePath(box,id) {
+  const stack=[];
+  for(const x of box._nodes) {
+    if(x.kind>=0) while(stack.length&&stack[stack.length-1].rank>=x.rank) stack.pop();
+    if(x.id===id) return x.lead? [box._lead]:stack;
+    if(x.kind>=0) stack.push(x)
+  }
+  return []
+}
+function treeToggle(id) {
+  const box=treeBuild();
+  if(!box) return;
+  const set=treeSet();
+  if(set.has(id)) {
+    /* closing a branch also closes everything under it */
+    set.delete(id);
+    for(const x of box._nodes) if(treePath(box,x.id).some(p => p.id===id)) set.delete(x.id)
+  } else set.add(id);
+  treeStore(set);
+  treeShow(box)
+}
+/* opens the branches around a card before jumping to it */
+function reveal(k) {
+  const box=treeBuild();
+  if(!box||!k) return;
+  const set=treeSet(),need=treePath(box,k).map(p => p.id);
+  if(k.endsWith('_i')) need.push(k);
+  if(need.every(x => set.has(x))) return;
+  need.forEach(x => set.add(x));
+  treeStore(set);
+  treeShow(box)
+}
+document.addEventListener('click',ev => {
+  if(V.page!=='doc'||ev.target.closest('button,a,input,textarea,[data-a]')) return;
+  const sl=getSelection();
+  if(sl&&!sl.isCollapsed) return;
+  const node=ev.target.closest('#arts .art.tn, #arts .art.intro.cl, #arts .art.intro[data-node]');
+  if(!node) return;
+  ev.stopPropagation();
+  treeToggle(node.dataset.node)
+},true);
+new MutationObserver(() => { if(V.page==='doc') treeBuild() }).observe(document.getElementById('app'),{ childList: true,subtree: true });
 /* ---------- relations ---------- */
 function refRel(k) {
   ensureKey(k);
@@ -4790,7 +5608,7 @@ function refRel(k) {
   if(e) e.innerHTML=relHtml(k);
   refMk(k)
 }
-const mkHtml=k => (S.bm[k]? ic('bmf',14):'')+((S.rel[k]||[]).length? ic('rel',14):'')+((S.notes[k]||'').trim()? ic('note',14):'');
+const mkHtml=k => (S.bm[k]? ic('bmf',14):'')+((S.rel[k]||[]).length? ic('rel',14):'')+((S.notes[k]||'').trim()? ic('note',14):'')+(cardAtts(k).length? ic('clip',14):'');
 function refMk(k) {
   const t=document.querySelector('.art-t[data-k="'+k+'"]'),m=t&&t.closest('.art').querySelector('.mk');
   if(m) m.innerHTML=mkHtml(k)
@@ -4803,32 +5621,48 @@ function relResultsHtml() {
 }
 /* every article with this number: «ماده ۵», «ماده ۵ مکرر», … */
 const relMatches=(d,n) => artsOf(d.text).reduce((o,a,i) => {
-  const m=nrm(a).match(/^\s*ماده\s*(\d+)/);
+  const m=nrm(a).match(/^\s*(?:ماده|اصل)\s*(\d+)/);
   if(m&&+m[1]===+n) o.push(i);
   return o
 },[]);
-const relHead=a => (a.match(/^\s*ماده\s*[\d۰-۹٠-٩]+(?:[\s\u200c]*(?:مکرر|الحاقی)(?:[\s\u200c]*[\d۰-۹٠-٩]+)?)?/)||['ماده'])[0].trim();
-/* the reader's choice, else the plain article, else the first one */
-function relFind(d,n) {
-  const l=relMatches(d,n);
-  if(l.includes(V.rv)) return V.rv;
-  const plain=l.find(i => !/مکرر|الحاقی/.test(relHead(artsOf(d.text)[i])));
-  return plain!==undefined? plain:l.length? l[0]:-1
+/* a short name for a card: «ماده ۵ مکرر», «اصل دوم», «۱-۱», «الف», or its first words */
+const relHead=a => {
+  const t=String(a).replace(/^[\s\u200b-\u200f\ufeff]+/,''),
+    m=t.match(/^(?:ماده|اصل|تبصره)\s*[\d۰-۹]+(?:[\s\u200c]*(?:مکرر|الحاقی)(?:[\s\u200c]*[\d۰-۹]+)?)?|^اصل\s+[^\s\-–—:.]+|^[\d۰-۹]+(?:[\-.–][\d۰-۹]+)*(?=[\s\-–—.):ـ])|^(?:الف|[بپتثجچحخدذرزس])(?=\s*[\-–—)ـ])/);
+  return m? m[0].trim():t.split(/\s+/).slice(0,5).join(' ')
+};
+/* the cards that fit what was typed; every card when nothing was typed */
+function relList(d) {
+  const q=String(V.rn||'').trim(),all=artsOf(d.text).map((a,i) => ({ i,a }));
+  if(introOf(d)) all.unshift({ i: 'i',a: introOf(d) });
+  if(!q) return all;
+  if(/^\d+$/.test(nrm(q))) {
+    const n=relMatches(d,nrm(q));
+    if(n.length) return all.filter(x => n.includes(x.i))
+  }
+  return all.filter(x => searchHas(x.a,q))
+}
+/* the chosen card; a typed article number alone also chooses its article */
+function relFind(d) {
+  if(V.rv!=null) return V.rv;
+  const n=nrm(String(V.rn||'').trim());
+  if(!/^\d+$/.test(n)) return null;
+  const l=relMatches(d,n),plain=l.find(i => !/مکرر|الحاقی/.test(relHead(artsOf(d.text)[i])));
+  return plain!==undefined? plain:l.length? l[0]:null
 }
 function relPrevHtml() {
   const d=find(V.rPick);
   if(!d) return '';
-  const n=nrm(V.rn||'').replace(/\D/g,'');
-  if(!n) return '<div class="mu">شماره ماده را بنویسید (خالی بماند = کل مقرره)</div>';
-  const i=relFind(d,n),l=relMatches(d,n),
-    pick=l.length>1? `<div class="chips">${l.map(x => `<span class="chip ${x===i? 'on':''}" data-a="rlvar" data-v="${x}">${esc(relHead(artsOf(d.text)[x]))}</span>`).join('')}</div>`:'';
-  return i<0? '<div class="mu">ماده‌ای با این شماره پیدا نشد</div>':pick+`<div class="np" style="white-space:pre-wrap;max-height:150px;overflow:auto">${esc(artsOf(d.text)[i])}</div>`
+  const l=relList(d),sel=relFind(d),text=a => a.replace(/\s+/g,' ').slice(0,70);
+  return (l.length? `<div class="rres">${l.slice(0,60).map(x => `<button data-a="rlvar" data-v="${x.i}" class="${x.i===sel? 'on':''}">${esc(text(x.a))}</button>`).join('')}</div>`:'<div class="mu">کارتی پیدا نشد</div>')+
+    (l.length>60? `<div class="mu">${fa(l.length-60)} کارت دیگر؛ برای محدود کردن، جستجو کنید</div>`:'')+
+    (sel!=null? `<div class="np" style="white-space:pre-wrap;max-height:120px;overflow:auto">${esc(sel==='i'? introOf(d):artsOf(d.text)[sel])}</div>`:'<div class="mu">کارتی انتخاب نشده = ارتباط با کل مقرره</div>')
 }
 function relPickHtml() {
   if(!V.rPick) return '';
   const d=find(V.rPick);
   if(!d) return '';
-  return `<div class="rln" style="margin-top:6px">${esc(d.title)}</div><div class="mu">جستجوی ماده</div><input id="rl_n" inputmode="numeric" placeholder="شماره ماده" value="${esc(V.rn||'')}"><div id="rl_prev">${relPrevHtml()}</div><div class="row" style="justify-content:flex-end"><button class="b g" data-a="rladd">ثبت ارتباط</button></div>`
+  return `<div class="rln" style="margin-top:6px">${esc(d.title)}</div><div class="mu">جستجو یا انتخاب کارت</div><input id="rl_n" placeholder="شماره یا بخشی از متن" value="${esc(V.rn||'')}"><div id="rl_prev">${relPrevHtml()}</div><div class="row" style="justify-content:flex-end"><button class="b g" data-a="rladd">ثبت ارتباط</button></div>`
 }
 function showRel() {
   const m=$('#modal');
@@ -4876,6 +5710,9 @@ async function doSave() {
   e.id=e.id||'d'+Date.now();
   e.atts=e.atts||[];
   e._mig=1;
+  e.text=faClean(e.text);
+  e.title=faClean(e.title);
+  if(e.source) e.source=faClean(e.source);
   e.intro=splitDoc(e.text).intro;
   e.links=(e.links||[]).map(x => ({ t: asStr(x&&x.t),u: normUrl(x&&x.u) })).filter(x => x.u);
   try { for(const at of e.atts) if(V.pf[at.id]) await idb('put',at.id,V.pf[at.id]) } catch(x) {
@@ -4896,6 +5733,7 @@ try { await ensureText([prev]) } catch(x) {
     if(S.docs[i].text!==e.text) {
       const m=artMap(S.docs[i].text,e.text);
       remapKeys(e.id,m);
+      moveAtts(e.atts,n => m[n]);
       if(V.ret&&V.ret.id===e.id&&V.ret.k&&!V.ret.k.endsWith('_i')) {
         const n=m[idxOf(V.ret.k)];
         if(n>=0) V.ret.k=e.id+'_'+n
@@ -4905,6 +5743,9 @@ try { await ensureText([prev]) } catch(x) {
   } else
     S.docs.unshift(e);
   V.edit=null;
+  /* formatting chosen in the full-screen editor */
+  if(V.pfmt&&V.pfmt.edit===e) applyMarks(e.id,e.text,V.pfmt);
+  V.pfmt=null;
   const r=save();
   render();
   if(r===false||!(await persistNow())) return false;
@@ -4923,7 +5764,7 @@ doSave=holdText(doSave);
 /* ---------- actions ---------- */
 const noteBox=k => {
   const dr=(V.dr||{})[k];
-  return `<div class="np"><div class="nh"><b class="mu">یادداشت</b>${IB('nmic',k,'mic','صدا به متن')}<button class="b g nsave" data-a="ntsave" data-v="${k}">ذخیره</button>${IB('ntclose',k,'x','بستن یادداشت')}</div><textarea data-nk="${k}" placeholder="یادداشت خود را بنویسید">${esc(dr!==undefined? dr:(S.notes[k]||''))}</textarea><div data-nl="${k}">${linksHtml(dr!==undefined? dr:S.notes[k])}</div></div>`
+  return `<div class="np"><div class="nh"><b class="mu">یادداشت</b>${IB('nmic',k,'mic','صدا به متن')}${IB('catt',k,'clip','پیوست فایل')}<button class="b g nsave ib" data-a="ntsave" data-v="${k}" data-tip="ذخیره" aria-label="ذخیره">${ic('disk')}</button>${IB('ntclose',k,'x','بستن یادداشت')}</div><textarea data-nk="${k}" placeholder="یادداشت خود را بنویسید">${esc(dr!==undefined? dr:(S.notes[k]||''))}</textarea><div data-nl="${k}">${linksHtml(dr!==undefined? dr:S.notes[k])}</div></div>`
 };
 const dnow=() => find(V.doc);
 const setZoom=() => {
@@ -5068,14 +5909,15 @@ function closeNotes(keep) {
   })
 }
 function shiftKeys(id,from,dl) {
+  moveAtts(find(id)?.atts,i => i>=from? i+dl:i);
   const mv=k => {
     if(!k.startsWith(id+'_')) return k;
     const i=+k.slice(id.length+1);
     return i>=from? id+'_'+(i+dl):k
   };
-  for(const o of ['notes','bm','bmcat']) {
+  for(const o of ['notes','bm','bmcat','fmt']) {
     const n={};
-    for(const k of Object.keys(S[o])) n[mv(k)]=S[o][k];
+    for(const k of Object.keys(S[o]||{})) n[mv(k)]=S[o][k];
     S[o]=n
   }
   const r={};
@@ -5084,8 +5926,9 @@ function shiftKeys(id,from,dl) {
   V.on={}
 }
 function dropKeys(id,i) {
+  moveAtts(find(id)?.atts,n => n===i? -1:n);
   const k0=id+'_'+i;
-  for(const o of ['notes','bm','bmcat']) delete S[o][k0];
+  for(const o of ['notes','bm','bmcat','fmt']) delete (S[o]||{})[k0];
   delete S.rel[k0];
   for(const k of Object.keys(S.rel)) S.rel[k]=S.rel[k].filter(x => x!==k0)
 }
@@ -5182,8 +6025,11 @@ const H={
     if(h) askN(h[1],[['متوجه شدم',null,'s']])
   },
   checkupdate() { checkUpdate() },
+  sofile() {
+    askN(SO_HELP.file[1],[['انصراف',null,'s'],['ادامه',() => window.showSaveFilePicker? H.bkfile():toast('این مرورگر انتخاب فایل ثابت را پشتیبانی نمی‌کند'),'g']])
+  },
   clrcache() {
-    askN('حافظه‌ی موقت (فونت‌ها و کتابخانه‌های آفلاین) پاک شود؟ مقررات و یادداشت‌های شما حذف نمی‌شوند.',[['پاک شود',async () => {
+    askN('حافظه‌ی موقت (فونت‌ها و کتابخانه‌های آفلاین) پاک شود؟ مقررات و یادداشت‌های شما حذف نمی‌شوند.',[['راهنما',() => askN(SO_HELP.cache[1],[['متوجه شدم',() => H.clrcache(),'s']]),'s'],['پاک شود',async () => {
       try { await caches.delete('qv-vendor') } catch(e) { }
       toast('حافظه‌ی موقت پاک شد');
       setTimeout(fillStg,300)
@@ -5241,10 +6087,28 @@ const H={
     const d=dnow(),a=d&&artAt(d,idxOf(v)),el=document.querySelector('.art-t[data-k="'+v+'"]');
     if(a==null||!el) return;
     const back=holdCard(v);
-    el.outerHTML=`<div data-ae="${v}"><textarea id="ae_t" style="width:100%;min-height:${Math.min(360,Math.max(110,a.split('\n').length*30))}px;font:inherit;line-height:1.85">${esc(a)}</textarea><div class="row" style="justify-content:flex-end;margin-top:4px"><button class="b s" data-a="aecancel" data-v="${v}">انصراف</button><button class="b g" data-a="aesave" data-v="${v}">ذخیره ماده</button></div></div>`;
+    el.outerHTML=`<div data-ae="${v}"><textarea id="ae_t" style="width:100%;min-height:${Math.min(360,Math.max(110,a.split('\n').length*30))}px;font:inherit;line-height:1.85">${esc(a)}</textarea><div class="row" style="justify-content:flex-end;margin-top:4px"><button class="b s" data-a="camera" data-v="${v}" data-tip="دوربین" aria-label="دوربین">${ic('camera',18)}</button><button class="b s" data-a="emic" data-v="${v}" data-tip="گفتار" aria-label="گفتار" style="margin-inline-end:auto">${ic('mic',18)}</button><button class="b s" data-a="aecancel" data-v="${v}">انصراف</button><button class="b g" data-a="aesave" data-v="${v}">ذخیره ماده</button></div></div>`;
     $('#ae_t').focus({ preventScroll: true });
     back()
   },
+  camera(v) { takePhoto(v) },
+  catt(v) { pickCardAtt(v) },
+  cattdel(v) { delCardAtt(v) },
+  bigx() { bigEdit() },
+  bxclose() { bigClose() },
+  tmore(v) {
+    const t=document.querySelector('.art-t[data-k="'+v+'"]'),card=t&&t.closest('.art');
+    if(!card) return;
+    const was=card.classList.contains('act');
+    document.querySelectorAll('.art.act').forEach(x => { x.classList.remove('act'); const b=x.querySelector('.tb'); if(b) b.style.display='none' });
+    V.act=null;
+    if(!was) openCard(v); else syncZfab()
+  },
+  bxsave() { bxSave() },
+  bxundo() { bxUndo() },
+  bxfmt(v) { bxFormat(v) },
+  bxtable() { tableBox() },
+  emic(v) { speakInto(v) },
   aecancel(v) {
     const back=holdCard(v);
     render();
@@ -5253,7 +6117,8 @@ const H={
   aesave(v) {
     const d=dnow(),i=idxOf(v),ta=$('#ae_t');
     if(!d||!ta) return;
-    const nt=ta.value;
+    const nt=faClean(ta.value);
+    if((S.fmt||{})[v]) S.fmt[v]=S.fmt[v].map(f => Object.assign(f,{ t: faClean(f.t) }));
     if(i<0) {
       const r0=splitDoc(d.text),A0=r0.arts.length;
       if(nt.trim()===r0.intro.trim()) {
@@ -5266,7 +6131,7 @@ const H={
       const dl0=artsOf(d.text).length-A0;
       if(dl0!==0) shiftKeys(d.id,0,dl0);
       if(!nt.trim()) {
-        for(const o of ['notes','bm','bmcat']) delete S[o][v];
+        for(const o of ['notes','bm','bmcat','fmt']) delete (S[o]||{})[v];
         delete S.rel[v]
       }
       save();
@@ -5742,7 +6607,7 @@ const H={
   },
   pv() { showPv(dnow()) },
   pvclose() { $('#pv').style.display='none' },
-  pvprint() { try { $('#pvf').contentWindow.print() } catch(e) { toast('چاپ پشتیبانی نمی‌شود') } },
+  pvprint() { try { namedPrint($('#pvf').contentWindow) } catch(e) { toast('چاپ پشتیبانی نمی‌شود') } },
   pvword() { H.sharedoc() },
   async sharedoc() {
     const d=dnow();
@@ -5808,6 +6673,7 @@ const H={
     go('doc',{ doc: id });
     setTimeout(() => {
       _settle++; /* jumping to a chosen article replaces restoring the old place */
+      reveal(v);
       const e=document.querySelector('.art-t[data-k="'+v+'"]'),r=document.documentElement;
       if(e) {
         if(useRs()) r.classList.add('rs');
@@ -5870,7 +6736,7 @@ const H={
   },
   rlclose() { $('#modal').style.display='none' },
   rlvar(v) {
-    V.rv=+v;
+    V.rv=v==='i'? 'i':+v;
     const el=$('#rl_prev');
     if(el) el.innerHTML=relPrevHtml()
   },
@@ -5884,12 +6750,11 @@ const H={
   rladd() {
     const k=V.rk,
       pd=find(V.rPick),
-      n=nrm(V.rn||'').replace(/\D/g,''),
-      ix=pd&&n? relFind(pd,n):-1,
-      x=ix>=0? pd.id+'_'+ix:'',
+      ix=pd? relFind(pd):null,
+      x=ix!=null? pd.id+'_'+ix:'',
       key=x||('D:'+V.rPick);
-    if(n&&ix<0) {
-      toast('ماده‌ای با این شماره پیدا نشد');
+    if(pd&&!x&&String(V.rn||'').trim()) {
+      toast('یک کارت را از فهرست انتخاب کنید');
       return
     }
     if(!V.rPick) {
@@ -6186,11 +7051,13 @@ const H={
     },null,'بله، حذف')
   },
   attdel(v) {
-    grab();
-    V.edit.atts=(V.edit.atts||[]).filter(a => a.id!==v);
-    delete V.pf[v];
-    V.rm.push(v);
-    render()
+    askN('این پیوست حذف شود؟',[['حذف',() => {
+      grab();
+      V.edit.atts=(V.edit.atts||[]).filter(a => a.id!==v);
+      delete V.pf[v];
+      V.rm.push(v);
+      render()
+    },'r'],['انصراف',null,'s']])
   },
   addlink() {
     grab();
@@ -6380,6 +7247,7 @@ document.addEventListener('input',ev => {
   }
   else if(t.id==='rl_n') {
     V.rn=t.value;
+    V.rv=null;
     const pv=$('#rl_prev');
     if(pv) pv.innerHTML=relPrevHtml()
   }
@@ -6458,6 +7326,21 @@ document.addEventListener('change',ev => {
   }
   else if(t.id==='au_h') {
     S.auto.hours=Math.max(1,+t.value||24);
+    save(true)
+  }
+  else if(t.id==='f_att') {
+    const fs=[...t.files];
+    grab();
+    for(const f of fs) {
+      const id='f'+Date.now()+Math.random().toString(36).slice(2,6);
+      V.pf[id]=f;
+      V.edit.atts=[...(V.edit.atts||[]),{ id,name: f.name,size: f.size }]
+    }
+    render()
+  }
+  else if(t.id==='just') {
+    S.justify=t.checked;
+    theme();
     save(true)
   }
   else if(t.id==='rem') {
@@ -6616,6 +7499,15 @@ addEventListener('scroll',() => {
 },{
   passive: true
 });
+/* follow once more when everything has come to rest, and when the browser bar shows or hides */
+let _rfRest=0;
+function rfSettled() {
+  clearTimeout(_rfRest);
+  _rfRest=setTimeout(rfFollow,350)
+}
+addEventListener('scroll',() => { if(_rfUser) rfSettled() },{ passive: true });
+addEventListener('resize',() => { if(_rfUser) rfSettled() });
+window.visualViewport?.addEventListener('resize',() => { if(_rfUser) rfSettled() });
 /* ---------- home search in a Web Worker: same matching as searchHas, without freezing the page ---------- */
 const SX={ w: null,dead: false,sent: new Map(),res: new Map(),seq: 0,pend: new Map() };
 const sxHead=d => d.title+numStr(d)+(d.other||'')+(d.source||'');
@@ -6724,14 +7616,17 @@ const posCards=() => document.querySelectorAll('#app .art-t[data-k]');
 const posSnip=t => t.textContent.slice(0,60);
 /* the cards to search for a line at height y: in a long document only those of the first group reaching below it */
 function cardsFrom(y) {
-  const g=document.querySelectorAll('#app .ag');
-  if(!g.length) return posCards();
+  treeBuild();
+  /* cards hidden in closed branches have no place on the screen */
+  const seen=list => [...list].filter(e => !e.closest('.tz'));
+  const g=seen(document.querySelectorAll('#app .ag'));
+  if(!g.length) return seen(posCards());
   let lo=0,hi=g.length-1;
   while(lo<hi) {
     const m=(lo+hi)>>1;
     if(g[m].getBoundingClientRect().bottom>y) hi=m; else lo=m+1
   }
-  return g[lo].querySelectorAll('.art-t[data-k]')
+  return seen(g[lo].querySelectorAll('.art-t[data-k]'))
 }
 function capturePos() {
   if(V.page!=='doc'||!V.doc||V.ds) return;
@@ -6758,6 +7653,7 @@ function posTarget(p) {
 function restorePos(id) {
   const p=S.pos&&S.pos[id],t=p&&posTarget(p);
   if(!t) return false;
+  if(!t.dataset.k.endsWith('_i')) reveal(t.dataset.k);
   settleCard(t.dataset.k,'top',p.off);
   const run=_settle;
   setTimeout(() => {
@@ -6858,6 +7754,7 @@ function returnToReading() {
 let _extLeft=false;
 function openCard(k) {
   ensureKey(k);
+  if(!k.endsWith('_i')) reveal(k);
   const a=cardOf(k),t=a&&a.querySelector('.tb');
   if(!a) return;
   a.classList.add('act');

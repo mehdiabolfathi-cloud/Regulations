@@ -1,5 +1,17 @@
 /* ---------- icons ---------- */
 const IC={
+  full: '<path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/>',
+  more: '<path d="M12 5h.01M12 12h.01M12 19h.01" stroke-width="3"/>',
+  fbold: '<path d="M7 5h6a3.5 3.5 0 0 1 0 7H7zM7 12h7a3.5 3.5 0 0 1 0 7H7z"/>',
+  fitalic: '<path d="M11 5h7M6 19h7M14.5 5l-5 14"/>',
+  funder: '<path d="M7 4v7a5 5 0 0 0 10 0V4M6 20h12"/>',
+  fmark: '<path d="M15 3l6 6-8 8H9l-2-2v-4zM9 17l-3 1 1-3"/><path d="M4 21h16" stroke="#f2c200" stroke-width="4"/>',
+  folderopen: '<path d="M3 18V6a1 1 0 0 1 1-1h5l2 2h7a1 1 0 0 1 1 1v2"/><path d="M3 18l3-8h15l-3 9H4a1 1 0 0 1-1-1z"/>',
+  disk: '<path d="M5 3h11l5 5v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M7 3v5h8V3M7 21v-7h10v7"/>',
+  undo: '<path d="M9 14L4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-4"/>',
+  table: '<path d="M3 5h18v14H3zM3 10h18M3 15h18M9 5v14M15 5v14"/>',
+  camera: '<path d="M4 7h3l2-3h6l2 3h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/>',
+  justify: '<path d="M3 6h18M3 10h18M3 14h18M3 18h18"/>',
   bell: '<path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/>',
   info: '<circle cx="12" cy="12" r="10"/><path d="M12 16v-5M12 8h.01"/>',
   sync: '<path d="M21 3v6h-6M3 21v-6h6"/><path d="M3.5 9a9 9 0 0 1 14.85-3.36L21 9M3 15l2.65 3.36A9 9 0 0 0 20.5 15"/>',

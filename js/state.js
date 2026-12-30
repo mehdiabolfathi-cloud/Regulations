@@ -49,7 +49,7 @@ const nextTheme=() => {
   const o=['light','dark','black'];
   return o[(o.indexOf(curTheme())+1)%3]
 };
-function theme() { if(S.theme) root.setAttribute('data-theme',S.theme); else root.removeAttribute('data-theme') }
+function theme() { root.classList.toggle('jst',!!S.justify); if(S.theme) root.setAttribute('data-theme',S.theme); else root.removeAttribute('data-theme') }
 const FONTS={
   '': ['پیش‌فرض','Tahoma,Arial,sans-serif'],
   vazir: ['وزیرمتن',"'QV Vazirmatn','Vazirmatn',Tahoma,Arial,sans-serif"],

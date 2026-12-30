@@ -2,6 +2,20 @@
 const esc=s => String(s??'').replace(/[&<>"']/g,c => ({ '&': '&amp;','<': '&lt;','>': '&gt;','"': '&quot;',"'": '&#39;' }[c]));
 const rx=s => s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
 const nrm=s => String(s).replace(/[۰-۹]/g,c => '۰۱۲۳۴۵۶۷۸۹'.indexOf(c)).replace(/[٠-٩]/g,c => '٠١٢٣٤٥٦٧٨٩'.indexOf(c));
+/* Persian digits and «ی» for text that is brought in, saved or printed. Web links, e-mail addresses and
+   Latin words (with a number right after them, as in «ISO 9001») are left exactly as they are. */
+function faClean(s) {
+  let latin=false;
+  return String(s??'').split(/(\s+)/).map(w => {
+    if(!w.trim()) return w;
+    if(/:\/\/|^www\.|@|\.(com|ir|org|net)\b/i.test(w)) { latin=false; return w }
+    const has=/[A-Za-z]/.test(w),keep=has||(latin&&/^[0-9.\-:\/]+$/.test(w));
+    latin=has;
+    const t=w.replace(/ي/g,'ی').replace(/ك/g,'ک').replace(/ة/g,'ه');
+    return keep? t:t.replace(/[0-9]/g,c => '۰۱۲۳۴۵۶۷۸۹'[c]).replace(/[٠-٩]/g,c => '۰۱۲۳۴۵۶۷۸۹'['٠١٢٣٤٥٦٧٨٩'.indexOf(c)])
+  }).join('')
+}
+const faDoc=d => Object.assign({},d,{ title: faClean(d.title),text: faClean(d.text),source: faClean(d.source) });
 // Search-only Persian/Arabic normalization. Original legal wording is never modified.
 const normFa0=s => String(s??'').normalize('NFKC')
   .replace(/[يى]/g,'ی').replace(/ك/g,'ک').replace(/[ۀة]/g,'ه')

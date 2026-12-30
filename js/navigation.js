@@ -125,6 +125,7 @@ function closeOverlay() {
     if(no) no.click(); else m.style.display='none';
     return true
   }
+  if(bigClose()) return true;
   const box=document.getElementById('partsbox');
   if(box) { box.remove(); return true }
   const pv=shown('pv');

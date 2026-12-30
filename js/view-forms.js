@@ -14,8 +14,8 @@ function formHtml() {
  ${showOther? `<div class="mu">شماره</div><input id="f_o" maxlength="32" value="${esc(e.other)}" dir="ltr">`:''}${showSource? `<div class="mu">مرجع صدور</div><input id="f_src" value="${esc(e.source)}">`:''}
  ${showDoc? `<div class="mu">تاریخ سند</div><div class="row nw"><input id="f_dd" data-dig="2" inputmode="numeric" placeholder="روز" value="${esc(e.dd)}"><input id="f_mm" data-dig="2" inputmode="numeric" placeholder="ماه" value="${esc(e.mm)}"><input id="f_yy" data-dig="4" inputmode="numeric" placeholder="سال" value="${esc(e.yy)}"></div>`:''}
  ${showApproval? `<div class="mu">تاریخ تصویب</div><div class="row nw"><input id="f_dd2" data-dig="2" inputmode="numeric" placeholder="روز" value="${esc(e.dd2)}"><input id="f_mm2" data-dig="2" inputmode="numeric" placeholder="ماه" value="${esc(e.mm2)}"><input id="f_yy2" data-dig="4" inputmode="numeric" placeholder="سال" value="${esc(e.yy2)}"></div>`:''}
- <textarea id="f_x" placeholder="متن را وارد کنید؛ هر ماده یا بخش را با یک خط خالی جدا کنید">${esc(e.text)}</textarea><div class="row"><button class="b s" data-a="mic">${ic('mic',15)} صدا به متن</button><label class="b s">${ic('doc',15)} فایل به متن<input type="file" id="f_af" accept=".pdf,.docx,.txt,image/*" multiple hidden></label></div>
- ${(e.atts||[]).map(a => `<div class="row nw lr"><span style="flex:1">${esc(a.name)}</span>${IB('attdel',a.id,'x','حذف')}</div>`).join('')}<div class="mu" style="margin-top:6px">لینک‌ها</div>${(e.links||[]).map((x,i) => `<div class="row nw" data-lr="${i}"><input class="lt" placeholder="عنوان" value="${esc(x.t)}"><input class="lu" dir="ltr" placeholder="https://" value="${esc(x.u)}">${IB('flk',i,'x','حذف')}</div>`).join('')}<button class="b s addl" data-a="addlink">${ic('plus',15)} افزودن لینک</button><div class="dact fbar"><button class="b g" data-a="savef">ذخیره</button><button class="b s" data-a="sback">انصراف</button></div></div>`
+ <textarea id="f_x" placeholder="متن را وارد کنید؛ هر ماده یا بخش را با یک خط خالی جدا کنید">${esc(e.text)}</textarea><div class="row fbtns">${IB('bigx','','full','باز کردن متن')}<label class="b s ib" data-tip="فایل به متن" aria-label="فایل به متن">${ic('folderopen')}<input type="file" id="f_af" accept=".pdf,.docx,.txt,image/*" multiple hidden></label>${IB('mic','','mic','گفتار')}${IB('camera','','camera','دوربین')}${IB('addlink','','link','افزودن لینک')}<label class="b s ib" data-tip="افزودن پیوست" aria-label="افزودن پیوست">${ic('clip')}<input type="file" id="f_att" accept="image/*,application/pdf" multiple hidden></label></div>
+ ${(e.atts||[]).map(a => `<div class="row nw lr"><span style="flex:1">${esc(a.name)}</span>${IB('attdel',a.id,'x','حذف')}</div>`).join('')}${(e.links||[]).map((x,i) => `<div class="row nw" data-lr="${i}"><input class="lt" placeholder="عنوان" value="${esc(x.t)}"><input class="lu" dir="ltr" placeholder="https://" value="${esc(x.u)}">${IB('flk',i,'x','حذف')}</div>`).join('')}<div class="dact fbar"><button class="b g" data-a="savef">ذخیره</button><button class="b s" data-a="sback">انصراف</button></div></div>`
 }
 function listHtml() {
   const [m,k]=V.sb.split(':');
@@ -64,7 +64,8 @@ function setView() {
     ['backup','پشتیبان‌گیری',backupBody()],
     ['view','حالت نمایشی',`<div class="tiles">${THEMES.map(([k,t,i]) => `<button class="tile ${curTheme()===k? 'on':''}" data-a="theme" data-v="${k}"><span class="tp tp-${k}"><i></i><i></i></span><span class="tl">${ic(i,15)} ${t}</span></button>`).join('')}</div>
   <div class="setrow"><span class="sl">${ic('type',17)} فونت</span><button class="fl" data-a="pickfont"><span>${(FONTS[S.font||'']||FONTS[''])[0]}</span><span class="chev">⌄</span></button></div>
-  <div class="setrow"><span class="sl">${ic('zoom',17)} اندازه‌ی متن</span><div class="step"><button data-a="zo" aria-label="کوچک‌تر">${ic('minus',16)}</button><b>${fa(S.zoom)}</b><button data-a="zi" aria-label="بزرگ‌تر">${ic('plus',16)}</button></div></div>`],
+  <div class="setrow"><span class="sl">${ic('zoom',17)} اندازه‌ی متن</span><div class="step"><button data-a="zo" aria-label="کوچک‌تر">${ic('minus',16)}</button><b>${fa(S.zoom)}</b><button data-a="zi" aria-label="بزرگ‌تر">${ic('plus',16)}</button></div></div>
+  <label class="setrow"><span class="sl">${ic('justify',17)} تراز دو طرفه‌ی متن مواد</span><input type="checkbox" role="switch" class="sw" id="just" ${S.justify? 'checked':''}></label>`],
     ['other','سایر تنظیمات',otherBody()]
   ];
   if(V.sa) {
@@ -87,22 +88,27 @@ const SO_HELP={
 function otherBody() {
   const a=S.auto,
     fmt=ts => new Date(ts).toLocaleString('fa-IR'),
-    b=(k,act,v,i,t) => `<div class="socell"><button class="b stile ${V.so===k? 'on':''}" data-a="${act}" data-v="${v}">${ic(i,20)}<span>${t}</span></button><button class="sohelp" data-a="sohelp" data-v="${k}" aria-label="راهنمای ${SO_HELP[k][0]}">؟</button></div>`;
+    b=(k,act,v,i,t) => `<div class="socell"><button class="b stile ${V.so===k? 'on':''}" data-a="${act}" data-v="${v}">${ic(i,20)}<span>${t}</span></button></div>`;
   const auto=`<div class="row nw" style="margin-top:6px"><button class="fl pickbtn" style="flex:1" data-a="pickauto"><span>${({ off: 'خاموش',daily: 'روزانه',weekly: 'هفتگی',custom: 'سفارشی' })[a.mode]||'خاموش'}</span><span class="chev">⌄</span></button>${a.mode!=='off'? `<input id="au_t" type="time" value="${a.time}" style="width:110px">`:''}${a.mode==='custom'? `<input id="au_h" type="number" min="1" value="${a.hours}" style="width:64px"><span class="mu">ساعت</span>`:''}</div>
   ${(S.autoList||[]).map(x => `<div class="row nw lr"><span style="flex:1" class="mu">${fmt(x.ts)}</span><button class="b s" data-a="autorest" data-v="${x.k}">بازیابی</button></div>`).join('')}`;
   const granted=typeof Notification!=='undefined'&&Notification.permission==='granted',
     sw=(id,t,on) => `<label class="swrow"><span>${t}</span><input type="checkbox" role="switch" class="sw" id="${id}" ${on? 'checked':''}></label>`;
   const notif=sw('rem','اگر ۱۰ روز بعد از تغییرات پشتیبان نگرفتم، اعلان بده',S.rem&&granted)+sw('warnf','هشدار پر شدن حافظه موقت',S.warnFull)+(typeof Notification==='undefined'? '<div class="mu">این مرورگر اعلان ندارد</div>':'');
-  return `<div class="trio">${b('cache','clrcache','','trash','پاکسازی حافظه موقت')}${b('auto','so','auto','history','پشتیبان‌گیری خودکار')}${b('file',window.showSaveFilePicker? 'bkfile':'sohelp','file','doc','فایل ثابت پشتیبان')}${b('notif','so','notif','bell','اعلان و هشدار')}</div>${V.so==='auto'? auto:V.so==='notif'? notif:''}`
+  return `<div class="trio">${b('cache','clrcache','','trash','پاکسازی حافظه موقت')}${b('auto','so','auto','history','پشتیبان‌گیری خودکار')}${b('file','sofile','','doc','فایل ثابت پشتیبان')}${b('notif','so','notif','bell','اعلان و هشدار')}</div>${V.so==='auto'? auto+'<div class="mu">'+SO_HELP.auto[1]+'</div>':V.so==='notif'? notif+'<div class="mu">'+SO_HELP.notif[1]+'</div>':''}`
 }
 /* «اطلاعات برنامه» (the route is still called backup) */
 function backupView() {
   const card=(i,t,body) => `<div class="card"><div class="kv">${ic(i,16)}<b>${t}</b></div><div class="mu">${body}</div></div>`;
   return pageHead('اطلاعات برنامه','home')+
     card('doc','محتوای برنامه',bkSum(S))+
-    card('cloud','فضای مصرفی','<span id="stg"></span>')+
+    card('cloud','فضای مصرفی','<span id="stg"></span>'+attTotal())+
     card('history','آخرین پشتیبان',esc(S.lastBackup||'هنوز نگرفته‌اید'))+
     card('sync','همگام‌سازی','فایل پشتیبان را به دستگاه دیگری بفرستید و در آنجا با مراجعه به «تنظیمات ← پشتیبان گیری» دکمه «بازیابی از فایل پشتیبان» را انتخاب کنید.<br>اطلاعات ادغام می شود و چیزی از بین نمی رود.')+
     '<div class="card"><div class="mu"><b style="color:var(--del2)">هشدار مهم:</b> اگر داده های سایت (site data) را از تنظیمات مرورگر پاک کنید، تمامی اطلاعات و داده های برنامه نیز حذف می شود و فقط از طریق فایل های پشتیبان می توانید آنها را بازیابی کنید.<br>در صورتی که پشتیبان چند بخش است، هنگام بازیابی، همه فایل ها را با هم انتخاب کنید.</div></div>'+
-    '<button class="b g" style="width:100%;justify-content:center;margin-top:4px" data-a="checkupdate">به روز رسانی</button>'
+    '<button class="b g" style="width:100%;justify-content:center;margin-top:4px" data-a="checkupdate">به روز رسانی</button>'+
+    `<div class="mu" style="text-align:center;margin:10px 0">نسخه ${fa(APP_VERSION)}</div>`
+}
+function attTotal() {
+  const all=S.docs.flatMap(d => d.atts||[]),n=all.reduce((s,a) => s+(a.size||0),0);
+  return all.length? '<br>پیوست‌ها: '+fa(all.length)+' فایل'+(n? '، '+sizeText(n):''):''
 }

@@ -25,6 +25,10 @@ async function docxText(f) {
   /* tracked deletions, moved-away text and field codes are not part of the document */
   xml=xml.replace(/<w:(del|moveFrom)\b[^>]*(?<!\/)>[\s\S]*?<\/w:\1>/g,'')
     .replace(/<w:(delText|instrText|delInstrText)\b[^>]*(?<!\/)>[\s\S]*?<\/w:\1>/g,'');
+  /* Word tables become «| a | b |» lines */
+  const plain=s => s.replace(/<\/w:p>/g,' ').replace(/<[^>]+>/g,'').replace(/\|/g,'/').replace(/\s+/g,' ').trim();
+  xml=xml.replace(/<w:tbl>[\s\S]*?<\/w:tbl>/g,t => (t.match(/<w:tr[\s>][\s\S]*?<\/w:tr>/g)||[])
+    .map(r => '<w:p><w:t>| '+(r.match(/<w:tc>[\s\S]*?<\/w:tc>/g)||[]).map(plain).join(' | ')+' |</w:t></w:p>').join(''));
   return xml.replace(/<\/w:p>/g,'\n').replace(/<w:br\/>/g,'\n').replace(/<w:tab\/>/g,' ').replace(/<[^>]+>/g,'').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&apos;/g,"'").replace(/&amp;/g,'&').replace(/\n{3,}/g,'\n\n').trim()
 }
 /* PDF: rebuild lines from item positions (pdf.js gives fragments, not lines) */
@@ -127,10 +131,21 @@ function joinWrapped(t) {
   }
   return out.join('\n')
 }
+/* only for texts that have no «ماده» / «اصل»: there «۱-», «۱-۱» and «الف)» are the units themselves */
+const ITEM=/^\s*(?:[0-9۰-۹]+(?:[\-.–][0-9۰-۹]+)*\s*[\-–—.)ـ:]|[0-9۰-۹]+(?:[\-.–][0-9۰-۹]+)+\s|(?:الف|[بپتثجچحخدذرزس])\s*[\-–—)ـ])/;
+function splitItems(t) {
+  if(/^\s*(ماده|اصل)(\s|$)/m.test(t)) return t;
+  const out=[];
+  for(const l of String(t).split('\n')) {
+    if(ITEM.test(l)&&out.length&&out[out.length-1].trim()) out.push('');
+    out.push(l)
+  }
+  return out.join('\n')
+}
 document.addEventListener('paste',ev => {
   const x=ev.target;
   if(!x||x.id!=='f_x'||!ev.clipboardData) return;
-  const raw=ev.clipboardData.getData('text/plain').replace(/\r\n?/g,'\n'),txt=joinWrapped(raw);
+  const raw=ev.clipboardData.getData('text/plain').replace(/\r\n?/g,'\n'),txt=splitItems(joinWrapped(raw));
   if(txt===raw) return;
   ev.preventDefault();
   x.setRangeText(txt,x.selectionStart,x.selectionEnd,'end');
@@ -147,7 +162,7 @@ async function f2t(f) {
 async function addFile(f) {
   toast('در حال تبدیل... ممکن است کمی طول بکشد');
   try {
-    const txt=await f2t(f),n=f.name.toLowerCase();
+    const txt=splitItems(faClean(await f2t(f))),n=f.name.toLowerCase();
     grab();
     V.edit.text=(V.edit.text? V.edit.text+'\n':'')+txt;
     render();
@@ -156,4 +171,110 @@ async function addFile(f) {
   catch(e) {
     toast(e.message==='doc'? 'فرمت doc قدیمی پشتیبانی نمی‌شود؛ فایل را به docx تبدیل کنید':e&&e.message==='load'? 'دریافت کتابخانه‌ی تبدیل از اینترنت ممکن نشد؛ اتصال اینترنت را بررسی کنید (فقط برای PDF و عکس لازم است).':'تبدیل فایل انجام نشد؛ PDF و عکس به دریافت کتابخانه OCR از اینترنت نیاز دارند. اگر فایل در نمایشگر RAR باز است، آن را استخراج و در Chrome یا نسخه نصب‌شده برنامه اجرا کنید.')
   }
+}
+/* ---------- camera: photograph a page and read its text ---------- */
+function takePhoto(k) {
+  const i=document.createElement('input');
+  i.type='file';
+  i.accept='image/*';
+  i.setAttribute('capture','environment');
+  i.onchange=() => { if(i.files[0]) readPhoto(i.files[0],k) };
+  i.click()
+}
+async function readPhoto(f,k) {
+  if(k==='bigx') {
+    toast('در حال خواندن متن عکس... ممکن است کمی طول بکشد');
+    try {
+      const t=faClean(joinWrapped(await f2t(f))).trim();
+      if(!t) return toast('متنی در عکس پیدا نشد');
+      if(BX) bxInsert((bxBox().value? '\n':'')+t)
+    } catch(e) { toast('خواندن متن عکس انجام نشد؛ بار اول به اینترنت نیاز دارد') }
+    return
+  }
+  /* in the add / edit form the photo is treated like any other imported file */
+  if(!k) return addFile(f);
+  toast('در حال خواندن متن عکس... ممکن است کمی طول بکشد');
+  try {
+    const txt=faClean(joinWrapped(await f2t(f))).trim(),box=document.querySelector('[data-ae="'+k+'"] textarea');
+    if(!txt) return toast('متنی در عکس پیدا نشد');
+    if(!box) return toast('کادر ویرایش بسته شده است؛ متن اضافه نشد');
+    /* at the cursor; nothing already written is replaced */
+    const at=box.selectionEnd||box.value.length; /* cursor never placed: add at the end */
+    box.setRangeText((at&&box.value[at-1]!=='\n'? '\n':'')+txt,at,at,'end');
+    toast('متن عکس اضافه شد؛ پیش از ذخیره آن را بازبینی کنید')
+  } catch(e) {
+    toast('خواندن متن عکس انجام نشد؛ بار اول به اینترنت نیاز دارد')
+  }
+}
+/* ---------- files attached to one card: kept in the document's own list (so backup, restore and delete
+   cover them), with k = the card's number ---------- */
+const cardOfKey=k => { const n=k.lastIndexOf('_'); return { d: find(k.slice(0,n)),k: k.slice(n+1) } };
+const cardAtts=key => { const { d,k }=cardOfKey(key); return d? (d.atts||[]).filter(a => a.k!==undefined&&String(a.k)===k):[] };
+const sizeText=n => n? (n<1048576? fa(Math.max(1,Math.round(n/1024)))+' کیلوبایت':fa((n/1048576).toFixed(1))+' مگابایت'):'';
+const cardAttHtml=key => `<div class="catts" data-ca="${key}">${cardAtts(key).map(a => `<div class="row nw lr"><a href="#" data-a="att" data-v="${a.id}" style="flex:1;color:var(--pr)">${ic('clip',14)} ${esc(a.name)}</a><span class="mu">${sizeText(a.size)}</span>${IB('cattdel',key+'|'+a.id,'x','حذف پیوست')}</div>`).join('')}</div>`;
+/* after article numbers change; a file whose article is gone moves to the document's own list, never deleted */
+function moveAtts(atts,fn) {
+  for(const a of atts||[]) if(a.k!==undefined&&a.k!=='i') {
+    const n=fn(+a.k);
+    if(n===undefined||n===null||n<0) delete a.k; else a.k=n
+  }
+}
+function refCardAtts(key) {
+  const t=document.querySelector('.art-t[data-k="'+key+'"]');
+  if(!t) return;
+  t.closest('.art').querySelector('[data-ca]')?.remove();
+  if(cardAtts(key).length) t.insertAdjacentHTML('afterend',cardAttHtml(key));
+  refMk(key)
+}
+/* photos are reduced to at most 2000 px; the original is kept when that would not be smaller */
+async function smallImage(f) {
+  const bmp=await createImageBitmap(f),r=Math.min(1,2000/Math.max(bmp.width,bmp.height)),c=document.createElement('canvas');
+  c.width=Math.round(bmp.width*r);
+  c.height=Math.round(bmp.height*r);
+  const x=c.getContext('2d');
+  x.fillStyle='#fff';
+  x.fillRect(0,0,c.width,c.height);
+  x.drawImage(bmp,0,0,c.width,c.height);
+  const b=await new Promise(ok => c.toBlob(ok,'image/jpeg',.82));
+  return b&&b.size<f.size? new File([b],f.name.replace(/\.[^.]*$/,'')+'.jpg',{ type: 'image/jpeg' }):f
+}
+async function storeCardAtt(key,f) {
+  const { d,k }=cardOfKey(key);
+  if(!d) return;
+  const id='f'+Date.now()+Math.random().toString(36).slice(2,6);
+  try { await idb('put',id,f) } catch(e) {
+    storeFull(e);
+    return toast('ذخیره‌ی پیوست ناموفق بود')
+  }
+  d.atts=d.atts||[];
+  d.atts.push({ id,name: f.name,size: f.size,k: k==='i'? 'i':+k });
+  save();
+  refCardAtts(key);
+  toast('پیوست اضافه شد '+sizeText(f.size))
+}
+function pickCardAtt(key) {
+  if(!useIdb) return toast('این مرورگر امکان ذخیره‌ی پیوست را ندارد');
+  const i=document.createElement('input');
+  i.type='file';
+  i.accept='image/*,application/pdf';
+  i.onchange=async () => {
+    const f=i.files[0];
+    if(!f) return;
+    if(!/^image\/(jpeg|png|webp)/.test(f.type)) return storeCardAtt(key,f);
+    let small=f;
+    try { small=await smallImage(f) } catch(e) { }
+    if(small===f) return storeCardAtt(key,f);
+    askN('عکس با چه حجمی پیوست شود؟',[['فشرده ('+sizeText(small.size)+')',() => storeCardAtt(key,small),'g'],['اصلی ('+sizeText(f.size)+')',() => storeCardAtt(key,f),'s'],['انصراف',null,'s']])
+  };
+  i.click()
+}
+function delCardAtt(v) {
+  const [key,id]=v.split('|'),{ d }=cardOfKey(key);
+  if(!d) return;
+  askN('این پیوست حذف شود؟',[['حذف',() => {
+    d.atts=(d.atts||[]).filter(a => a.id!==id);
+    save();
+    refCardAtts(key);
+    idb('delete',id).catch(() => { })
+  },'r'],['انصراف',null,'s']])
 }

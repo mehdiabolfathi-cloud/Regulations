@@ -59,7 +59,7 @@ const qreM=q => {
   return r
 };
 /* extra parts of an article card (toolbar, translation, relations, note) are created only when a card is opened */
-const cardExtra=(k,i,act) => `<div class="row tb" data-tb="${k}" style="display:${act? 'flex':'none'}">${IB('bm',k,S.bm[k]? 'bmf':'bm','نشانه‌گذاری')}${IB('tts',i,'spk','خواندن')}${IB('trn',k,'tr','ترجمه')}${IB('shr',i,'share','اشتراک')}${IB('rel',k,'rel','ارتباط با ماده‌ی دیگر')}${IB('nt',k,'note','یادداشت')}<span style="margin-right:auto">${IB('aedit',k,'edit','ویرایش ماده')}</span></div><div data-tr="${k}"></div><div data-rl="${k}">${relHtml(k)}</div><div data-np="${k}">${V.on[k]? noteBox(k):''}</div><div class="nv" data-nv="${k}" style="display:none"></div>`;
+const cardExtra=(k,i,act) => `<div class="row tb" data-tb="${k}" style="display:${act? 'flex':'none'}">${IB('bm',k,S.bm[k]? 'bmf':'bm','نشانه‌گذاری')}${IB('tts',i,'spk','خواندن')}${IB('trn',k,'tr','ترجمه')}${IB('shr',i,'share','اشتراک')}${IB('rel',k,'rel','ارتباط با ماده‌ی دیگر')}${IB('nt',k,'note','یادداشت')}${IB('catt',k,'clip','پیوست فایل')}<span style="margin-right:auto">${IB('aedit',k,'edit','ویرایش ماده')}</span></div><div data-tr="${k}"></div><div data-rl="${k}">${relHtml(k)}</div><div data-np="${k}">${V.on[k]? noteBox(k):''}</div><div class="nv" data-nv="${k}" style="display:none"></div>`;
 function ensureCard(ar) {
   if(!ar||ar.querySelector('.tb')) return;
   const t=ar.querySelector('.art-t');
@@ -72,11 +72,19 @@ function ensureKey(k) {
   if(t) ensureCard(t.closest('.art'));
   return t
 }
+/* display only: which kind of heading a card starts with, so each kind gets its own colour */
+const HEAD_KINDS=['جلد','کتاب','باب','فصل','مبحث','گفتار','قسمت','بخش'];
+const headKind=a => {
+  const line=String(a).split('\n')[0].replace(/[\u200b-\u200f\u202a-\u202e\ufeff]/g,'').replace(/ك/g,'ک').trim();
+  if(line.length>90) return '';
+  const i=HEAD_KINDS.findIndex(w => new RegExp('^'+w+'(?=$|[\\s\\d۰-۹٠-٩\\-–—:.)(/«»])').test(line));
+  return i<0? '':' hd hk hk'+i
+};
 const introCard=(d,lrk) => {
   const t=introOf(d);
   if(!t) return '';
   const k=d.id+'_i',act=V.act===k,full=act||V.on[k]||(S.rel[k]||[]).length;
-  return `<div class="art hd intro${BOOK.test(t)? ' bk':''}${act? ' act':''}${lrk===k? ' lr':''}"><div class="mk">${mkHtml(k)}</div><div class="art-t" data-k="${k}"><div style="white-space:pre-wrap;line-height:1.85">${esc(t)}</div></div>${full? cardExtra(k,-1,act):''}</div>`
+  return `<div class="art hd intro hk hki${BOOK.test(t)? ' bk':''}${act? ' act':''}${lrk===k? ' lr':''}"><div class="mk">${mkHtml(k)}</div><div class="art-t" data-k="${k}"><div style="white-space:pre-wrap;line-height:1.85">${esc(t).replace(/^(\s*)(مقدمه)(?![آ-ی\u200c])/,'$1<b>$2</b>')}</div></div>${full? cardExtra(k,-1,act):''}</div>`
 };
 function artsPart(d) {
   const q=V.ds.trim(),
@@ -109,7 +117,7 @@ function artsPart(d) {
       while((m=rq.exec(a))&&m[0]) hits++
     }
     const act=V.act===k,full=act||V.on[k]||(S.rel[k]||[]).length;
-    const card=`<div class="art${act? ' act':''}${lrk===k? ' lr':''}${BOOK.test(a)? ' hd bk':(HD2.test(a)||i===last)? ' hd':''}"><div class="mk">${mkHtml(k)}</div><div class="art-t" data-k="${k}"${big? ` style="--h:${Math.round(Math.max(1,Math.ceil(a.length/cpl))*lh)}px;contain-intrinsic-size:auto calc(var(--h)*var(--cr,1))"`:''}>${cardHtml(a,q)}</div>${full? cardExtra(k,i,act):''}</div>`;
+    const card=`<div class="art${act? ' act':''}${lrk===k? ' lr':''}${BOOK.test(a)? ' hd bk':(HD2.test(a)||i===last)? ' hd':''}${headKind(a)}${i===last&&!HD2.test(a)? ' lst':''}"><div class="mk">${mkHtml(k)}</div><div class="art-t" data-k="${k}"${big? ` style="--h:${Math.round(Math.max(1,Math.ceil(a.length/cpl))*lh)}px;contain-intrinsic-size:auto calc(var(--h)*var(--cr,1))"`:''}>${cardHtml(a,q)}</div>${d.atts&&d.atts.length&&cardAtts(k).length? cardAttHtml(k):''}${full? cardExtra(k,i,act):''}</div>`;
     if(!big) { out+=card; continue }
     grp+=card;
     /* estimated card: its text, padding and the gap below it */
@@ -127,7 +135,7 @@ function docView() {
   <div class="card dc ttlcard doc-title-sticky" style="margin-top:2px"><div class="row nw" style="justify-content:space-between"><div data-a="dfeat" style="flex:1;min-width:0"><span class="tag">${esc(d.type)}</span><b class="ttlbig">${esc(d.title)}</b><div class="mu" style="line-height:1.5">${esc(meta(d))}</div></div></div>
   <div id="feat" style="display:${V.feat? 'block':'none'};border-top:1px dashed var(--bd);margin-top:5px;padding-top:4px">
   ${(d.links||[]).filter(x => safeUrl(x.u)).map(x => `<div><a href="${esc(safeUrl(x.u))}" target="_blank" rel="noopener" style="color:var(--pr)">${ic('link',14)} ${esc(x.t||x.u)}</a></div>`).join('')}
-  ${(d.atts||[]).map(a => `<div><a href="#" data-a="att" data-v="${a.id}" style="color:var(--pr)">${ic('clip',14)} ${esc(a.name)}</a></div>`).join('')}
+  ${(d.atts||[]).filter(a => a.k===undefined).map(a => `<div><a href="#" data-a="att" data-v="${a.id}" style="color:var(--pr)">${ic('clip',14)} ${esc(a.name)}</a></div>`).join('')}
   <div class="row nw" style="justify-content:space-between"><label style="display:flex;gap:6px;align-items:center;flex:1"><input type="checkbox" id="wn" style="width:auto;margin:0" ${V.wn? 'checked':''}> خروجی همراه با یادداشت‌ها</label><span class="row nw" style="gap:2px">${IB('pv','','printer','اشتراک و چاپ')}${IB('dedit',d.id,'edit','ویرایش')}</span></div></div></div></div>
   <div id="doctr" data-tr=""></div>
   <div id="arts" class="${artsOf(d.text).length>600? 'cv':''}" style="font-size:${S.zoom}px;margin-top:6px">${r.html}</div>

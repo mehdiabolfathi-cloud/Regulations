@@ -4,13 +4,14 @@ const WM='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAASwAAAGSCAYAAABZvfxwAAAO
   WMH=402;
 const WMCSS='*{-webkit-print-color-adjust:exact;print-color-adjust:exact}body::before{content:"";position:fixed;left:0;right:0;top:0;bottom:0;background:url('+WM+') center no-repeat;background-size:min(62%,380px) auto;z-index:-1}';
 const WMB=() => Uint8Array.from(atob(WM.split(',')[1]),c => c.charCodeAt(0));
-const docText=d => d.title+'\n'+meta(d)+'\n\n'+d.text;
+const docText=d => { d=faDoc(d); return d.title+'\n'+meta(d)+'\n\n'+d.text };
 function fullHtml(d) {
+  d=faDoc(d);
   const body=artsOf(d.text).map((a,i) => {
     const n=V.wn&&S.notes[d.id+'_'+i];
-    return `<div style="padding:8px 0;border-bottom:1.5px solid #888;white-space:pre-wrap;page-break-inside:avoid">${esc(a)}${n? `<div style="font-size:11px;color:#555;margin-top:5px;border-right:3px solid #1e63c6;padding-right:7px">یادداشت: ${esc(n)}</div>`:''}</div>`
+    return `<div style="padding:8px 0;border-bottom:1.5px solid #888;white-space:pre-wrap;text-align:justify;page-break-inside:avoid">${fmtTable(a,d.id+'_'+i)}${n? `<div style="font-size:11px;color:#555;margin-top:5px;border-right:3px solid #1e63c6;padding-right:7px">یادداشت: ${esc(n)}</div>`:''}</div>`
   }).join('');
-  return `<html dir="rtl" lang="fa"><head><meta charset="utf-8"><title>${esc(d.title)}</title><style>${WMCSS}body{font-family:Tahoma,Vazirmatn,sans-serif;font-size:14px;line-height:2;margin:14px}</style></head><body><h2>${esc(d.title)}</h2><p>${esc(d.type+' | '+meta(d))}</p><hr>${introPrint(d)}${body}</body></html>`
+  return `<html dir="rtl" lang="fa"><head><meta charset="utf-8"><title>${esc(d.title)}</title><style>.tbl{border-collapse:collapse;width:100%}.tbl td{border:1px solid #666;padding:3px 6px}.fm-b{font-weight:800}.fm-i{font-style:italic}.fm-u{text-decoration:underline}.fm-h{background:#ffe866}${WMCSS}body{font-family:Tahoma,Vazirmatn,sans-serif;font-size:14px;line-height:2;margin:14px;text-align:justify}</style></head><body><h2>${esc(d.title)}</h2><p>${esc(d.type+' | '+meta(d))}</p><hr>${introPrint(d)}${body}</body></html>`
 }
 function marksData(ids) {
   const all=markItems(),out=[];
@@ -19,7 +20,7 @@ function marksData(ids) {
   return out
 }
 function marksHtml(g) {
-  return `<html dir="rtl" lang="fa"><head><meta charset="utf-8"><title>نشانه‌ها</title><style>${WMCSS}body{font-family:Tahoma,Vazirmatn,sans-serif;font-size:14px;line-height:2;margin:14px}h3{margin:18px 0 4px;border-bottom:2px solid #1e63c6;padding-bottom:4px}</style></head><body><h2>نشانه‌های ذخیره‌شده</h2>${g.map(c => `<h3>${esc(c.name)} <small style="font-weight:400;color:#666">(${fa(c.items.length)} نشانه)</small></h3>`+(c.items.map(x => `<div style="padding:8px 0;border-bottom:1.5px solid #888;white-space:pre-wrap;page-break-inside:avoid"><div style="font-size:11px;color:#555">${esc(x.d.title)}</div>${esc(x.a)}</div>`).join('')||'<p style="color:#666">این دسته‌بندی خالی است.</p>')).join('')}</body></html>`
+  return `<html dir="rtl" lang="fa"><head><meta charset="utf-8"><title>نشانه‌ها</title><style>.tbl{border-collapse:collapse;width:100%}.tbl td{border:1px solid #666;padding:3px 6px}.fm-b{font-weight:800}.fm-i{font-style:italic}.fm-u{text-decoration:underline}.fm-h{background:#ffe866}${WMCSS}body{font-family:Tahoma,Vazirmatn,sans-serif;font-size:14px;line-height:2;margin:14px;text-align:justify}h3{margin:18px 0 4px;border-bottom:2px solid #1e63c6;padding-bottom:4px}</style></head><body><h2>نشانه‌های ذخیره‌شده</h2>${g.map(c => `<h3>${esc(c.name)} <small style="font-weight:400;color:#666">(${fa(c.items.length)} نشانه)</small></h3>`+(c.items.map(x => `<div style="padding:8px 0;border-bottom:1.5px solid #888;white-space:pre-wrap;page-break-inside:avoid"><div style="font-size:11px;color:#555">${esc(x.d.title)}</div>${esc(x.a)}</div>`).join('')||'<p style="color:#666">این دسته‌بندی خالی است.</p>')).join('')}</body></html>`
 }
 function marksDocx(g) {
   const P=[wp('نشانه‌های ذخیره‌شده',34,{ bold: 1,a: 120 })];
@@ -28,7 +29,7 @@ function marksDocx(g) {
     if(!c.items.length) P.push(wp('این دسته‌بندی خالی است.',22,{ col: '666666' }));
     for(const x of c.items) {
       P.push(wp(x.d.title,19,{ col: '666666',b: 100,a: 20 }));
-      P.push(wp(x.a.trim(),26,{ a: 160,bd: 1 }))
+      P.push(wruns(x.a.trim(),x.k,26,{ a: 160,bd: 1 }))
     }
   }
   return docxPack(P,'نشانه‌ها')
@@ -63,8 +64,7 @@ function printHtml(h) {
   f.style.cssText='position:fixed;width:0;height:0;border:0';
   document.body.appendChild(f);
   f.onload=() => {
-    f.contentWindow.focus();
-    f.contentWindow.print();
+    namedPrint(f.contentWindow);
     setTimeout(() => f.remove(),90000)
   };
   f.srcdoc=h
@@ -121,17 +121,58 @@ function zip(files) {
   return new Blob([...parts,...cd,new Uint8Array(en.buffer)])
 }
 const X=s => String(s).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g,'').replace(/[&<>]/g,c => ({ '&': '&amp;','<': '&lt;','>': '&gt;' }[c]));
-const wr=(sz,o) => `<w:rPr><w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma"/>${o.bold? '<w:b/><w:bCs/>':''}${o.col? `<w:color w:val="${o.col}"/>`:''}<w:sz w:val="${sz}"/><w:szCs w:val="${sz}"/><w:rtl/></w:rPr>`;
-const wp=(txt,sz,o={}) => `<w:p><w:pPr>${o.bd? '<w:pBdr><w:bottom w:val="single" w:sz="8" w:space="6" w:color="999999"/></w:pBdr>':''}<w:bidi/><w:spacing w:before="${o.b||0}" w:after="${o.a||120}" w:line="360" w:lineRule="auto"/></w:pPr>${String(txt).split('\n').map((l,i) => `${i? '<w:r><w:br/></w:r>':''}<w:r>${wr(sz,o)}<w:t xml:space="preserve">${X(l)}</w:t></w:r>`).join('')}</w:p>`;
+const wr=(sz,o) => `<w:rPr><w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma"/>${o.bold? '<w:b/><w:bCs/>':''}${o.i? '<w:i/><w:iCs/>':''}${o.col? `<w:color w:val="${o.col}"/>`:''}<w:sz w:val="${sz}"/><w:szCs w:val="${sz}"/>${o.h? '<w:highlight w:val="yellow"/>':''}${o.u? '<w:u w:val="single"/>':''}<w:rtl/></w:rPr>`;
+const wp=(txt,sz,o={}) => `<w:p><w:pPr>${o.bd? '<w:pBdr><w:bottom w:val="single" w:sz="8" w:space="6" w:color="999999"/></w:pBdr>':''}<w:bidi/>${o.j? '<w:jc w:val="both"/>':''}<w:spacing w:before="${o.b||0}" w:after="${o.a||120}" w:line="360" w:lineRule="auto"/></w:pPr>${String(txt).split('\n').map((l,i) => `${i? '<w:r><w:br/></w:r>':''}<w:r>${wr(sz,o)}<w:t xml:space="preserve">${X(l)}</w:t></w:r>`).join('')}</w:p>`;
+/* one paragraph per line, made of runs with their own style */
+const wruns=(txt,k,sz,o={},plain) => {
+  const lines=[[]];
+  for(const g of segs(txt,k,plain)) g.t.split('\n').forEach((t,i) => {
+    if(i) lines.push([]);
+    if(t) lines[lines.length-1].push({ t,s: g.s })
+  });
+  const row=l => isRow(l.map(g => g.t).join(''));
+  const table=rows => '<w:tbl><w:tblPr><w:bidiVisual/><w:tblW w:w="5000" w:type="pct"/><w:tblBorders>'+['top','left','bottom','right','insideH','insideV'].map(n => `<w:${n} w:val="single" w:sz="6" w:color="666666"/>`).join('')+'</w:tblBorders></w:tblPr>'+rows.map((l,y) => {
+    const g=rows.map(r => rowCells(r.map(q => q.t).join(''))),tc=(t,w,v) => '<w:tc><w:tcPr>'+(w>1? '<w:gridSpan w:val="'+w+'"/>':'')+v+'</w:tcPr>'+wp(t,sz,{ a: 40 })+'</w:tc>';
+    let out='';
+    for(let i=0;i<g[y].length;) {
+      let top=y;
+      while(top>0&&g[top][i]==='^^') top--;
+      let w=1;
+      while(g[top][i+w]==='<<') w++;
+      const down=g[y+1]&&g[y+1][i]==='^^';
+      out+=top<y? tc('',w,'<w:vMerge/>'):tc(g[y][i]==='<<'? '':g[y][i],w,down? '<w:vMerge w:val="restart"/>':'');
+      i+=w
+    }
+    return '<w:tr>'+out+'</w:tr>'
+  }).join('')+'</w:tbl>';
+  let held=[];
+  return lines.map((l,i) => {
+    if(row(l)) {
+      held.push(l);
+      if(i<lines.length-1&&row(lines[i+1])) return '';
+      const t=table(held);
+      held=[];
+      /* Word needs a paragraph after a table */
+      return t+(i===lines.length-1? wp('',sz,{ a: 60,bd: o.bd }):'')
+    }
+    const end=i===lines.length-1,head=wp('',sz,Object.assign({},o,{ j: 1,b: i? 0:o.b,a: end? o.a:1,bd: end&&o.bd })).split('<w:r>')[0];
+    return head+l.map(g => `<w:r>${wr(sz,Object.assign({},o,{ bold: g.s.includes('b'),i: g.s.includes('i'),u: g.s.includes('u'),h: g.s.includes('h') }))}<w:t xml:space="preserve">${X(g.t)}</w:t></w:r>`).join('')+'</w:p>'
+  }).join('')
+};
+const wpj=(txt,sz,o={}) => String(txt).split('\n').map((l,i,all) => {
+  const end=i===all.length-1;
+  return wp(l,sz,Object.assign({},o,{ j: 1,b: i? 0:o.b,a: end? o.a:1,bd: end&&o.bd }))
+}).join('');
 function docxFile(d) {
+  d=faDoc(d);
   const P=[wp(d.title,34,{ bold: 1,a: 60 }),wp(d.type+' | '+meta(d),20,{ col: '666666',a: 200,bd: 1 })];
   {
     const it=introOf(d);
-    if(it) P.push(wp(it.trim(),26,{ b: 80,a: 160,bd: 1 }))
+    if(it) P.push(wruns(it.trim(),d.id+'_i',26,{ b: 80,a: 160,bd: 1 },true))
   }
   artsOf(d.text).forEach((a,i) => {
     const n=V.wn&&S.notes[d.id+'_'+i];
-    P.push(wp(a.trim(),26,{ b: 160,a: n? 60:160,bd: !n }));
+    P.push(wruns(a.trim(),d.id+'_'+i,26,{ b: 160,a: n? 60:160,bd: !n }));
     if(n) P.push(wp('یادداشت: '+n,19,{ col: '555555',a: 160,bd: 1 }))
   });
   return docxPack(P,d.title)

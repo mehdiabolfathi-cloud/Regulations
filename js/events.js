@@ -165,6 +165,7 @@ document.addEventListener('input',ev => {
   }
   else if(t.id==='rl_n') {
     V.rn=t.value;
+    V.rv=null;
     const pv=$('#rl_prev');
     if(pv) pv.innerHTML=relPrevHtml()
   }
@@ -243,6 +244,21 @@ document.addEventListener('change',ev => {
   }
   else if(t.id==='au_h') {
     S.auto.hours=Math.max(1,+t.value||24);
+    save(true)
+  }
+  else if(t.id==='f_att') {
+    const fs=[...t.files];
+    grab();
+    for(const f of fs) {
+      const id='f'+Date.now()+Math.random().toString(36).slice(2,6);
+      V.pf[id]=f;
+      V.edit.atts=[...(V.edit.atts||[]),{ id,name: f.name,size: f.size }]
+    }
+    render()
+  }
+  else if(t.id==='just') {
+    S.justify=t.checked;
+    theme();
     save(true)
   }
   else if(t.id==='rem') {
@@ -401,3 +417,12 @@ addEventListener('scroll',() => {
 },{
   passive: true
 });
+/* follow once more when everything has come to rest, and when the browser bar shows or hides */
+let _rfRest=0;
+function rfSettled() {
+  clearTimeout(_rfRest);
+  _rfRest=setTimeout(rfFollow,350)
+}
+addEventListener('scroll',() => { if(_rfUser) rfSettled() },{ passive: true });
+addEventListener('resize',() => { if(_rfUser) rfSettled() });
+window.visualViewport?.addEventListener('resize',() => { if(_rfUser) rfSettled() });

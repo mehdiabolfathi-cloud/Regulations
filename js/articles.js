@@ -7,10 +7,10 @@ const BOOK=/^[\s\u200b-\u200f\u202a-\u202e\ufeff]*[کك]تاب(?=$|[\s\d۰-۹٠-
 const bookLines=(html,a) => {
   const src=a.split('\n'),out=html.split('\n');
   if(src.length<2||src.length!==out.length) return html;
-  return out.map((l,i) => i&&src[i].trim().length<60&&!/[.؛;]$/.test(src[i].trim())&&BOOK.test(src[i])? '<span class="bkl">'+l+'</span>':l).join('\n')
+  return out.map((l,i) => i&&src[i].trim().length<60&&!/[.؛;]$/.test(src[i].trim())&&(BOOK.test(src[i])||headKind(src[i]))? '<span class="hl'+(BOOK.test(src[i])? ' bkl':'')+'">'+l+'</span>':l).join('\n')
 };
 function cardHtml(a,q) {
-  return bookLines(cardHtml0(a,q),a)
+  return tableHtml(bookLines(cardHtml0(a,q),a))
 }
 function cardHtml0(a,q) {
   const m=PFX.exec(a);
@@ -91,5 +91,5 @@ const introHtml=d => {
 };
 const introPrint=d => {
   const t=introOf(d);
-  return t? `<div style="padding:8px 0;border-bottom:1.5px solid #888;white-space:pre-wrap;page-break-inside:avoid">${esc(t)}</div>`:''
+  return t? `<div style="padding:8px 0;border-bottom:1.5px solid #888;white-space:pre-wrap;text-align:justify;page-break-inside:avoid">${fmtTable(t,d.id+'_i',true)}</div>`:''
 };

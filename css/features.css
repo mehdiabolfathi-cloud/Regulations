@@ -503,3 +503,86 @@ label.pickopt{
 .rs .ag{
   content-visibility:visible
 }
+/* one colour per kind of heading; the tint is mixed with the card colour, so it follows day and night */
+.art.hk{--hk:#d98c1f}
+.art.hki{--hk:#64748b}
+.art.hk0{--hk:#8e5bd0}
+.art.hk1{--hk:#2e8b57}
+.art.hk2{--hk:#2f7fd3}
+.art.hk3{--hk:#d98c1f}
+.art.hk4{--hk:#c2557a}
+.art.hk5{--hk:#8a7a2c}
+.art.hk6{--hk:#13998f}
+.art.hk7{--hk:#c65a3a}
+.art.hd.hk{
+  background:color-mix(in srgb,var(--hk) 15%,var(--card));
+  border:1px solid color-mix(in srgb,var(--hk) 55%,transparent);
+  border-right:5px solid var(--hk)
+}
+.art.hd.hk.lr{
+  border-right-color:var(--ac)
+}
+.art.hd.hk.act{
+  border-color:var(--ac)
+}
+/* bold headings and titles a step smaller than the running text */
+.ttlbig{
+  font-size:calc(14.5px * var(--zoom,1))
+}
+.art-t b,.art.hd .art-t{
+  font-size:.92em
+}
+.art.hd .art-t b{
+  font-size:1em
+}
+:root.jst .art-t,:root.jst .art-t div{
+  text-align:justify;
+  text-align-last:start
+}
+.rres button.on{
+  background:color-mix(in srgb,var(--pr) 18%,transparent);
+  border-right:4px solid var(--pr)
+}
+.catts .lr{
+  align-items:center;
+  font-size:13px
+}
+.art .tb{
+  flex-wrap:wrap
+}
+.fm-b{font-weight:800}
+.fm-i{font-style:italic}
+.fm-u{text-decoration:underline;text-underline-offset:4px}
+.fm-h{background:rgba(255,213,0,.4);border-radius:3px}
+#seltb{flex-wrap:wrap;justify-content:center;width:max-content;max-width:min(96vw,230px);border-radius:18px}
+#seltb [data-a="sfmt"]{display:none}
+.art.intro .art-t,.art.lst .art-t{font-weight:400}
+.art:not(.act)>[data-rl]{display:none}
+#efmt_pv{white-space:pre-wrap;max-height:140px;overflow:auto;margin-top:6px}
+#bigx{position:fixed;inset:0;z-index:60;background:var(--bg);display:flex;flex-direction:column;gap:8px;padding:10px}
+#bigx textarea{flex:1;width:100%;min-height:0;margin:0;font:inherit;line-height:1.9;resize:none}
+.art-t .tbl{border-collapse:collapse;width:100%;white-space:normal;margin:6px 0;table-layout:auto}
+.art-t .tbl td{border:1px solid var(--bd);padding:3px 6px;white-space:pre-wrap;vertical-align:top}
+/* while an article or its note is being edited, only that box's own buttons show */
+.art:has([data-ae]) .tb,.art:has(textarea[data-nk]) .tb,.art:has([data-ae]) [data-np],.art:has([data-ae]) [data-rl],.art:has([data-ae]) .catts{display:none!important}
+.fbtns label.ib{display:inline-flex;align-items:center;justify-content:center;margin:0;cursor:pointer}
+.bxbar{display:flex;align-items:center;gap:2px}
+.bxbar .b{margin:0;padding:0;min-width:0;width:32px;height:36px;flex:0 1 32px;display:flex;align-items:center;justify-content:center}
+.bxbar .bxgap{flex:1 1 4px}
+#bx_pv{max-height:22vh;overflow:auto;white-space:pre-wrap;margin:0}
+#tblbox{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:14px}
+#tblbox .card{width:100%;max-width:340px;max-height:90vh;overflow:auto}
+.tnum{flex:1;font-size:13px}
+.tnum input{width:100%}
+#modal{z-index:80}
+#toast{z-index:90}
+/* branches */
+.art.tz,.ag.tz{display:none!important}
+.art.tn{position:relative;cursor:pointer;padding-left:62px!important}
+.art.tn::after{content:"‹";position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:22px;line-height:1;opacity:.6}
+.art.tn.topen::after{content:"⌄"}
+.art.tn .tmore{position:absolute;left:28px;top:50%;transform:translateY(-50%);border:0;background:none;color:inherit;opacity:.6;padding:4px;margin:0}
+.art.tn.act::after,.art.tn.act .tmore{top:24px}
+.art.vh .vt{font-weight:700;font-size:.92em}
+/* closed introduction: its first two lines */
+.art.intro.cl .art-t{max-height:3.7em;overflow:hidden;cursor:pointer}

@@ -30,6 +30,9 @@ async function doSave() {
   e.id=e.id||'d'+Date.now();
   e.atts=e.atts||[];
   e._mig=1;
+  e.text=faClean(e.text);
+  e.title=faClean(e.title);
+  if(e.source) e.source=faClean(e.source);
   e.intro=splitDoc(e.text).intro;
   e.links=(e.links||[]).map(x => ({ t: asStr(x&&x.t),u: normUrl(x&&x.u) })).filter(x => x.u);
   try { for(const at of e.atts) if(V.pf[at.id]) await idb('put',at.id,V.pf[at.id]) } catch(x) {
@@ -50,6 +53,7 @@ try { await ensureText([prev]) } catch(x) {
     if(S.docs[i].text!==e.text) {
       const m=artMap(S.docs[i].text,e.text);
       remapKeys(e.id,m);
+      moveAtts(e.atts,n => m[n]);
       if(V.ret&&V.ret.id===e.id&&V.ret.k&&!V.ret.k.endsWith('_i')) {
         const n=m[idxOf(V.ret.k)];
         if(n>=0) V.ret.k=e.id+'_'+n
@@ -59,6 +63,9 @@ try { await ensureText([prev]) } catch(x) {
   } else
     S.docs.unshift(e);
   V.edit=null;
+  /* formatting chosen in the full-screen editor */
+  if(V.pfmt&&V.pfmt.edit===e) applyMarks(e.id,e.text,V.pfmt);
+  V.pfmt=null;
   const r=save();
   render();
   if(r===false||!(await persistNow())) return false;

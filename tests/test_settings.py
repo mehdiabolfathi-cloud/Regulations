@@ -20,9 +20,9 @@ async def main():
     ok(await a.evaluate('S.docs.length')==1,'restore from settings')
     await a.evaluate("V.sa='';document.getElementById('modal').style.display='none';render()");await a.click('[data-a=acc][data-v=other]');await w(400)
     await a.screenshot(path='/tmp/s2.png')
-    for k in ['cache','auto','file','notif']:
-        await a.click('.sohelp[data-v=%s]'%k);await w(200);m=await a.inner_text('#modal');ok(len(m)>60 and '<' not in m,'help without tags '+k)
-        await a.get_by_text('متوجه شدم').click();await w(200)
+    ok(await a.locator('.sohelp').count()==0,'no separate help buttons')
+    await a.click('[data-a=clrcache]');await w(200);await a.click('#mb0');await w(200);ok('فونت' in await a.inner_text('#modal'),'cache help inside its warning');await a.click('#mb0');await w(200);await a.click('#mb2')
+    await a.click('[data-a=sofile]');await w(200);t=await a.inner_text('#modal');ok('ادامه' in t and 'انصراف' in t,'fixed file help');await a.click('#mb0')
     await a.click('[data-a=so][data-v=auto]');await w(300);ok(await a.locator('[data-a=pickauto]').count()==1,'automatic backup controls')
     await a.click('[data-a=so][data-v=notif]');await w(300);r0=await a.evaluate('!!S.rem');await a.evaluate("window.Notification={permission:'default',requestPermission(){this.permission='granted';return Promise.resolve('granted')}};S.rem=true;render()");await w(300)
     ok(not await a.is_checked('#rem'),'reminder off while notifications are not allowed');await a.click('#rem');await w(500);ok(await a.is_checked('#rem') and await a.evaluate("S.rem&&Notification.permission==='granted'"),'switch turns reminder on and asks permission')

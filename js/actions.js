@@ -1,7 +1,7 @@
 /* ---------- actions ---------- */
 const noteBox=k => {
   const dr=(V.dr||{})[k];
-  return `<div class="np"><div class="nh"><b class="mu">یادداشت</b>${IB('nmic',k,'mic','صدا به متن')}<button class="b g nsave" data-a="ntsave" data-v="${k}">ذخیره</button>${IB('ntclose',k,'x','بستن یادداشت')}</div><textarea data-nk="${k}" placeholder="یادداشت خود را بنویسید">${esc(dr!==undefined? dr:(S.notes[k]||''))}</textarea><div data-nl="${k}">${linksHtml(dr!==undefined? dr:S.notes[k])}</div></div>`
+  return `<div class="np"><div class="nh"><b class="mu">یادداشت</b>${IB('nmic',k,'mic','صدا به متن')}${IB('catt',k,'clip','پیوست فایل')}<button class="b g nsave ib" data-a="ntsave" data-v="${k}" data-tip="ذخیره" aria-label="ذخیره">${ic('disk')}</button>${IB('ntclose',k,'x','بستن یادداشت')}</div><textarea data-nk="${k}" placeholder="یادداشت خود را بنویسید">${esc(dr!==undefined? dr:(S.notes[k]||''))}</textarea><div data-nl="${k}">${linksHtml(dr!==undefined? dr:S.notes[k])}</div></div>`
 };
 const dnow=() => find(V.doc);
 const setZoom=() => {
@@ -146,14 +146,15 @@ function closeNotes(keep) {
   })
 }
 function shiftKeys(id,from,dl) {
+  moveAtts(find(id)?.atts,i => i>=from? i+dl:i);
   const mv=k => {
     if(!k.startsWith(id+'_')) return k;
     const i=+k.slice(id.length+1);
     return i>=from? id+'_'+(i+dl):k
   };
-  for(const o of ['notes','bm','bmcat']) {
+  for(const o of ['notes','bm','bmcat','fmt']) {
     const n={};
-    for(const k of Object.keys(S[o])) n[mv(k)]=S[o][k];
+    for(const k of Object.keys(S[o]||{})) n[mv(k)]=S[o][k];
     S[o]=n
   }
   const r={};
@@ -162,8 +163,9 @@ function shiftKeys(id,from,dl) {
   V.on={}
 }
 function dropKeys(id,i) {
+  moveAtts(find(id)?.atts,n => n===i? -1:n);
   const k0=id+'_'+i;
-  for(const o of ['notes','bm','bmcat']) delete S[o][k0];
+  for(const o of ['notes','bm','bmcat','fmt']) delete (S[o]||{})[k0];
   delete S.rel[k0];
   for(const k of Object.keys(S.rel)) S.rel[k]=S.rel[k].filter(x => x!==k0)
 }
@@ -260,8 +262,11 @@ const H={
     if(h) askN(h[1],[['متوجه شدم',null,'s']])
   },
   checkupdate() { checkUpdate() },
+  sofile() {
+    askN(SO_HELP.file[1],[['انصراف',null,'s'],['ادامه',() => window.showSaveFilePicker? H.bkfile():toast('این مرورگر انتخاب فایل ثابت را پشتیبانی نمی‌کند'),'g']])
+  },
   clrcache() {
-    askN('حافظه‌ی موقت (فونت‌ها و کتابخانه‌های آفلاین) پاک شود؟ مقررات و یادداشت‌های شما حذف نمی‌شوند.',[['پاک شود',async () => {
+    askN('حافظه‌ی موقت (فونت‌ها و کتابخانه‌های آفلاین) پاک شود؟ مقررات و یادداشت‌های شما حذف نمی‌شوند.',[['راهنما',() => askN(SO_HELP.cache[1],[['متوجه شدم',() => H.clrcache(),'s']]),'s'],['پاک شود',async () => {
       try { await caches.delete('qv-vendor') } catch(e) { }
       toast('حافظه‌ی موقت پاک شد');
       setTimeout(fillStg,300)
@@ -319,10 +324,28 @@ const H={
     const d=dnow(),a=d&&artAt(d,idxOf(v)),el=document.querySelector('.art-t[data-k="'+v+'"]');
     if(a==null||!el) return;
     const back=holdCard(v);
-    el.outerHTML=`<div data-ae="${v}"><textarea id="ae_t" style="width:100%;min-height:${Math.min(360,Math.max(110,a.split('\n').length*30))}px;font:inherit;line-height:1.85">${esc(a)}</textarea><div class="row" style="justify-content:flex-end;margin-top:4px"><button class="b s" data-a="aecancel" data-v="${v}">انصراف</button><button class="b g" data-a="aesave" data-v="${v}">ذخیره ماده</button></div></div>`;
+    el.outerHTML=`<div data-ae="${v}"><textarea id="ae_t" style="width:100%;min-height:${Math.min(360,Math.max(110,a.split('\n').length*30))}px;font:inherit;line-height:1.85">${esc(a)}</textarea><div class="row" style="justify-content:flex-end;margin-top:4px"><button class="b s" data-a="camera" data-v="${v}" data-tip="دوربین" aria-label="دوربین">${ic('camera',18)}</button><button class="b s" data-a="emic" data-v="${v}" data-tip="گفتار" aria-label="گفتار" style="margin-inline-end:auto">${ic('mic',18)}</button><button class="b s" data-a="aecancel" data-v="${v}">انصراف</button><button class="b g" data-a="aesave" data-v="${v}">ذخیره ماده</button></div></div>`;
     $('#ae_t').focus({ preventScroll: true });
     back()
   },
+  camera(v) { takePhoto(v) },
+  catt(v) { pickCardAtt(v) },
+  cattdel(v) { delCardAtt(v) },
+  bigx() { bigEdit() },
+  bxclose() { bigClose() },
+  tmore(v) {
+    const t=document.querySelector('.art-t[data-k="'+v+'"]'),card=t&&t.closest('.art');
+    if(!card) return;
+    const was=card.classList.contains('act');
+    document.querySelectorAll('.art.act').forEach(x => { x.classList.remove('act'); const b=x.querySelector('.tb'); if(b) b.style.display='none' });
+    V.act=null;
+    if(!was) openCard(v); else syncZfab()
+  },
+  bxsave() { bxSave() },
+  bxundo() { bxUndo() },
+  bxfmt(v) { bxFormat(v) },
+  bxtable() { tableBox() },
+  emic(v) { speakInto(v) },
   aecancel(v) {
     const back=holdCard(v);
     render();
@@ -331,7 +354,8 @@ const H={
   aesave(v) {
     const d=dnow(),i=idxOf(v),ta=$('#ae_t');
     if(!d||!ta) return;
-    const nt=ta.value;
+    const nt=faClean(ta.value);
+    if((S.fmt||{})[v]) S.fmt[v]=S.fmt[v].map(f => Object.assign(f,{ t: faClean(f.t) }));
     if(i<0) {
       const r0=splitDoc(d.text),A0=r0.arts.length;
       if(nt.trim()===r0.intro.trim()) {
@@ -344,7 +368,7 @@ const H={
       const dl0=artsOf(d.text).length-A0;
       if(dl0!==0) shiftKeys(d.id,0,dl0);
       if(!nt.trim()) {
-        for(const o of ['notes','bm','bmcat']) delete S[o][v];
+        for(const o of ['notes','bm','bmcat','fmt']) delete (S[o]||{})[v];
         delete S.rel[v]
       }
       save();
@@ -820,7 +844,7 @@ const H={
   },
   pv() { showPv(dnow()) },
   pvclose() { $('#pv').style.display='none' },
-  pvprint() { try { $('#pvf').contentWindow.print() } catch(e) { toast('چاپ پشتیبانی نمی‌شود') } },
+  pvprint() { try { namedPrint($('#pvf').contentWindow) } catch(e) { toast('چاپ پشتیبانی نمی‌شود') } },
   pvword() { H.sharedoc() },
   async sharedoc() {
     const d=dnow();
@@ -886,6 +910,7 @@ const H={
     go('doc',{ doc: id });
     setTimeout(() => {
       _settle++; /* jumping to a chosen article replaces restoring the old place */
+      reveal(v);
       const e=document.querySelector('.art-t[data-k="'+v+'"]'),r=document.documentElement;
       if(e) {
         if(useRs()) r.classList.add('rs');
@@ -948,7 +973,7 @@ const H={
   },
   rlclose() { $('#modal').style.display='none' },
   rlvar(v) {
-    V.rv=+v;
+    V.rv=v==='i'? 'i':+v;
     const el=$('#rl_prev');
     if(el) el.innerHTML=relPrevHtml()
   },
@@ -962,12 +987,11 @@ const H={
   rladd() {
     const k=V.rk,
       pd=find(V.rPick),
-      n=nrm(V.rn||'').replace(/\D/g,''),
-      ix=pd&&n? relFind(pd,n):-1,
-      x=ix>=0? pd.id+'_'+ix:'',
+      ix=pd? relFind(pd):null,
+      x=ix!=null? pd.id+'_'+ix:'',
       key=x||('D:'+V.rPick);
-    if(n&&ix<0) {
-      toast('ماده‌ای با این شماره پیدا نشد');
+    if(pd&&!x&&String(V.rn||'').trim()) {
+      toast('یک کارت را از فهرست انتخاب کنید');
       return
     }
     if(!V.rPick) {
@@ -1264,11 +1288,13 @@ const H={
     },null,'بله، حذف')
   },
   attdel(v) {
-    grab();
-    V.edit.atts=(V.edit.atts||[]).filter(a => a.id!==v);
-    delete V.pf[v];
-    V.rm.push(v);
-    render()
+    askN('این پیوست حذف شود؟',[['حذف',() => {
+      grab();
+      V.edit.atts=(V.edit.atts||[]).filter(a => a.id!==v);
+      delete V.pf[v];
+      V.rm.push(v);
+      render()
+    },'r'],['انصراف',null,'s']])
   },
   addlink() {
     grab();
