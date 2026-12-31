@@ -1,5 +1,5 @@
 /* for every release change this, version.json and the cache name in sw.js together */
-const APP_VERSION='2.24.2';
+const APP_VERSION='2.25.2';
 
 const TYPES=['قانون','آیین‌نامه','تصویب‌نامه','رأی','بخشنامه','دستورالعمل','ابلاغیه','نظریه','سایر'];
 const LANGS={ en: 'انگلیسی',fr: 'فرانسوی',fa: 'فارسی',ar: 'عربی' };

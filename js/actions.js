@@ -326,9 +326,16 @@ const H={
     const back=holdCard(v);
     el.outerHTML=`<div data-ae="${v}"><textarea id="ae_t" style="width:100%;min-height:${Math.min(360,Math.max(110,a.split('\n').length*30))}px;font:inherit;line-height:1.85">${esc(a)}</textarea><div class="row" style="justify-content:flex-end;margin-top:4px"><button class="b s" data-a="camera" data-v="${v}" data-tip="دوربین" aria-label="دوربین">${ic('camera',18)}</button><button class="b s" data-a="emic" data-v="${v}" data-tip="گفتار" aria-label="گفتار" style="margin-inline-end:auto">${ic('mic',18)}</button><button class="b s" data-a="aecancel" data-v="${v}">انصراف</button><button class="b g" data-a="aesave" data-v="${v}">ذخیره ماده</button></div></div>`;
     $('#ae_t').focus({ preventScroll: true });
+    /* until the reader places the cursor, new text goes to the end */
+    $('#ae_t').setSelectionRange($('#ae_t').value.length,$('#ae_t').value.length);
+    $('#ae_t').scrollTop=0;
     back()
   },
-  camera(v) { takePhoto(v) },
+  camera(v) {
+    /* the box of a single article keeps opening the camera directly */
+    if(v&&v!=='bigx') return takePhoto(v);
+    askN('تبدیل تصویر به متن از طریق OCR به صورت خودکار انجام می شود. برای دقت بالاتر و تصاویر کم کیفیت از Google Lens استفاده کنید ولی خودتان باید متن تبدیل شده را کپی و در مکان مورد نظر بچسبانید.',[['Google Lens',() => lensPhoto(),'s'],['OCR',() => takePhoto(v),'g'],['بستن',null,'s']])
+  },
   catt(v) { pickCardAtt(v) },
   cattdel(v) { delCardAtt(v) },
   bigx() { bigEdit() },
@@ -343,6 +350,13 @@ const H={
   },
   bxsave() { bxSave() },
   bxundo() { bxUndo() },
+  fundo() { formUndo() },
+  ndoc(v) {
+    V.nd=v;
+    V.nq='';
+    render();
+    scrollTo(0,0)
+  },
   bxfmt(v) { bxFormat(v) },
   bxtable() { tableBox() },
   emic(v) { speakInto(v) },

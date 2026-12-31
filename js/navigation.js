@@ -16,7 +16,14 @@ function leaveSettings(next) {
 }
 function centerCard() {
   const z=$('#zfab'),zr=z? z.getBoundingClientRect():null,y0=zr&&zr.height? zr.top+zr.height/2:innerHeight/2;
-  for(const dy of [0,-24,24,-48,48]) {
+  /* the card that covers most of the zoom buttons' height; a gap between cards no longer picks the one above */
+  const half=zr&&zr.height? zr.height/2:24,hits=new Map();
+  for(let y=y0-half;y<=y0+half;y+=4) {
+    const t=document.elementFromPoint(innerWidth/2,y)?.closest('.art')?.querySelector('.art-t[data-k]');
+    if(t) hits.set(t.dataset.k,(hits.get(t.dataset.k)||0)+1)
+  }
+  if(hits.size) return [...hits].sort((a,b) => b[1]-a[1])[0][0];
+  for(const dy of [24,-24,48,-48]) {
     const e=document.elementFromPoint(innerWidth/2,y0+dy),a=e&&e.closest&&e.closest('.art');
     if(a) {
       const t=a.querySelector('.art-t');
@@ -41,6 +48,7 @@ if(V.page==='doc'&&V.doc) {
   }
 },{ passive: true });
 function go(p,o={}) {
+  if(p==='notes'&&V.page!=='doc') V.nd='';
   armBack();
   V.ret=null;
   if(V.page==='doc') saveLastRead();

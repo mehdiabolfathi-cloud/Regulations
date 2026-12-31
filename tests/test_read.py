@@ -10,7 +10,7 @@ async def main():
     await fresh();ok(await a.evaluate("S.docs.every(d=>!hasText(d))"),'texts unloaded, home renders without them')
     await a.click('.card.dc[data-v=a]');await a.wait_for_timeout(600)
     ok('واژهa' in await a.inner_text('#app'),'open a document');ok(await a.evaluate("!hasText(S.docs[1])"),'other document stays unloaded')
-    for pg,want in [('doc','واژهb'),('notes','note'),('marks',''),('advsearch',''),('backup','')]:
+    for pg,want in [('doc','واژهb'),('notes','Ta'),('marks',''),('advsearch',''),('backup','')]:
         await fresh();await a.evaluate("p=>{V.page=p;V.doc=p==='doc'?'b':null;render()}",pg);await a.wait_for_timeout(500)
         ok(want in await a.inner_text('#app'),'page '+pg)
     await fresh();await a.evaluate("SX.sent.clear()");await a.evaluate("go('advsearch')");await a.fill('#aq_t','واژهb');await a.click('[data-a=aqsearch]');await a.wait_for_timeout(1500)

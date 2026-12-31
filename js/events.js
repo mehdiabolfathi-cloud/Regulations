@@ -289,7 +289,14 @@ document.addEventListener('change',ev => {
     grab();
     const fs=[...t.files];
     t.value='';
-    (async () => { for(const f of fs) await addFile(f) })()
+    /* several files follow one another from the cursor; cancelling stops the rest */
+    let at=caretOf($('#f_x'));
+    (async () => {
+      for(const f of fs) {
+        at=await addFile(f,at);
+        if(at===false) break
+      }
+    })()
   }
 });
 $('#seltb').addEventListener('pointerdown',e => e.preventDefault());

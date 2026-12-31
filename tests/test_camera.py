@@ -7,7 +7,10 @@ async def main():
     await a.evaluate("""_lib.tess='cdn';window.Tesseract={recognize:async()=>({data:{text:'كتاب مدني مادة 5'}})};S.docs=[{id:'a',title:'T',type:'قانون',cat:'',numA:'',numB:'',other:'',source:'',dd:'',mm:'',yy:'',dd2:'',mm2:'',yy2:'',links:[],atts:[],_mig:1,text:'ماده ۱ - متن اول.\\nسطر دوم.'}];render();save();go('doc',{doc:'a'})""");await w(900)
     png={'name':'p.png','mimeType':'image/png','buffer':__import__('base64').b64decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8/5+hHgAHggJ/PchI7wAAAABJRU5ErkJggg==')}
     async def shoot():
-        async with a.expect_file_chooser() as fc: await a.click('[data-a=camera]')
+        async with a.expect_file_chooser() as fc:
+            await a.click('[data-a=camera]')
+            if await a.locator('#modal').is_visible():
+                t=await a.inner_text('#modal');ok('Google Lens' in t and 'OCR' in t and 'بستن' in t,'choice shown with close');await a.get_by_role('button',name='OCR',exact=True).click()
         await (await fc.value).set_files(png);await w(2500)
     await a.click('.art-t[data-k=a_0]',position={'x':50,'y':8});await w(400);await a.click('[data-tb=a_0] [data-a=aedit]')
     if await a.locator('#mb0').is_visible(): await a.click('#mb0')
@@ -16,6 +19,11 @@ async def main():
     await a.evaluate("go('settings');H.dedit('a')");await w(800)
     if await a.locator('#mok').is_visible(): await a.click('#mok');await w(500)
     await shoot();v=await a.input_value('#f_x');ok('کتاب مدنی ماده ۵' in v,'photo text added in the form')
+    await a.evaluate("()=>{window.SH=0;navigator.canShare=()=>true;navigator.share=async d=>{SH=d.files.length}}")
+    await a.click('[data-a=camera]')
+    async with a.expect_file_chooser() as fc: await a.get_by_role('button',name='Google Lens',exact=True).click()
+    await (await fc.value).set_files(png);await w(600);await a.get_by_role('button',name='ارسال به Google Lens').click();await w(300)
+    ok(await a.evaluate('SH')==1,'photo handed to Google Lens by share')
     ok(not errs,'no page errors %s'%errs[:2])
   srv.shutdown()
 asyncio.run(main());sys.exit(bool(fails))

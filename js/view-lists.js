@@ -7,9 +7,14 @@ function notesView() {
       const a=artAt(d,idxOf(k))||'';
       return { k,d,t,h: a.split('\n')[0].slice(0,70) }
     }).filter(Boolean),
-    list=q? all.filter(x => searchHas(x.t+' '+x.d.title,q)):all;
-  return pageHead('یادداشت‌ها','back',fa(all.length)+' یادداشت')+`<input id="nq" class="srch" placeholder="جستجو در یادداشت‌ها و عنوان مقررات" value="${esc(V.nq||'')}" style="margin-bottom:6px">`
-    +(list.map(x => `<div class="card dc"><div class="row nw"><b class="ttlbig" style="flex:1">${esc(x.d.title)}</b>${IB('mkopen',x.k,'eye','باز کردن ماده')}${IB('ntdel',x.k,'trash','حذف یادداشت','r')}</div><div class="mu" style="font-size:11px">${esc(x.h)}</div><div class="np" style="white-space:pre-wrap;margin-top:4px">${hq(x.t,q)}</div></div>`).join('')||`<p class="mu">${all.length? 'یادداشتی مطابق جستجو نیست':'هنوز یادداشتی ننوشته‌اید. با لمس یک ماده و آیکون یادداشت، یادداشت بنویسید.'}</p>`)
+    groups=[...all.reduce((m,x) => m.set(x.d.id,[...(m.get(x.d.id)||[]),x]),new Map()).values()],
+    one=V.nd&&groups.find(g => g[0].d.id===V.nd),
+    /* first the documents that have notes; a tap shows that document's notes only */
+    list=q? (one||all).filter(x => searchHas(x.t+' '+x.d.title,q)):one||[];
+  if(!one) V.nd='';
+  const folders=!q&&!one? groups.map(g => `<div class="card dc" data-a="ndoc" data-v="${g[0].d.id}"><span class="tag">${esc(g[0].d.type)}</span><b class="ttlbig">${esc(g[0].d.title)}</b><div class="mu">${fa(g.length)} یادداشت</div></div>`).join(''):'';
+  return pageHead('یادداشت‌ها','back',fa(one? one.length:all.length)+' یادداشت')+(one? `<button class="b s" data-a="ndoc" data-v="">${ic('list',15)} همه‌ی مقررات</button><div class="rln">${esc(one[0].d.title)}</div>`:'')+`<input id="nq" class="srch" placeholder="جستجو در یادداشت‌ها و عنوان مقررات" value="${esc(V.nq||'')}" style="margin-bottom:6px">`
+    +folders+(folders? '':list.map(x => `<div class="card dc"><div class="row nw"><b class="ttlbig" style="flex:1">${esc(x.d.title)}</b>${IB('mkopen',x.k,'eye','باز کردن ماده')}${IB('ntdel',x.k,'trash','حذف یادداشت','r')}</div><div class="mu" style="font-size:11px">${esc(x.h)}</div><div class="np" style="white-space:pre-wrap;margin-top:4px">${hq(x.t,q)}</div></div>`).join('')||`<p class="mu">${all.length? 'یادداشتی مطابق جستجو نیست':'هنوز یادداشتی ننوشته‌اید. با لمس یک ماده و آیکون یادداشت، یادداشت بنویسید.'}</p>`)
 }
 const dkey=d => {
   const a=(+d.yy)? [d.yy,d.mm,d.dd]:[d.yy2,d.mm2,d.dd2];

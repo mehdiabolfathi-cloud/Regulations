@@ -22,7 +22,7 @@ async def main():
     await a.evaluate("go('settings');H.dedit('a')");await w(800)
     if await a.locator('#mok').is_visible(): await a.click('#mok');await w(500)
     bx=await a.evaluate("[...document.querySelectorAll('.fbtns>*')].map(e=>{const r=e.getBoundingClientRect();return [e.getAttribute('aria-label'),Math.round(r.x),Math.round(r.width),Math.round(r.height)]})")
-    ok([x[0] for x in sorted(bx,key=lambda x:-x[1])]==['باز کردن متن','فایل به متن','گفتار','دوربین','افزودن لینک','افزودن پیوست'] and len({(x[2],x[3]) for x in bx})==1,'form buttons order and size %r'%bx)
+    ok([x[0] for x in sorted(bx,key=lambda x:-x[1])]==['باز کردن متن','فایل به متن','گفتار','دوربین','افزودن لینک','افزودن پیوست','برگرداندن'] and len({(x[2],x[3]) for x in bx})==1,'form buttons order and size %r'%bx)
     ok(not errs,'no page errors %s'%errs[:2])
   srv.shutdown()
 asyncio.run(main());sys.exit(bool(fails))

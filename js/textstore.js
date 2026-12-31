@@ -56,7 +56,7 @@ function deferRender() {
   return true
 }
 /* buttons: load what the action may read before it runs */
-const NO_TEXT=new Set(['type','more','mvt','mv','pickhomecat','theme','notif','appclose','clrcache','aqsearch','aqmore','so','sohelp','checkupdate','camera','efmt','bigx','tmore','bxclose','bxsave','bxundo','bxfmt','bxtable','emic','sofile','catt','cattdel']);
+const NO_TEXT=new Set(['type','more','mvt','mv','pickhomecat','theme','notif','appclose','clrcache','aqsearch','aqmore','so','sohelp','checkupdate','camera','efmt','bigx','tmore','bxclose','bxsave','bxundo','fundo','ndoc','bxfmt','bxtable','emic','sofile','catt','cattdel']);
 async function loadForAction(name,v) {
   if(NO_TEXT.has(name)) return true;
   const one=v&&S.docs.find(d => d.id===idOfKey(v));

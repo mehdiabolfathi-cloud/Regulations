@@ -32,7 +32,7 @@
   "standalone"
  ],
  "id": "./index.html",
- "orientation": "any",
+ "orientation": "portrait",
  "description": "مرجع آفلاین قوانین و مقررات؛ ذخیره، جستجو، نشانه‌گذاری و یادداشت‌نویسی",
  "categories": [
   "books",

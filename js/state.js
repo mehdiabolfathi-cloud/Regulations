@@ -53,19 +53,18 @@ function theme() { root.classList.toggle('jst',!!S.justify); if(S.theme) root.se
 const FONTS={
   '': ['پیش‌فرض','Tahoma,Arial,sans-serif'],
   vazir: ['وزیرمتن',"'QV Vazirmatn','Vazirmatn',Tahoma,Arial,sans-serif"],
-  naskh: ['نسخ',"'QV Naskh','Noto Naskh Arabic','Noto Serif Arabic','Times New Roman',serif"],
-  sans: ['نوتو سنس',"'QV Sans','Noto Sans Arabic',Arial,sans-serif"],
-  amiri: ['امیری',"'QV Amiri','Amiri','Noto Naskh Arabic','Times New Roman',serif"]
+  sahel: ['ساحل',"'QV Sahel','Sahel',Tahoma,Arial,sans-serif"],
+  sans: ['نوتو سنس',"'QV Sans','Noto Sans Arabic',Arial,sans-serif"]
 };
-const GF_LOCAL={ vazir: 'QV Vazirmatn',naskh: 'QV Naskh',sans: 'QV Sans',amiri: 'QV Amiri' },
-  GF_NAME={ vazir: 'Vazirmatn',naskh: 'Noto Naskh Arabic',sans: 'Noto Sans Arabic',amiri: 'Amiri' };
+const GF_LOCAL={ vazir: 'QV Vazirmatn',sans: 'QV Sans',sahel: 'QV Sahel' },
+  GF_NAME={ vazir: 'Vazirmatn',sans: 'Noto Sans Arabic' };
 let gfLoaded=false;
 function loadGF() {
   if(gfLoaded) return;
   gfLoaded=true;
   const l=document.createElement('link');
   l.rel='stylesheet';
-  l.href='https://fonts.googleapis.com/css2?family=Amiri&family=Noto+Naskh+Arabic&family=Noto+Sans+Arabic&family=Pacifico&family=Vazirmatn&display=swap';
+  l.href='https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic&family=Pacifico&family=Vazirmatn&display=swap';
   document.head.appendChild(l)
 }
 async function fontOk(f) { try { return (await document.fonts.load('16px "'+f+'"','ابج')).length>0 } catch(e) { return false } }
@@ -74,6 +73,8 @@ async function checkFont(v) {
   const lf=GF_LOCAL[v];
   if(!lf||!document.fonts||!document.fonts.load) return true;
   if(await fontOk(lf)) return true;
+  /* «ساحل» comes from the files put in vendor/fonts */
+  if(!GF_NAME[v]) return false;
   loadGF();
   return await fontOk(GF_NAME[v])
 }

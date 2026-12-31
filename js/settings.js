@@ -27,6 +27,7 @@ async function doSave() {
   const e=V.edit;
   delete e._tp;
   delete e._cp;
+  delete e._undo;
   e.id=e.id||'d'+Date.now();
   e.atts=e.atts||[];
   e._mig=1;

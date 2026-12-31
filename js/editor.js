@@ -57,27 +57,20 @@ function bxRemember() {
   const s=bxState();
   if(!BX.undo.length||!bxSame(BX.undo[BX.undo.length-1],s)) BX.undo.push(s)
 }
+/* the styles are painted in a layer exactly behind the see-through text of the box, so words look
+   formatted in place and can still be selected and changed. Bold is a thicker stroke and italic a
+   slant, neither of which changes letter widths, so the two layers never drift apart. */
 function bxPreview() {
-  const pv=$('#bx_pv');
-  if(!pv) return;
-  pv.textContent='';
-  let pos=0;
-  for(const line of BX.text.split('\n')) {
-    const end=pos+line.length,ms=BX.marks.filter(m => m.a<end&&m.b>pos);
-    if(ms.length) {
-      const d=document.createElement('div');
-      let html='';
-      const cuts=[...new Set([0,line.length,...ms.flatMap(m => [m.a-pos,m.b-pos]).filter(x => x>0&&x<line.length)])].sort((a,b) => a-b);
-      for(let i=0;i<cuts.length-1;i++) {
-        const on=ms.filter(m => m.a-pos<=cuts[i]&&m.b-pos>=cuts[i+1]).map(m => 'fm-'+m.s);
-        html+=`<span class="${on.join(' ')}">${esc(line.slice(cuts[i],cuts[i+1]))}</span>`
-      }
-      d.innerHTML=html;
-      pv.appendChild(d)
-    }
-    pos=end+1
+  const layer=$('#bx_pv'),box=bxBox();
+  if(!layer||!box) return;
+  const text=BX.text,cuts=[...new Set([0,text.length,...BX.marks.flatMap(m => [m.a,m.b]).filter(x => x>0&&x<text.length)])].sort((a,b) => a-b);
+  let html='';
+  for(let i=0;i<cuts.length-1;i++) {
+    const on=BX.marks.filter(m => m.a<=cuts[i]&&m.b>=cuts[i+1]).map(m => 'fm-'+m.s),part=esc(text.slice(cuts[i],cuts[i+1]));
+    html+=on.length? `<span class="${on.join(' ')}">${part}</span>`:part
   }
-  pv.style.display=pv.firstChild? '':'none'
+  layer.innerHTML=html+'\n ';
+  layer.scrollTop=box.scrollTop
 }
 /* every change to the text goes through here */
 function bxSet(text) {
@@ -108,7 +101,7 @@ function bigEdit() {
   const b=(a,i,t,v='') => IB(a,v,i,t);
   const d=document.createElement('div');
   d.id='bigx';
-  d.innerHTML=`<div class="bxbar">${b('bxclose','x','بستن')}${b('camera','camera','دوربین','bigx')}${b('emic','mic','گفتار','bigx')}<span class="bxgap"></span>${b('bxfmt','fbold','بولد','b')}${b('bxfmt','fitalic','ایتالیک','i')}${b('bxfmt','funder','آندرلاین','u')}${b('bxfmt','fmark','هایلایت','h')}${b('bxtable','table','جدول')}<span class="bxgap"></span>${b('bxundo','undo','برگرداندن')}${b('bxsave','disk','ذخیره')}</div><textarea placeholder="متن را وارد کنید؛ هر ماده یا بخش را با یک خط خالی جدا کنید"></textarea><div id="bx_pv" class="np"></div>`;
+  d.innerHTML=`<div class="bxbar">${b('bxclose','x','بستن')}${b('camera','camera','دوربین','bigx')}${b('emic','mic','گفتار','bigx')}<span class="bxgap"></span>${b('bxfmt','fbold','بولد','b')}${b('bxfmt','fitalic','ایتالیک','i')}${b('bxfmt','funder','آندرلاین','u')}${b('bxfmt','fmark','هایلایت','h')}${b('bxtable','table','جدول')}<span class="bxgap"></span>${b('bxundo','undo','برگرداندن')}${b('bxsave','disk','ذخیره')}</div><div class="bxwrap"><div id="bx_pv" aria-hidden="true"></div><textarea placeholder="متن را وارد کنید؛ هر ماده یا بخش را با یک خط خالی جدا کنید"></textarea></div>`;
   const box=d.querySelector('textarea');
   box.value=text;
   /* typing is remembered in small steps: a new step after a pause or a new word */
@@ -118,6 +111,7 @@ function bigEdit() {
     BX.at=now
   });
   box.addEventListener('input',() => bxSet(box.value));
+  box.addEventListener('scroll',() => d.querySelector('#bx_pv').scrollTop=box.scrollTop);
   document.body.appendChild(d);
   bxPreview()
 }
@@ -148,6 +142,8 @@ async function bxSave() {
   bxSet(faClean(box.value));
   if(box.value!==BX.text) box.value=BX.text;
   grab();
+  const undo=[...(V.edit._undo||[]),V.edit.text||''];
+  V.edit._undo=undo;
   V.edit.text=BX.text;
   const x=$('#f_x');
   if(x) x.value=BX.text;
@@ -163,6 +159,7 @@ async function bxSave() {
   const d=ok&&S.docs.find(y => id? y.id===id:y.text===BX.text);
   if(d) {
     V.edit=JSON.parse(JSON.stringify(d));
+    V.edit._undo=undo;
     V.rm=[];
     V.pf={};
     render()
@@ -191,7 +188,10 @@ function bigClose() {
   if(!document.getElementById('bigx')) return false;
   const tb=document.getElementById('tblbox');
   if(tb) { tb.remove(); return true }
-  askN('صفحه‌ی متن بسته شود؟ تغییرات ذخیره‌نشده با «بستن» از بین می‌روند.',[['بستن',bxRemove,'r'],['ذخیره و بستن',async () => { await bxSave(); bxRemove() },'g'],['انصراف',null,'s']]);
+  askN('صفحه‌ی متن بسته شود؟ تغییرات ذخیره‌نشده با «بستن» از بین می‌روند.',[['بستن',bxRemove,'r'],['ذخیره و بستن',async () => {
+    /* never close over text that could not be saved */
+    if(await bxSave()) bxRemove()
+  },'g'],['انصراف',null,'s']]);
   return true
 }
 /* ---------- tables ---------- */
@@ -229,10 +229,13 @@ function tableBox() {
   const box=bxBox(),pos=box.selectionStart,t=tableAt(box.value,pos);
   const d=document.createElement('div');
   d.id='tblbox';
-  const num=(id,l,v) => `<label class="tnum">${l}<input id="${id}" type="number" min="1" max="50" value="${v}"></label>`;
-  d.innerHTML=`<div class="card"><b>${t? 'ویرایش جدول':'جدول تازه'}</b><div class="row nw">${num('tb_r','تعداد سطر',t? t.g.length:2)}${num('tb_c','تعداد ستون',t? Math.max(...t.g.map(r => r.length)):2)}</div>${t? `<div class="mu">ادغام خانه‌ها: شماره‌ی اولین و آخرین خانه</div><div class="row nw">${num('tm_y1','از سطر',1)}${num('tm_x1','از ستون',1)}</div><div class="row nw">${num('tm_y2','تا سطر',1)}${num('tm_x2','تا ستون',2)}</div>`:''}<div class="dact">${t? '<button class="b s" id="tb_m">ادغام</button>':''}<button class="b g" id="tb_ok">تأیید</button>${t? '<button class="b r" id="tb_del">حذف جدول</button>':''}<button class="b s" id="tb_no">انصراف</button></div></div>`;
+  const num=(id,l) => `<label class="tnum">${l}<input id="${id}" type="number" min="1" max="50"></label>`;
+  d.innerHTML=`<div class="card"><b>${t? 'ویرایش جدول':'جدول تازه'}</b><div class="row nw">${num('tb_r','تعداد سطر')}${num('tb_c','تعداد ستون')}</div>${t? `<div class="mu">ادغام خانه‌ها: شماره‌ی اولین و آخرین خانه</div><div class="row nw">${num('tm_y1','از سطر')}${num('tm_x1','از ستون')}</div><div class="row nw">${num('tm_y2','تا سطر')}${num('tm_x2','تا ستون')}</div>`:''}<div class="dact">${t? '<button class="b s" id="tb_m">ادغام</button>':''}<button class="b g" id="tb_ok">تأیید</button>${t? '<button class="b r" id="tb_del">حذف جدول</button>':''}<button class="b s" id="tb_no">انصراف</button></div></div>`;
   document.body.appendChild(d);
-  const val=id => Math.min(50,Math.max(1,parseInt(nrm($('#'+id).value),10)||1));
+  /* an empty field is 0 */
+  const val=id => Math.min(50,Math.max(0,parseInt(nrm($('#'+id).value),10)||0));
+  /* for an existing table an empty size keeps the present one */
+  const size=() => [val('tb_r')||(t? t.g.length:0),val('tb_c')||(t? Math.max(...t.g.map(r => r.length)):0)];
   const put=text => {
     if(t) bxInsert(text,t.from,t.to); else {
       const at=pos||box.value.length;
@@ -240,13 +243,17 @@ function tableBox() {
     }
     d.remove()
   };
-  $('#tb_ok').onclick=() => put(tableText(tableSize(t? t.g:[],val('tb_r'),val('tb_c'))));
+  $('#tb_ok').onclick=() => {
+    const [r,c]=size();
+    if(!r||!c) return toast('تعداد سطر و ستون را بنویسید');
+    put(tableText(tableSize(t? t.g:[],r,c)))
+  };
   $('#tb_no').onclick=() => d.remove();
   if(!t) return;
   $('#tb_del').onclick=() => put('');
   $('#tb_m').onclick=() => {
-    const g=tableSize(t.g,val('tb_r'),val('tb_c')),y1=val('tm_y1')-1,x1=val('tm_x1')-1,y2=val('tm_y2')-1,x2=val('tm_x2')-1;
-    if(y2<y1||x2<x1||y2>=g.length||x2>=g[0].length||(y1===y2&&x1===x2)) return toast('محدوده‌ی ادغام درست نیست');
+    const g=tableSize(t.g,...size()),y1=val('tm_y1')-1,x1=val('tm_x1')-1,y2=val('tm_y2')-1,x2=val('tm_x2')-1;
+    if(y1<0||x1<0||y2<y1||x2<x1||y2>=g.length||x2>=g[0].length||(y1===y2&&x1===x2)) return toast('محدوده‌ی ادغام درست نیست');
     put(tableText(tableMerge(g,y1,x1,y2,x2)))
   }
 }
@@ -258,3 +265,27 @@ function speakInto(v) {
     if(b) b.value+=(b.value? ' ':'')+t
   },v==='bigx'? bxBox():$('#ae_t'))
 }
+/* ---------- «برگرداندن» for the text box of the add / edit form ---------- */
+let _fuAt=0;
+function formRemember() {
+  const box=$('#f_x'),e=V.edit;
+  if(!box||!e) return;
+  e._undo=e._undo||[];
+  if(e._undo[e._undo.length-1]!==box.value) e._undo.push(box.value)
+}
+function formUndo() {
+  const box=$('#f_x'),list=V.edit&&V.edit._undo;
+  if(!box||!list) return toast('تغییری برای برگرداندن نیست');
+  let v;
+  do v=list.pop(); while(v===box.value);
+  if(v===undefined) return toast('تغییری برای برگرداندن نیست');
+  box.value=v;
+  V.edit.text=v;
+  _fuAt=0
+}
+document.addEventListener('beforeinput',ev => {
+  if(ev.target.id!=='f_x') return;
+  const now=Date.now();
+  if(now-_fuAt>900||ev.data===' '||ev.inputType!=='insertText') formRemember();
+  _fuAt=now
+});

@@ -105,13 +105,13 @@ async function ocrBlob(blob) {
         c.width=vp.width;
         c.height=vp.height;
         await pg.render({ canvasContext: c.getContext('2d'),viewport: vp }).promise;
-        lines=(await tess(c)).data.text.split('\n').map(x => x.trim())
+        lines=(await ocrRecognize(c)).text.split('\n').map(x => x.trim())
       }
       pages.push(lines);
-      toast('صفحه '+fa(i)+' از '+fa(pdf.numPages))
+      if(_ocr) ocrBar('صفحه '+fa(i)+' از '+fa(pdf.numPages))
     }
     txt=pdfText(pages);
-  } else { txt=(await tess(blob)).data.text }
+  } else { txt=await ocrImage(blob) }
   return txt.trim()
 }
 /* A sentence wrapped onto a new line that begins with «ماده ۵ این…» or «اصل برائت» is not a new article.
@@ -155,52 +155,65 @@ document.addEventListener('paste',ev => {
 async function f2t(f) {
   const n=f.name.toLowerCase();
   if(n.endsWith('.txt')||f.type==='text/plain') return joinWrapped((await f.text()).trim());
-  if(n.endsWith('.docx')) return joinWrapped(await docxText(f));
+  if(n.endsWith('.docx')||/wordprocessingml/.test(f.type)) return joinWrapped(await docxText(f));
   if(n.endsWith('.doc')) throw new Error('doc');
   return await ocrBlob(f)
 }
-async function addFile(f) {
-  toast('در حال تبدیل... ممکن است کمی طول بکشد');
+async function addFile(f,at) {
+  const edit=V.edit;
+  if(!edit) return false;
   try {
-    const txt=splitItems(faClean(await f2t(f))),n=f.name.toLowerCase();
+    const raw=await ocrRun(() => V.page==='settings'&&V.edit===edit,() => f2t(f));
+    if(raw===null) return false;
+    const txt=splitItems(faClean(raw));
+    if(!txt.trim()) { toast('متنی پیدا نشد'); return false }
     grab();
-    V.edit.text=(V.edit.text? V.edit.text+'\n':'')+txt;
+    formRemember();
+    const r=textAt(V.edit.text||'',txt,at!==undefined? at:caretOf($('#f_x')));
+    V.edit.text=r.text;
     render();
-    toast('متن به فرم اضافه شد')
+    const box=$('#f_x');
+    if(box) {
+      box.dataset.caret=r.end;
+      box.setSelectionRange(r.end,r.end)
+    }
+    toast('متن به فرم اضافه شد');
+    return r.end
   }
   catch(e) {
     toast(e.message==='doc'? 'فرمت doc قدیمی پشتیبانی نمی‌شود؛ فایل را به docx تبدیل کنید':e&&e.message==='load'? 'دریافت کتابخانه‌ی تبدیل از اینترنت ممکن نشد؛ اتصال اینترنت را بررسی کنید (فقط برای PDF و عکس لازم است).':'تبدیل فایل انجام نشد؛ PDF و عکس به دریافت کتابخانه OCR از اینترنت نیاز دارند. اگر فایل در نمایشگر RAR باز است، آن را استخراج و در Chrome یا نسخه نصب‌شده برنامه اجرا کنید.')
   }
+    return false
 }
 /* ---------- camera: photograph a page and read its text ---------- */
 function takePhoto(k) {
+  /* remember the cursor before the camera covers the app */
+  const at=caretOf(k==='bigx'? bxBox():k? document.querySelector('[data-ae="'+k+'"] textarea'):$('#f_x'));
   const i=document.createElement('input');
   i.type='file';
   i.accept='image/*';
   i.setAttribute('capture','environment');
-  i.onchange=() => { if(i.files[0]) readPhoto(i.files[0],k) };
+  i.onchange=() => { if(i.files[0]) readPhoto(i.files[0],k,at) };
   i.click()
 }
-async function readPhoto(f,k) {
-  if(k==='bigx') {
-    toast('در حال خواندن متن عکس... ممکن است کمی طول بکشد');
-    try {
-      const t=faClean(joinWrapped(await f2t(f))).trim();
-      if(!t) return toast('متنی در عکس پیدا نشد');
-      if(BX) bxInsert((bxBox().value? '\n':'')+t)
-    } catch(e) { toast('خواندن متن عکس انجام نشد؛ بار اول به اینترنت نیاز دارد') }
-    return
-  }
+async function readPhoto(f,k,at) {
   /* in the add / edit form the photo is treated like any other imported file */
-  if(!k) return addFile(f);
-  toast('در حال خواندن متن عکس... ممکن است کمی طول بکشد');
+  if(!k) return addFile(f,at);
+  const bx=BX,box=k==='bigx'? bxBox():document.querySelector('[data-ae="'+k+'"] textarea');
+  if(!box) return;
   try {
-    const txt=faClean(joinWrapped(await f2t(f))).trim(),box=document.querySelector('[data-ae="'+k+'"] textarea');
+    const raw=await ocrRun(() => k==='bigx'? BX===bx&&!!bx:box.isConnected,() => f2t(f));
+    if(raw===null) return;
+    const txt=faClean(joinWrapped(raw)).trim();
     if(!txt) return toast('متنی در عکس پیدا نشد');
-    if(!box) return toast('کادر ویرایش بسته شده است؛ متن اضافه نشد');
-    /* at the cursor; nothing already written is replaced */
-    const at=box.selectionEnd||box.value.length; /* cursor never placed: add at the end */
-    box.setRangeText((at&&box.value[at-1]!=='\n'? '\n':'')+txt,at,at,'end');
+    const r=textAt(box.value,txt,at);
+    if(k==='bigx') {
+      bxRemember();
+      box.value=r.text;
+      bxSet(r.text)
+    } else box.value=r.text;
+    box.dataset.caret=r.end;
+    box.setSelectionRange(r.end,r.end);
     toast('متن عکس اضافه شد؛ پیش از ذخیره آن را بازبینی کنید')
   } catch(e) {
     toast('خواندن متن عکس انجام نشد؛ بار اول به اینترنت نیاز دارد')

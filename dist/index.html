@@ -125,7 +125,7 @@ input,textarea,.art-t,.art-t *,.sl,.sl *{
 html,body{
   max-width:100%;
   overflow-x:hidden;
-  overscroll-behavior-x:none;
+  overscroll-behavior:none;
   touch-action:pan-y
 }
 @supports(overflow:clip){
@@ -1114,26 +1114,20 @@ mark{
   font-display:swap
 }
 @font-face{
-  font-family:'QV Naskh';
-  src:url(vendor/fonts/NotoNaskhArabic-variable.woff2) format('woff2');
-  font-weight:400 700;
-  font-display:swap
-}
-@font-face{
   font-family:'QV Sans';
   src:url(vendor/fonts/NotoSansArabic-variable.woff2) format('woff2');
   font-weight:100 900;
   font-display:swap
 }
 @font-face{
-  font-family:'QV Amiri';
-  src:url(vendor/fonts/Amiri-Regular.woff2) format('woff2');
+  font-family:'QV Sahel';
+  src:url(vendor/fonts/Sahel.woff2) format('woff2'),url(vendor/fonts/Sahel.ttf) format('truetype'),local('Sahel');
   font-weight:400;
   font-display:swap
 }
 @font-face{
-  font-family:'QV Amiri';
-  src:url(vendor/fonts/Amiri-Bold.woff2) format('woff2');
+  font-family:'QV Sahel';
+  src:url(vendor/fonts/Sahel-Bold.woff2) format('woff2'),url(vendor/fonts/Sahel-Bold.ttf) format('truetype'),local('Sahel-Bold');
   font-weight:700;
   font-display:swap
 }
@@ -1325,7 +1319,6 @@ label.pickopt{
 .art:not(.act)>[data-rl]{display:none}
 #efmt_pv{white-space:pre-wrap;max-height:140px;overflow:auto;margin-top:6px}
 #bigx{position:fixed;inset:0;z-index:60;background:var(--bg);display:flex;flex-direction:column;gap:8px;padding:10px}
-#bigx textarea{flex:1;width:100%;min-height:0;margin:0;font:inherit;line-height:1.9;resize:none}
 .art-t .tbl{border-collapse:collapse;width:100%;white-space:normal;margin:6px 0;table-layout:auto}
 .art-t .tbl td{border:1px solid var(--bd);padding:3px 6px;white-space:pre-wrap;vertical-align:top}
 /* while an article or its note is being edited, only that box's own buttons show */
@@ -1334,7 +1327,6 @@ label.pickopt{
 .bxbar{display:flex;align-items:center;gap:2px}
 .bxbar .b{margin:0;padding:0;min-width:0;width:32px;height:36px;flex:0 1 32px;display:flex;align-items:center;justify-content:center}
 .bxbar .bxgap{flex:1 1 4px}
-#bx_pv{max-height:22vh;overflow:auto;white-space:pre-wrap;margin:0}
 #tblbox{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:14px}
 #tblbox .card{width:100%;max-width:340px;max-height:90vh;overflow:auto}
 .tnum{flex:1;font-size:13px}
@@ -1343,14 +1335,29 @@ label.pickopt{
 #toast{z-index:90}
 /* branches */
 .art.tz,.ag.tz{display:none!important}
-.art.tn{position:relative;cursor:pointer;padding-left:62px!important}
-.art.tn::after{content:"‹";position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:22px;line-height:1;opacity:.6}
-.art.tn.topen::after{content:"⌄"}
+.art.tn{position:relative;cursor:pointer}
+/* room for «⋮» and the arrow beside the title only, so the tool buttons keep the full width */
+.art.tn>.art-t,.art.tn>.vt{padding-left:46px!important}
+.art.tn::before{content:"‹";position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:22px;line-height:1;opacity:.6}
+.art.tn.topen::before{content:"⌄"}
 .art.tn .tmore{position:absolute;left:28px;top:50%;transform:translateY(-50%);border:0;background:none;color:inherit;opacity:.6;padding:4px;margin:0}
-.art.tn.act::after,.art.tn.act .tmore{top:24px}
+.art.tn.act::before,.art.tn.act .tmore{top:24px}
 .art.vh .vt{font-weight:700;font-size:.92em}
 /* closed introduction: its first two lines */
 .art.intro.cl .art-t{max-height:3.7em;overflow:hidden;cursor:pointer}
+/* a word made bold by the reader is the same size as «ماده» */
+.art-t .fm-b{font-size:.92em;font-weight:bold}
+.art.hd .art-t .fm-b,.art-t b .fm-b{font-size:1em}
+#ocrbar{position:fixed;left:12px;right:12px;bottom:calc(70px + env(safe-area-inset-bottom,0px));z-index:85;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-radius:14px;background:#22314a;color:#fff;box-shadow:0 6px 20px rgba(0,0,0,.3)}
+#ocrbar .b{margin:0}
+.bxwrap{flex:1;min-height:0;position:relative}
+.bxwrap textarea,.bxwrap #bx_pv{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:10px;box-sizing:border-box;border:1px solid var(--bd);border-radius:12px;font:inherit;font-size:16px;line-height:1.9;letter-spacing:normal;text-align:right;direction:rtl;white-space:pre-wrap;overflow-wrap:break-word;overflow-y:scroll}
+.bxwrap #bx_pv{color:var(--tx);background:var(--card);border-color:transparent}
+.bxwrap textarea{color:transparent!important;caret-color:var(--tx);background:transparent!important;z-index:1}
+.bxwrap #bx_pv .fm-b{font-weight:inherit;font-size:inherit;-webkit-text-stroke:.7px currentColor}
+.bxwrap textarea::selection{background:rgba(47,127,211,.35)}
+/* no «pull down to reload» on any page or scrolling box */
+html,body{overscroll-behavior:none}
 
 /* ===== v2.12 dialogs, popovers, forms, settings ===== */
 #modal{
@@ -2204,7 +2211,7 @@ input[type=checkbox].sw:checked::after{
 <div id="modal" role="dialog" aria-modal="true"></div>
 <div id="seltb"><button data-a="sa" data-v="cp" title="کپی"></button><button data-a="sa" data-v="tr" title="ترجمه"></button><button data-a="sa" data-v="sh" title="اشتراک"></button></div>
 <script>/* for every release change this, version.json and the cache name in sw.js together */
-const APP_VERSION='2.24.2';
+const APP_VERSION='2.25.2';
 
 const TYPES=['قانون','آیین‌نامه','تصویب‌نامه','رأی','بخشنامه','دستورالعمل','ابلاغیه','نظریه','سایر'];
 const LANGS={ en: 'انگلیسی',fr: 'فرانسوی',fa: 'فارسی',ar: 'عربی' };
@@ -2624,6 +2631,7 @@ function toast(m) {
 }
 /* ---------- icons ---------- */
 const IC={
+  list: '<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',
   full: '<path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/>',
   more: '<path d="M12 5h.01M12 12h.01M12 19h.01" stroke-width="3"/>',
   fbold: '<path d="M7 5h6a3.5 3.5 0 0 1 0 7H7zM7 12h7a3.5 3.5 0 0 1 0 7H7z"/>',
@@ -2809,7 +2817,7 @@ function deferRender() {
   return true
 }
 /* buttons: load what the action may read before it runs */
-const NO_TEXT=new Set(['type','more','mvt','mv','pickhomecat','theme','notif','appclose','clrcache','aqsearch','aqmore','so','sohelp','checkupdate','camera','efmt','bigx','tmore','bxclose','bxsave','bxundo','bxfmt','bxtable','emic','sofile','catt','cattdel']);
+const NO_TEXT=new Set(['type','more','mvt','mv','pickhomecat','theme','notif','appclose','clrcache','aqsearch','aqmore','so','sohelp','checkupdate','camera','efmt','bigx','tmore','bxclose','bxsave','bxundo','fundo','ndoc','bxfmt','bxtable','emic','sofile','catt','cattdel']);
 async function loadForAction(name,v) {
   if(NO_TEXT.has(name)) return true;
   const one=v&&S.docs.find(d => d.id===idOfKey(v));
@@ -2901,19 +2909,18 @@ function theme() { root.classList.toggle('jst',!!S.justify); if(S.theme) root.se
 const FONTS={
   '': ['پیش‌فرض','Tahoma,Arial,sans-serif'],
   vazir: ['وزیرمتن',"'QV Vazirmatn','Vazirmatn',Tahoma,Arial,sans-serif"],
-  naskh: ['نسخ',"'QV Naskh','Noto Naskh Arabic','Noto Serif Arabic','Times New Roman',serif"],
-  sans: ['نوتو سنس',"'QV Sans','Noto Sans Arabic',Arial,sans-serif"],
-  amiri: ['امیری',"'QV Amiri','Amiri','Noto Naskh Arabic','Times New Roman',serif"]
+  sahel: ['ساحل',"'QV Sahel','Sahel',Tahoma,Arial,sans-serif"],
+  sans: ['نوتو سنس',"'QV Sans','Noto Sans Arabic',Arial,sans-serif"]
 };
-const GF_LOCAL={ vazir: 'QV Vazirmatn',naskh: 'QV Naskh',sans: 'QV Sans',amiri: 'QV Amiri' },
-  GF_NAME={ vazir: 'Vazirmatn',naskh: 'Noto Naskh Arabic',sans: 'Noto Sans Arabic',amiri: 'Amiri' };
+const GF_LOCAL={ vazir: 'QV Vazirmatn',sans: 'QV Sans',sahel: 'QV Sahel' },
+  GF_NAME={ vazir: 'Vazirmatn',sans: 'Noto Sans Arabic' };
 let gfLoaded=false;
 function loadGF() {
   if(gfLoaded) return;
   gfLoaded=true;
   const l=document.createElement('link');
   l.rel='stylesheet';
-  l.href='https://fonts.googleapis.com/css2?family=Amiri&family=Noto+Naskh+Arabic&family=Noto+Sans+Arabic&family=Pacifico&family=Vazirmatn&display=swap';
+  l.href='https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic&family=Pacifico&family=Vazirmatn&display=swap';
   document.head.appendChild(l)
 }
 async function fontOk(f) { try { return (await document.fonts.load('16px "'+f+'"','ابج')).length>0 } catch(e) { return false } }
@@ -2922,6 +2929,8 @@ async function checkFont(v) {
   const lf=GF_LOCAL[v];
   if(!lf||!document.fonts||!document.fonts.load) return true;
   if(await fontOk(lf)) return true;
+  /* «ساحل» comes from the files put in vendor/fonts */
+  if(!GF_NAME[v]) return false;
   loadGF();
   return await fontOk(GF_NAME[v])
 }
@@ -3137,7 +3146,14 @@ function leaveSettings(next) {
 }
 function centerCard() {
   const z=$('#zfab'),zr=z? z.getBoundingClientRect():null,y0=zr&&zr.height? zr.top+zr.height/2:innerHeight/2;
-  for(const dy of [0,-24,24,-48,48]) {
+  /* the card that covers most of the zoom buttons' height; a gap between cards no longer picks the one above */
+  const half=zr&&zr.height? zr.height/2:24,hits=new Map();
+  for(let y=y0-half;y<=y0+half;y+=4) {
+    const t=document.elementFromPoint(innerWidth/2,y)?.closest('.art')?.querySelector('.art-t[data-k]');
+    if(t) hits.set(t.dataset.k,(hits.get(t.dataset.k)||0)+1)
+  }
+  if(hits.size) return [...hits].sort((a,b) => b[1]-a[1])[0][0];
+  for(const dy of [24,-24,48,-48]) {
     const e=document.elementFromPoint(innerWidth/2,y0+dy),a=e&&e.closest&&e.closest('.art');
     if(a) {
       const t=a.querySelector('.art-t');
@@ -3162,6 +3178,7 @@ if(V.page==='doc'&&V.doc) {
   }
 },{ passive: true });
 function go(p,o={}) {
+  if(p==='notes'&&V.page!=='doc') V.nd='';
   armBack();
   V.ret=null;
   if(V.page==='doc') saveLastRead();
@@ -3459,9 +3476,14 @@ function notesView() {
       const a=artAt(d,idxOf(k))||'';
       return { k,d,t,h: a.split('\n')[0].slice(0,70) }
     }).filter(Boolean),
-    list=q? all.filter(x => searchHas(x.t+' '+x.d.title,q)):all;
-  return pageHead('یادداشت‌ها','back',fa(all.length)+' یادداشت')+`<input id="nq" class="srch" placeholder="جستجو در یادداشت‌ها و عنوان مقررات" value="${esc(V.nq||'')}" style="margin-bottom:6px">`
-    +(list.map(x => `<div class="card dc"><div class="row nw"><b class="ttlbig" style="flex:1">${esc(x.d.title)}</b>${IB('mkopen',x.k,'eye','باز کردن ماده')}${IB('ntdel',x.k,'trash','حذف یادداشت','r')}</div><div class="mu" style="font-size:11px">${esc(x.h)}</div><div class="np" style="white-space:pre-wrap;margin-top:4px">${hq(x.t,q)}</div></div>`).join('')||`<p class="mu">${all.length? 'یادداشتی مطابق جستجو نیست':'هنوز یادداشتی ننوشته‌اید. با لمس یک ماده و آیکون یادداشت، یادداشت بنویسید.'}</p>`)
+    groups=[...all.reduce((m,x) => m.set(x.d.id,[...(m.get(x.d.id)||[]),x]),new Map()).values()],
+    one=V.nd&&groups.find(g => g[0].d.id===V.nd),
+    /* first the documents that have notes; a tap shows that document's notes only */
+    list=q? (one||all).filter(x => searchHas(x.t+' '+x.d.title,q)):one||[];
+  if(!one) V.nd='';
+  const folders=!q&&!one? groups.map(g => `<div class="card dc" data-a="ndoc" data-v="${g[0].d.id}"><span class="tag">${esc(g[0].d.type)}</span><b class="ttlbig">${esc(g[0].d.title)}</b><div class="mu">${fa(g.length)} یادداشت</div></div>`).join(''):'';
+  return pageHead('یادداشت‌ها','back',fa(one? one.length:all.length)+' یادداشت')+(one? `<button class="b s" data-a="ndoc" data-v="">${ic('list',15)} همه‌ی مقررات</button><div class="rln">${esc(one[0].d.title)}</div>`:'')+`<input id="nq" class="srch" placeholder="جستجو در یادداشت‌ها و عنوان مقررات" value="${esc(V.nq||'')}" style="margin-bottom:6px">`
+    +folders+(folders? '':list.map(x => `<div class="card dc"><div class="row nw"><b class="ttlbig" style="flex:1">${esc(x.d.title)}</b>${IB('mkopen',x.k,'eye','باز کردن ماده')}${IB('ntdel',x.k,'trash','حذف یادداشت','r')}</div><div class="mu" style="font-size:11px">${esc(x.h)}</div><div class="np" style="white-space:pre-wrap;margin-top:4px">${hq(x.t,q)}</div></div>`).join('')||`<p class="mu">${all.length? 'یادداشتی مطابق جستجو نیست':'هنوز یادداشتی ننوشته‌اید. با لمس یک ماده و آیکون یادداشت، یادداشت بنویسید.'}</p>`)
 }
 const dkey=d => {
   const a=(+d.yy)? [d.yy,d.mm,d.dd]:[d.yy2,d.mm2,d.dd2];
@@ -3591,7 +3613,7 @@ function formHtml() {
  ${showOther? `<div class="mu">شماره</div><input id="f_o" maxlength="32" value="${esc(e.other)}" dir="ltr">`:''}${showSource? `<div class="mu">مرجع صدور</div><input id="f_src" value="${esc(e.source)}">`:''}
  ${showDoc? `<div class="mu">تاریخ سند</div><div class="row nw"><input id="f_dd" data-dig="2" inputmode="numeric" placeholder="روز" value="${esc(e.dd)}"><input id="f_mm" data-dig="2" inputmode="numeric" placeholder="ماه" value="${esc(e.mm)}"><input id="f_yy" data-dig="4" inputmode="numeric" placeholder="سال" value="${esc(e.yy)}"></div>`:''}
  ${showApproval? `<div class="mu">تاریخ تصویب</div><div class="row nw"><input id="f_dd2" data-dig="2" inputmode="numeric" placeholder="روز" value="${esc(e.dd2)}"><input id="f_mm2" data-dig="2" inputmode="numeric" placeholder="ماه" value="${esc(e.mm2)}"><input id="f_yy2" data-dig="4" inputmode="numeric" placeholder="سال" value="${esc(e.yy2)}"></div>`:''}
- <textarea id="f_x" placeholder="متن را وارد کنید؛ هر ماده یا بخش را با یک خط خالی جدا کنید">${esc(e.text)}</textarea><div class="row fbtns">${IB('bigx','','full','باز کردن متن')}<label class="b s ib" data-tip="فایل به متن" aria-label="فایل به متن">${ic('folderopen')}<input type="file" id="f_af" accept=".pdf,.docx,.txt,image/*" multiple hidden></label>${IB('mic','','mic','گفتار')}${IB('camera','','camera','دوربین')}${IB('addlink','','link','افزودن لینک')}<label class="b s ib" data-tip="افزودن پیوست" aria-label="افزودن پیوست">${ic('clip')}<input type="file" id="f_att" accept="image/*,application/pdf" multiple hidden></label></div>
+ <textarea id="f_x" placeholder="متن را وارد کنید؛ هر ماده یا بخش را با یک خط خالی جدا کنید">${esc(e.text)}</textarea><div class="row fbtns">${IB('bigx','','full','باز کردن متن')}<label class="b s ib" data-tip="فایل به متن" aria-label="فایل به متن">${ic('folderopen')}<input type="file" id="f_af" accept=".pdf,.docx,.doc,.txt,image/*,application/pdf,text/plain,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" multiple hidden></label>${IB('mic','','mic','گفتار')}${IB('camera','','camera','دوربین')}${IB('addlink','','link','افزودن لینک')}<label class="b s ib" data-tip="افزودن پیوست" aria-label="افزودن پیوست">${ic('clip')}<input type="file" id="f_att" accept="image/*,application/pdf" multiple hidden></label>${IB('fundo','','undo','برگرداندن')}</div>
  ${(e.atts||[]).map(a => `<div class="row nw lr"><span style="flex:1">${esc(a.name)}</span>${IB('attdel',a.id,'x','حذف')}</div>`).join('')}${(e.links||[]).map((x,i) => `<div class="row nw" data-lr="${i}"><input class="lt" placeholder="عنوان" value="${esc(x.t)}"><input class="lu" dir="ltr" placeholder="https://" value="${esc(x.u)}">${IB('flk',i,'x','حذف')}</div>`).join('')}<div class="dact fbar"><button class="b g" data-a="savef">ذخیره</button><button class="b s" data-a="sback">انصراف</button></div></div>`
 }
 function listHtml() {
@@ -4913,13 +4935,13 @@ async function ocrBlob(blob) {
         c.width=vp.width;
         c.height=vp.height;
         await pg.render({ canvasContext: c.getContext('2d'),viewport: vp }).promise;
-        lines=(await tess(c)).data.text.split('\n').map(x => x.trim())
+        lines=(await ocrRecognize(c)).text.split('\n').map(x => x.trim())
       }
       pages.push(lines);
-      toast('صفحه '+fa(i)+' از '+fa(pdf.numPages))
+      if(_ocr) ocrBar('صفحه '+fa(i)+' از '+fa(pdf.numPages))
     }
     txt=pdfText(pages);
-  } else { txt=(await tess(blob)).data.text }
+  } else { txt=await ocrImage(blob) }
   return txt.trim()
 }
 /* A sentence wrapped onto a new line that begins with «ماده ۵ این…» or «اصل برائت» is not a new article.
@@ -4963,52 +4985,65 @@ document.addEventListener('paste',ev => {
 async function f2t(f) {
   const n=f.name.toLowerCase();
   if(n.endsWith('.txt')||f.type==='text/plain') return joinWrapped((await f.text()).trim());
-  if(n.endsWith('.docx')) return joinWrapped(await docxText(f));
+  if(n.endsWith('.docx')||/wordprocessingml/.test(f.type)) return joinWrapped(await docxText(f));
   if(n.endsWith('.doc')) throw new Error('doc');
   return await ocrBlob(f)
 }
-async function addFile(f) {
-  toast('در حال تبدیل... ممکن است کمی طول بکشد');
+async function addFile(f,at) {
+  const edit=V.edit;
+  if(!edit) return false;
   try {
-    const txt=splitItems(faClean(await f2t(f))),n=f.name.toLowerCase();
+    const raw=await ocrRun(() => V.page==='settings'&&V.edit===edit,() => f2t(f));
+    if(raw===null) return false;
+    const txt=splitItems(faClean(raw));
+    if(!txt.trim()) { toast('متنی پیدا نشد'); return false }
     grab();
-    V.edit.text=(V.edit.text? V.edit.text+'\n':'')+txt;
+    formRemember();
+    const r=textAt(V.edit.text||'',txt,at!==undefined? at:caretOf($('#f_x')));
+    V.edit.text=r.text;
     render();
-    toast('متن به فرم اضافه شد')
+    const box=$('#f_x');
+    if(box) {
+      box.dataset.caret=r.end;
+      box.setSelectionRange(r.end,r.end)
+    }
+    toast('متن به فرم اضافه شد');
+    return r.end
   }
   catch(e) {
     toast(e.message==='doc'? 'فرمت doc قدیمی پشتیبانی نمی‌شود؛ فایل را به docx تبدیل کنید':e&&e.message==='load'? 'دریافت کتابخانه‌ی تبدیل از اینترنت ممکن نشد؛ اتصال اینترنت را بررسی کنید (فقط برای PDF و عکس لازم است).':'تبدیل فایل انجام نشد؛ PDF و عکس به دریافت کتابخانه OCR از اینترنت نیاز دارند. اگر فایل در نمایشگر RAR باز است، آن را استخراج و در Chrome یا نسخه نصب‌شده برنامه اجرا کنید.')
   }
+    return false
 }
 /* ---------- camera: photograph a page and read its text ---------- */
 function takePhoto(k) {
+  /* remember the cursor before the camera covers the app */
+  const at=caretOf(k==='bigx'? bxBox():k? document.querySelector('[data-ae="'+k+'"] textarea'):$('#f_x'));
   const i=document.createElement('input');
   i.type='file';
   i.accept='image/*';
   i.setAttribute('capture','environment');
-  i.onchange=() => { if(i.files[0]) readPhoto(i.files[0],k) };
+  i.onchange=() => { if(i.files[0]) readPhoto(i.files[0],k,at) };
   i.click()
 }
-async function readPhoto(f,k) {
-  if(k==='bigx') {
-    toast('در حال خواندن متن عکس... ممکن است کمی طول بکشد');
-    try {
-      const t=faClean(joinWrapped(await f2t(f))).trim();
-      if(!t) return toast('متنی در عکس پیدا نشد');
-      if(BX) bxInsert((bxBox().value? '\n':'')+t)
-    } catch(e) { toast('خواندن متن عکس انجام نشد؛ بار اول به اینترنت نیاز دارد') }
-    return
-  }
+async function readPhoto(f,k,at) {
   /* in the add / edit form the photo is treated like any other imported file */
-  if(!k) return addFile(f);
-  toast('در حال خواندن متن عکس... ممکن است کمی طول بکشد');
+  if(!k) return addFile(f,at);
+  const bx=BX,box=k==='bigx'? bxBox():document.querySelector('[data-ae="'+k+'"] textarea');
+  if(!box) return;
   try {
-    const txt=faClean(joinWrapped(await f2t(f))).trim(),box=document.querySelector('[data-ae="'+k+'"] textarea');
+    const raw=await ocrRun(() => k==='bigx'? BX===bx&&!!bx:box.isConnected,() => f2t(f));
+    if(raw===null) return;
+    const txt=faClean(joinWrapped(raw)).trim();
     if(!txt) return toast('متنی در عکس پیدا نشد');
-    if(!box) return toast('کادر ویرایش بسته شده است؛ متن اضافه نشد');
-    /* at the cursor; nothing already written is replaced */
-    const at=box.selectionEnd||box.value.length; /* cursor never placed: add at the end */
-    box.setRangeText((at&&box.value[at-1]!=='\n'? '\n':'')+txt,at,at,'end');
+    const r=textAt(box.value,txt,at);
+    if(k==='bigx') {
+      bxRemember();
+      box.value=r.text;
+      bxSet(r.text)
+    } else box.value=r.text;
+    box.dataset.caret=r.end;
+    box.setSelectionRange(r.end,r.end);
     toast('متن عکس اضافه شد؛ پیش از ذخیره آن را بازبینی کنید')
   } catch(e) {
     toast('خواندن متن عکس انجام نشد؛ بار اول به اینترنت نیاز دارد')
@@ -5261,27 +5296,20 @@ function bxRemember() {
   const s=bxState();
   if(!BX.undo.length||!bxSame(BX.undo[BX.undo.length-1],s)) BX.undo.push(s)
 }
+/* the styles are painted in a layer exactly behind the see-through text of the box, so words look
+   formatted in place and can still be selected and changed. Bold is a thicker stroke and italic a
+   slant, neither of which changes letter widths, so the two layers never drift apart. */
 function bxPreview() {
-  const pv=$('#bx_pv');
-  if(!pv) return;
-  pv.textContent='';
-  let pos=0;
-  for(const line of BX.text.split('\n')) {
-    const end=pos+line.length,ms=BX.marks.filter(m => m.a<end&&m.b>pos);
-    if(ms.length) {
-      const d=document.createElement('div');
-      let html='';
-      const cuts=[...new Set([0,line.length,...ms.flatMap(m => [m.a-pos,m.b-pos]).filter(x => x>0&&x<line.length)])].sort((a,b) => a-b);
-      for(let i=0;i<cuts.length-1;i++) {
-        const on=ms.filter(m => m.a-pos<=cuts[i]&&m.b-pos>=cuts[i+1]).map(m => 'fm-'+m.s);
-        html+=`<span class="${on.join(' ')}">${esc(line.slice(cuts[i],cuts[i+1]))}</span>`
-      }
-      d.innerHTML=html;
-      pv.appendChild(d)
-    }
-    pos=end+1
+  const layer=$('#bx_pv'),box=bxBox();
+  if(!layer||!box) return;
+  const text=BX.text,cuts=[...new Set([0,text.length,...BX.marks.flatMap(m => [m.a,m.b]).filter(x => x>0&&x<text.length)])].sort((a,b) => a-b);
+  let html='';
+  for(let i=0;i<cuts.length-1;i++) {
+    const on=BX.marks.filter(m => m.a<=cuts[i]&&m.b>=cuts[i+1]).map(m => 'fm-'+m.s),part=esc(text.slice(cuts[i],cuts[i+1]));
+    html+=on.length? `<span class="${on.join(' ')}">${part}</span>`:part
   }
-  pv.style.display=pv.firstChild? '':'none'
+  layer.innerHTML=html+'\n ';
+  layer.scrollTop=box.scrollTop
 }
 /* every change to the text goes through here */
 function bxSet(text) {
@@ -5312,7 +5340,7 @@ function bigEdit() {
   const b=(a,i,t,v='') => IB(a,v,i,t);
   const d=document.createElement('div');
   d.id='bigx';
-  d.innerHTML=`<div class="bxbar">${b('bxclose','x','بستن')}${b('camera','camera','دوربین','bigx')}${b('emic','mic','گفتار','bigx')}<span class="bxgap"></span>${b('bxfmt','fbold','بولد','b')}${b('bxfmt','fitalic','ایتالیک','i')}${b('bxfmt','funder','آندرلاین','u')}${b('bxfmt','fmark','هایلایت','h')}${b('bxtable','table','جدول')}<span class="bxgap"></span>${b('bxundo','undo','برگرداندن')}${b('bxsave','disk','ذخیره')}</div><textarea placeholder="متن را وارد کنید؛ هر ماده یا بخش را با یک خط خالی جدا کنید"></textarea><div id="bx_pv" class="np"></div>`;
+  d.innerHTML=`<div class="bxbar">${b('bxclose','x','بستن')}${b('camera','camera','دوربین','bigx')}${b('emic','mic','گفتار','bigx')}<span class="bxgap"></span>${b('bxfmt','fbold','بولد','b')}${b('bxfmt','fitalic','ایتالیک','i')}${b('bxfmt','funder','آندرلاین','u')}${b('bxfmt','fmark','هایلایت','h')}${b('bxtable','table','جدول')}<span class="bxgap"></span>${b('bxundo','undo','برگرداندن')}${b('bxsave','disk','ذخیره')}</div><div class="bxwrap"><div id="bx_pv" aria-hidden="true"></div><textarea placeholder="متن را وارد کنید؛ هر ماده یا بخش را با یک خط خالی جدا کنید"></textarea></div>`;
   const box=d.querySelector('textarea');
   box.value=text;
   /* typing is remembered in small steps: a new step after a pause or a new word */
@@ -5322,6 +5350,7 @@ function bigEdit() {
     BX.at=now
   });
   box.addEventListener('input',() => bxSet(box.value));
+  box.addEventListener('scroll',() => d.querySelector('#bx_pv').scrollTop=box.scrollTop);
   document.body.appendChild(d);
   bxPreview()
 }
@@ -5352,6 +5381,8 @@ async function bxSave() {
   bxSet(faClean(box.value));
   if(box.value!==BX.text) box.value=BX.text;
   grab();
+  const undo=[...(V.edit._undo||[]),V.edit.text||''];
+  V.edit._undo=undo;
   V.edit.text=BX.text;
   const x=$('#f_x');
   if(x) x.value=BX.text;
@@ -5367,6 +5398,7 @@ async function bxSave() {
   const d=ok&&S.docs.find(y => id? y.id===id:y.text===BX.text);
   if(d) {
     V.edit=JSON.parse(JSON.stringify(d));
+    V.edit._undo=undo;
     V.rm=[];
     V.pf={};
     render()
@@ -5395,7 +5427,10 @@ function bigClose() {
   if(!document.getElementById('bigx')) return false;
   const tb=document.getElementById('tblbox');
   if(tb) { tb.remove(); return true }
-  askN('صفحه‌ی متن بسته شود؟ تغییرات ذخیره‌نشده با «بستن» از بین می‌روند.',[['بستن',bxRemove,'r'],['ذخیره و بستن',async () => { await bxSave(); bxRemove() },'g'],['انصراف',null,'s']]);
+  askN('صفحه‌ی متن بسته شود؟ تغییرات ذخیره‌نشده با «بستن» از بین می‌روند.',[['بستن',bxRemove,'r'],['ذخیره و بستن',async () => {
+    /* never close over text that could not be saved */
+    if(await bxSave()) bxRemove()
+  },'g'],['انصراف',null,'s']]);
   return true
 }
 /* ---------- tables ---------- */
@@ -5433,10 +5468,13 @@ function tableBox() {
   const box=bxBox(),pos=box.selectionStart,t=tableAt(box.value,pos);
   const d=document.createElement('div');
   d.id='tblbox';
-  const num=(id,l,v) => `<label class="tnum">${l}<input id="${id}" type="number" min="1" max="50" value="${v}"></label>`;
-  d.innerHTML=`<div class="card"><b>${t? 'ویرایش جدول':'جدول تازه'}</b><div class="row nw">${num('tb_r','تعداد سطر',t? t.g.length:2)}${num('tb_c','تعداد ستون',t? Math.max(...t.g.map(r => r.length)):2)}</div>${t? `<div class="mu">ادغام خانه‌ها: شماره‌ی اولین و آخرین خانه</div><div class="row nw">${num('tm_y1','از سطر',1)}${num('tm_x1','از ستون',1)}</div><div class="row nw">${num('tm_y2','تا سطر',1)}${num('tm_x2','تا ستون',2)}</div>`:''}<div class="dact">${t? '<button class="b s" id="tb_m">ادغام</button>':''}<button class="b g" id="tb_ok">تأیید</button>${t? '<button class="b r" id="tb_del">حذف جدول</button>':''}<button class="b s" id="tb_no">انصراف</button></div></div>`;
+  const num=(id,l) => `<label class="tnum">${l}<input id="${id}" type="number" min="1" max="50"></label>`;
+  d.innerHTML=`<div class="card"><b>${t? 'ویرایش جدول':'جدول تازه'}</b><div class="row nw">${num('tb_r','تعداد سطر')}${num('tb_c','تعداد ستون')}</div>${t? `<div class="mu">ادغام خانه‌ها: شماره‌ی اولین و آخرین خانه</div><div class="row nw">${num('tm_y1','از سطر')}${num('tm_x1','از ستون')}</div><div class="row nw">${num('tm_y2','تا سطر')}${num('tm_x2','تا ستون')}</div>`:''}<div class="dact">${t? '<button class="b s" id="tb_m">ادغام</button>':''}<button class="b g" id="tb_ok">تأیید</button>${t? '<button class="b r" id="tb_del">حذف جدول</button>':''}<button class="b s" id="tb_no">انصراف</button></div></div>`;
   document.body.appendChild(d);
-  const val=id => Math.min(50,Math.max(1,parseInt(nrm($('#'+id).value),10)||1));
+  /* an empty field is 0 */
+  const val=id => Math.min(50,Math.max(0,parseInt(nrm($('#'+id).value),10)||0));
+  /* for an existing table an empty size keeps the present one */
+  const size=() => [val('tb_r')||(t? t.g.length:0),val('tb_c')||(t? Math.max(...t.g.map(r => r.length)):0)];
   const put=text => {
     if(t) bxInsert(text,t.from,t.to); else {
       const at=pos||box.value.length;
@@ -5444,13 +5482,17 @@ function tableBox() {
     }
     d.remove()
   };
-  $('#tb_ok').onclick=() => put(tableText(tableSize(t? t.g:[],val('tb_r'),val('tb_c'))));
+  $('#tb_ok').onclick=() => {
+    const [r,c]=size();
+    if(!r||!c) return toast('تعداد سطر و ستون را بنویسید');
+    put(tableText(tableSize(t? t.g:[],r,c)))
+  };
   $('#tb_no').onclick=() => d.remove();
   if(!t) return;
   $('#tb_del').onclick=() => put('');
   $('#tb_m').onclick=() => {
-    const g=tableSize(t.g,val('tb_r'),val('tb_c')),y1=val('tm_y1')-1,x1=val('tm_x1')-1,y2=val('tm_y2')-1,x2=val('tm_x2')-1;
-    if(y2<y1||x2<x1||y2>=g.length||x2>=g[0].length||(y1===y2&&x1===x2)) return toast('محدوده‌ی ادغام درست نیست');
+    const g=tableSize(t.g,...size()),y1=val('tm_y1')-1,x1=val('tm_x1')-1,y2=val('tm_y2')-1,x2=val('tm_x2')-1;
+    if(y1<0||x1<0||y2<y1||x2<x1||y2>=g.length||x2>=g[0].length||(y1===y2&&x1===x2)) return toast('محدوده‌ی ادغام درست نیست');
     put(tableText(tableMerge(g,y1,x1,y2,x2)))
   }
 }
@@ -5462,6 +5504,30 @@ function speakInto(v) {
     if(b) b.value+=(b.value? ' ':'')+t
   },v==='bigx'? bxBox():$('#ae_t'))
 }
+/* ---------- «برگرداندن» for the text box of the add / edit form ---------- */
+let _fuAt=0;
+function formRemember() {
+  const box=$('#f_x'),e=V.edit;
+  if(!box||!e) return;
+  e._undo=e._undo||[];
+  if(e._undo[e._undo.length-1]!==box.value) e._undo.push(box.value)
+}
+function formUndo() {
+  const box=$('#f_x'),list=V.edit&&V.edit._undo;
+  if(!box||!list) return toast('تغییری برای برگرداندن نیست');
+  let v;
+  do v=list.pop(); while(v===box.value);
+  if(v===undefined) return toast('تغییری برای برگرداندن نیست');
+  box.value=v;
+  V.edit.text=v;
+  _fuAt=0
+}
+document.addEventListener('beforeinput',ev => {
+  if(ev.target.id!=='f_x') return;
+  const now=Date.now();
+  if(now-_fuAt>900||ev.data===' '||ev.inputType!=='insertText') formRemember();
+  _fuAt=now
+});
 /* ---------- headings as branches ----------
    Display only: every card stays in the page, closed branches are just hidden, so numbering, notes and
    bookmarks never change. A heading line glued inside a card gets its own branch row (no number). */
@@ -5601,6 +5667,130 @@ document.addEventListener('click',ev => {
   treeToggle(node.dataset.node)
 },true);
 new MutationObserver(() => { if(V.page==='doc') treeBuild() }).observe(document.getElementById('app'),{ childList: true,subtree: true });
+/* ---------- turning files and photos into text: one job at a time, visible, and cancellable ---------- */
+let _ocr=null,_ocrWorker=null;
+function ocrBar(text) {
+  let d=document.getElementById('ocrbar');
+  if(!d) {
+    d=document.createElement('div');
+    d.id='ocrbar';
+    d.innerHTML='<span></span><button class="b s">لغو</button>';
+    d.querySelector('button').onclick=() => ocrCancel(true);
+    document.body.appendChild(d)
+  }
+  d.firstChild.textContent=text
+}
+function ocrEnd() {
+  if(_ocr) clearInterval(_ocr.watch);
+  _ocr=null;
+  document.getElementById('ocrbar')?.remove()
+}
+function ocrCancel(tell) {
+  if(!_ocr) return;
+  const j=_ocr;
+  ocrEnd();
+  /* stopping the engine also stops the work, not only its result */
+  if(_ocrWorker) {
+    const w=_ocrWorker;
+    _ocrWorker=null;
+    w.then(x => x.terminate()).catch(() => { })
+  }
+  j.stop();
+  if(tell) toast('تبدیل لغو شد')
+}
+/* runs «work» while «wanted» stays true; leaving the page or box that asked for it cancels the work.
+   Resolves to null when cancelled. */
+function ocrRun(wanted,work) {
+  ocrCancel();
+  let stop;
+  const cancelled=new Promise(ok => stop=() => ok(null)),job={ stop };
+  _ocr=job;
+  ocrBar('در حال تبدیل به متن…');
+  job.watch=setInterval(() => { if(!wanted()) ocrCancel() },300);
+  return Promise.race([work(() => _ocr===job),cancelled]).finally(() => { if(_ocr===job) ocrEnd() })
+}
+async function ocrRecognize(input) {
+  const src=await loadLib('tess','tesseract/tesseract.min.js',TESS_CDN,() => typeof Tesseract!=='undefined');
+  if(!Tesseract.createWorker) return (await Tesseract.recognize(input,'fas')).data;
+  if(!_ocrWorker) {
+    const log=m => { if(_ocr&&m.status==='recognizing text') ocrBar('در حال خواندن متن… '+fa(Math.round(m.progress*100))+'٪') };
+    const local=src==='local'? { workerPath: vurl('tesseract/worker.min.js'),corePath: vurl('tesseract/'),langPath: vurl('tesseract/lang/') }:{};
+    /* kept ready after the first use, so the next photo is read much sooner */
+    _ocrWorker=Tesseract.createWorker('fas',1,Object.assign({ logger: log },local)).catch(e => (src==='local'? Tesseract.createWorker('fas',1,{ logger: log }):Promise.reject(e)));
+    _ocrWorker.catch(() => _ocrWorker=null)
+  }
+  return (await (await _ocrWorker).recognize(input)).data
+}
+/* upright (camera orientation), not larger than needed, grey with more contrast */
+function drawPrepared(img,turn,max) {
+  const long=Math.max(img.width,img.height),r=long>max? max/long:long<1200&&long>200? 1200/long:1,
+    w=Math.round(img.width*r),h=Math.round(img.height*r),c=document.createElement('canvas');
+  c.width=turn%180? h:w;
+  c.height=turn%180? w:h;
+  const x=c.getContext('2d',{ willReadFrequently: true });
+  x.fillStyle='#fff';
+  x.fillRect(0,0,c.width,c.height);
+  x.translate(c.width/2,c.height/2);
+  x.rotate(turn*Math.PI/180);
+  x.drawImage(img,-w/2,-h/2,w,h);
+  const d=x.getImageData(0,0,c.width,c.height),p=d.data,hist=new Array(256).fill(0);
+  for(let i=0;i<p.length;i+=4) {
+    const g=(p[i]*77+p[i+1]*150+p[i+2]*29)>>8;
+    p[i]=g;
+    hist[g]++
+  }
+  const total=p.length/4;
+  let lo=0,hi=255,n=0;
+  while(lo<255&&(n+=hist[lo])<total*.02) lo++;
+  n=0;
+  while(hi>0&&(n+=hist[hi])<total*.02) hi--;
+  const span=Math.max(60,hi-lo);
+  for(let i=0;i<p.length;i+=4) p[i]=p[i+1]=p[i+2]=(p[i]-lo)*255/span;
+  x.putImageData(d,0,0);
+  return c
+}
+async function ocrImage(blob) {
+  let img;
+  try { img=await createImageBitmap(blob,{ imageOrientation: 'from-image' }) } catch(e) { return (await ocrRecognize(blob)).text }
+  const first=await ocrRecognize(drawPrepared(img,0,2000));
+  if(!(first.confidence<60)) return first.text;
+  /* poor reading: the page may be lying sideways or upside down */
+  let best={ turn: 0,score: first.confidence };
+  for(const turn of [90,270,180]) {
+    if(!_ocr) break;
+    ocrBar('بررسی جهت عکس…');
+    const s=(await ocrRecognize(drawPrepared(img,turn,900))).confidence;
+    if(s>best.score+8) best={ turn,score: s };
+    if(best.turn&&best.score>=70) break
+  }
+  return best.turn? (await ocrRecognize(drawPrepared(img,best.turn,2000))).text:first.text
+}
+/* where the cursor was, so new text goes there and not to the end */
+document.addEventListener('focusout',ev => {
+  const x=ev.target;
+  if(x.tagName==='TEXTAREA') x.dataset.caret=x.selectionStart
+});
+const caretOf=el => !el? null:document.activeElement===el? el.selectionStart:el.dataset.caret!==undefined? +el.dataset.caret:null;
+function textAt(old,add,at) {
+  const i=at===null||at===undefined? old.length:Math.min(at,old.length),a=old.slice(0,i),b=old.slice(i),
+    x=(a&&!a.endsWith('\n')? '\n':'')+add,y=b&&!b.startsWith('\n')? '\n':'';
+  return { text: a+x+y+b,end: i+x.length }
+}
+/* ---------- Google Lens: a web app cannot open it directly, so the photo is handed over by «share» ---------- */
+function lensPhoto() {
+  const i=document.createElement('input');
+  i.type='file';
+  i.accept='image/*';
+  i.setAttribute('capture','environment');
+  i.onchange=() => {
+    const f=i.files[0];
+    if(!f) return;
+    if(!navigator.canShare||!navigator.canShare({ files: [f] })) return toast('این مرورگر ارسال عکس را پشتیبانی نمی‌کند؛ Google Lens را از گوشی باز کنید');
+    /* sharing needs a fresh tap after the camera */
+    askN('عکس آماده است. در فهرست اشتراک‌گذاری، Google Lens یا Google را انتخاب کنید.',[['ارسال به Google Lens',() => navigator.share({ files: [f] }).catch(() => { }),'g'],['انصراف',null,'s']])
+  };
+  i.click()
+}
 /* ---------- relations ---------- */
 function refRel(k) {
   ensureKey(k);
@@ -5707,6 +5897,7 @@ async function doSave() {
   const e=V.edit;
   delete e._tp;
   delete e._cp;
+  delete e._undo;
   e.id=e.id||'d'+Date.now();
   e.atts=e.atts||[];
   e._mig=1;
@@ -6089,9 +6280,16 @@ const H={
     const back=holdCard(v);
     el.outerHTML=`<div data-ae="${v}"><textarea id="ae_t" style="width:100%;min-height:${Math.min(360,Math.max(110,a.split('\n').length*30))}px;font:inherit;line-height:1.85">${esc(a)}</textarea><div class="row" style="justify-content:flex-end;margin-top:4px"><button class="b s" data-a="camera" data-v="${v}" data-tip="دوربین" aria-label="دوربین">${ic('camera',18)}</button><button class="b s" data-a="emic" data-v="${v}" data-tip="گفتار" aria-label="گفتار" style="margin-inline-end:auto">${ic('mic',18)}</button><button class="b s" data-a="aecancel" data-v="${v}">انصراف</button><button class="b g" data-a="aesave" data-v="${v}">ذخیره ماده</button></div></div>`;
     $('#ae_t').focus({ preventScroll: true });
+    /* until the reader places the cursor, new text goes to the end */
+    $('#ae_t').setSelectionRange($('#ae_t').value.length,$('#ae_t').value.length);
+    $('#ae_t').scrollTop=0;
     back()
   },
-  camera(v) { takePhoto(v) },
+  camera(v) {
+    /* the box of a single article keeps opening the camera directly */
+    if(v&&v!=='bigx') return takePhoto(v);
+    askN('تبدیل تصویر به متن از طریق OCR به صورت خودکار انجام می شود. برای دقت بالاتر و تصاویر کم کیفیت از Google Lens استفاده کنید ولی خودتان باید متن تبدیل شده را کپی و در مکان مورد نظر بچسبانید.',[['Google Lens',() => lensPhoto(),'s'],['OCR',() => takePhoto(v),'g'],['بستن',null,'s']])
+  },
   catt(v) { pickCardAtt(v) },
   cattdel(v) { delCardAtt(v) },
   bigx() { bigEdit() },
@@ -6106,6 +6304,13 @@ const H={
   },
   bxsave() { bxSave() },
   bxundo() { bxUndo() },
+  fundo() { formUndo() },
+  ndoc(v) {
+    V.nd=v;
+    V.nq='';
+    render();
+    scrollTo(0,0)
+  },
   bxfmt(v) { bxFormat(v) },
   bxtable() { tableBox() },
   emic(v) { speakInto(v) },
@@ -7371,7 +7576,14 @@ document.addEventListener('change',ev => {
     grab();
     const fs=[...t.files];
     t.value='';
-    (async () => { for(const f of fs) await addFile(f) })()
+    /* several files follow one another from the cursor; cancelling stops the rest */
+    let at=caretOf($('#f_x'));
+    (async () => {
+      for(const f of fs) {
+        at=await addFile(f,at);
+        if(at===false) break
+      }
+    })()
   }
 });
 $('#seltb').addEventListener('pointerdown',e => e.preventDefault());

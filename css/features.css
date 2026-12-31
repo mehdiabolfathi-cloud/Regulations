@@ -349,26 +349,20 @@
   font-display:swap
 }
 @font-face{
-  font-family:'QV Naskh';
-  src:url(../vendor/fonts/NotoNaskhArabic-variable.woff2) format('woff2');
-  font-weight:400 700;
-  font-display:swap
-}
-@font-face{
   font-family:'QV Sans';
   src:url(../vendor/fonts/NotoSansArabic-variable.woff2) format('woff2');
   font-weight:100 900;
   font-display:swap
 }
 @font-face{
-  font-family:'QV Amiri';
-  src:url(../vendor/fonts/Amiri-Regular.woff2) format('woff2');
+  font-family:'QV Sahel';
+  src:url(../vendor/fonts/Sahel.woff2) format('woff2'),url(../vendor/fonts/Sahel.ttf) format('truetype'),local('Sahel');
   font-weight:400;
   font-display:swap
 }
 @font-face{
-  font-family:'QV Amiri';
-  src:url(../vendor/fonts/Amiri-Bold.woff2) format('woff2');
+  font-family:'QV Sahel';
+  src:url(../vendor/fonts/Sahel-Bold.woff2) format('woff2'),url(../vendor/fonts/Sahel-Bold.ttf) format('truetype'),local('Sahel-Bold');
   font-weight:700;
   font-display:swap
 }
@@ -560,7 +554,6 @@ label.pickopt{
 .art:not(.act)>[data-rl]{display:none}
 #efmt_pv{white-space:pre-wrap;max-height:140px;overflow:auto;margin-top:6px}
 #bigx{position:fixed;inset:0;z-index:60;background:var(--bg);display:flex;flex-direction:column;gap:8px;padding:10px}
-#bigx textarea{flex:1;width:100%;min-height:0;margin:0;font:inherit;line-height:1.9;resize:none}
 .art-t .tbl{border-collapse:collapse;width:100%;white-space:normal;margin:6px 0;table-layout:auto}
 .art-t .tbl td{border:1px solid var(--bd);padding:3px 6px;white-space:pre-wrap;vertical-align:top}
 /* while an article or its note is being edited, only that box's own buttons show */
@@ -569,7 +562,6 @@ label.pickopt{
 .bxbar{display:flex;align-items:center;gap:2px}
 .bxbar .b{margin:0;padding:0;min-width:0;width:32px;height:36px;flex:0 1 32px;display:flex;align-items:center;justify-content:center}
 .bxbar .bxgap{flex:1 1 4px}
-#bx_pv{max-height:22vh;overflow:auto;white-space:pre-wrap;margin:0}
 #tblbox{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:14px}
 #tblbox .card{width:100%;max-width:340px;max-height:90vh;overflow:auto}
 .tnum{flex:1;font-size:13px}
@@ -578,11 +570,26 @@ label.pickopt{
 #toast{z-index:90}
 /* branches */
 .art.tz,.ag.tz{display:none!important}
-.art.tn{position:relative;cursor:pointer;padding-left:62px!important}
-.art.tn::after{content:"‹";position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:22px;line-height:1;opacity:.6}
-.art.tn.topen::after{content:"⌄"}
+.art.tn{position:relative;cursor:pointer}
+/* room for «⋮» and the arrow beside the title only, so the tool buttons keep the full width */
+.art.tn>.art-t,.art.tn>.vt{padding-left:46px!important}
+.art.tn::before{content:"‹";position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:22px;line-height:1;opacity:.6}
+.art.tn.topen::before{content:"⌄"}
 .art.tn .tmore{position:absolute;left:28px;top:50%;transform:translateY(-50%);border:0;background:none;color:inherit;opacity:.6;padding:4px;margin:0}
-.art.tn.act::after,.art.tn.act .tmore{top:24px}
+.art.tn.act::before,.art.tn.act .tmore{top:24px}
 .art.vh .vt{font-weight:700;font-size:.92em}
 /* closed introduction: its first two lines */
 .art.intro.cl .art-t{max-height:3.7em;overflow:hidden;cursor:pointer}
+/* a word made bold by the reader is the same size as «ماده» */
+.art-t .fm-b{font-size:.92em;font-weight:bold}
+.art.hd .art-t .fm-b,.art-t b .fm-b{font-size:1em}
+#ocrbar{position:fixed;left:12px;right:12px;bottom:calc(70px + env(safe-area-inset-bottom,0px));z-index:85;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-radius:14px;background:#22314a;color:#fff;box-shadow:0 6px 20px rgba(0,0,0,.3)}
+#ocrbar .b{margin:0}
+.bxwrap{flex:1;min-height:0;position:relative}
+.bxwrap textarea,.bxwrap #bx_pv{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:10px;box-sizing:border-box;border:1px solid var(--bd);border-radius:12px;font:inherit;font-size:16px;line-height:1.9;letter-spacing:normal;text-align:right;direction:rtl;white-space:pre-wrap;overflow-wrap:break-word;overflow-y:scroll}
+.bxwrap #bx_pv{color:var(--tx);background:var(--card);border-color:transparent}
+.bxwrap textarea{color:transparent!important;caret-color:var(--tx);background:transparent!important;z-index:1}
+.bxwrap #bx_pv .fm-b{font-weight:inherit;font-size:inherit;-webkit-text-stroke:.7px currentColor}
+.bxwrap textarea::selection{background:rgba(47,127,211,.35)}
+/* no «pull down to reload» on any page or scrolling box */
+html,body{overscroll-behavior:none}

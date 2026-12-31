@@ -1,5 +1,6 @@
 /* ---------- icons ---------- */
 const IC={
+  list: '<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',
   full: '<path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/>',
   more: '<path d="M12 5h.01M12 12h.01M12 19h.01" stroke-width="3"/>',
   fbold: '<path d="M7 5h6a3.5 3.5 0 0 1 0 7H7zM7 12h7a3.5 3.5 0 0 1 0 7H7z"/>',
